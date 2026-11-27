@@ -45,6 +45,7 @@ from __future__ import annotations
 #   kid      the children fetch it themselves: it goes where the 5-year-old reaches
 #   adult    it goes above the 8-year-old's reach
 #   heavy    it does not go above counter height
+#   show     it looks well on an open shelf or behind a glass door, and is put there first
 # ----------------------------------------------------------------------------
 def _g(label, short, cat, near, freq, wants, **flags):
     # `short` is what you would write on the cabinet's label; `label` is the kind in full
@@ -54,10 +55,10 @@ def _g(label, short, cat, near, freq, wants, **flags):
 GROUPS = {
     # dishes
     "plates": _g("Everyday plates and bowls", "Plates & bowls", "dishes", "dishwasher", 3, ("shelf", "pantry", "drawer")),
-    "glasses": _g("Glasses and mugs", "Glasses & mugs", "dishes", "sink", 3, ("shelf", "pantry")),
+    "glasses": _g("Glasses and mugs", "Glasses & mugs", "dishes", "sink", 3, ("shelf", "pantry"), show=True),
     "kids": _g("The children's plates, bowls and cups", "Kids' dishes", "dishes", "dishwasher", 3, ("drawer", "pantry"), kid=True),
     "bottles": _g("Water bottles, travel mugs and the lunch bag", "Water bottles & lunch", "dishes", "sink", 3, ("drawer", "pantry", "shelf"), kid=True),
-    "serving": _g("Serving bowls, jars, wine glasses and party things", "Serving & party", "dishes", None, 1, ("shelf", "pantry")),
+    "serving": _g("Serving bowls, jars, wine glasses and party things", "Serving & party", "dishes", None, 1, ("shelf", "pantry"), show=True),
     "silverware": _g("Silverware", "Silverware", "silverware", "dishwasher", 3, ("drawer",)),
     # pots and pans
     "pots": _g("Pots and their lids", "Pots & lids", "pots and pans", "range", 3, ("drawer", "floor"), heavy=True),

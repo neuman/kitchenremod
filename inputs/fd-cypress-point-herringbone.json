@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/fd-cypress-point-herringbone.jpg",
+  "kind": "reference",
+  "description": "Floor & Decor display board: OptiMax Cypress Point Herringbone, light greige oak look, 4.89 USD per sq ft",
+  "sha256": "fb52388a3a4e2df8a96fcaf1d958794f3f049eca43131bcf243263f38287261b",
+  "added": "2026-11-22T04:31:05Z",
+  "extractions": [
+    {
+      "what": "OptiMax Cypress Point Herringbone, waterproof hybrid resilient plank laid as herringbone, light greige oak; 4.89 USD per sq ft on the store tag; size and wear layer not legible at this resolution",
+      "grounds": [
+        "floor"
+      ]
+    }
+  ]
+}

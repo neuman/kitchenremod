@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/fd-rustic-natural-red-oak.jpg",
+  "kind": "reference",
+  "description": "Floor & Decor display board: Rustic Natural Red Oak smooth engineered hardwood, made in USA, 3.69 USD per sq ft",
+  "sha256": "074ee70f7b4c62cacc784fdf9941348664f0f8a1e5909d5f7c86174d8e23a15b",
+  "added": "2026-11-22T04:31:06Z",
+  "extractions": [
+    {
+      "what": "Rustic Natural Red Oak, smooth engineered hardwood, made in USA, natural finish with strong grain; 3.69 USD per sq ft on the store tag",
+      "grounds": [
+        "floor"
+      ]
+    }
+  ]
+}

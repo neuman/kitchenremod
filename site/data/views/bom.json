@@ -65,8 +65,8 @@
   ],
   "rows": [
     {
-      "description": "IKEA SEKTION boxes + 27estore high-gloss lacquer fronts",
-      "extended": 11028.2,
+      "description": "Pius Slim Shaker, white oak (assembled, framed)",
+      "extended": 6584.0,
       "id": "cabinets",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -77,12 +77,12 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "IKEA Renton + 27estore (online)"
+        "Pius Kitchen and Bath, 2462 1st Ave S, Seattle"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 335.0,
-      "vendor": "IKEA Renton + 27estore (online)",
+      "unit_price": 200.0,
+      "vendor": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
       "vendor_pn": "cabinets"
     },
     {
@@ -107,8 +107,29 @@
       "vendor_pn": "cab_install"
     },
     {
-      "description": "Countertop, installed: IKEA KASKER custom quartz",
-      "extended": 3568.8,
+      "description": "Matte black cup pull, 3.5 in",
+      "extended": 240.5,
+      "id": "handles",
+      "lead_time_weeks": null,
+      "lifecycle": "unknown",
+      "needed": 37.0,
+      "purchased": 37.0,
+      "quoted_lead_weeks": null,
+      "ref": "handles",
+      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
+      "source_basis": "supplier",
+      "source_names": [
+        "LynnsGraceland on Amazon"
+      ],
+      "sources": 1,
+      "stock": null,
+      "unit_price": 6.5,
+      "vendor": "LynnsGraceland on Amazon",
+      "vendor_pn": "handles"
+    },
+    {
+      "description": "Countertop, installed: Quartz, pale concrete (Caesarstone Fresh or Raw Concrete)",
+      "extended": 5948.0,
       "id": "counter",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -119,17 +140,17 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "IKEA Renton"
+        "a Lynnwood fabricator"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 60.0,
-      "vendor": "IKEA Renton",
+      "unit_price": 100.0,
+      "vendor": "a Lynnwood fabricator",
       "vendor_pn": "counter"
     },
     {
-      "description": "Backsplash, installed: Tile",
-      "extended": 932.4,
+      "description": "Backsplash, installed: White 4 in tile with Spanish tiles scattered through it",
+      "extended": 1048.95,
       "id": "backsplash",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -140,17 +161,17 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "a tile setter"
+        "a tile setter; tile from a Talavera importer (online)"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 40.0,
-      "vendor": "a tile setter",
+      "unit_price": 45.0,
+      "vendor": "a tile setter; tile from a Talavera importer (online)",
       "vendor_pn": "backsplash"
     },
     {
-      "description": "Ruvati 32 in undermount workstation, 16 ga",
-      "extended": 430.0,
+      "description": "IKEA HAVSEN apron-front, white",
+      "extended": 299.0,
       "id": "sink",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -161,17 +182,17 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "The Sink Boutique (online)"
+        "IKEA Renton"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 430.0,
-      "vendor": "The Sink Boutique (online)",
+      "unit_price": 299.0,
+      "vendor": "IKEA Renton",
       "vendor_pn": "sink"
     },
     {
-      "description": "IKEA MAJSJON pull-down, spring, stainless",
-      "extended": 199.0,
+      "description": "Kraus Bolden KPF-1610SFS, spring, spot-free stainless",
+      "extended": 215.0,
       "id": "faucet",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -182,13 +203,34 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "IKEA Renton"
+        "Kraus (online); Home Depot sells it for less"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 199.0,
-      "vendor": "IKEA Renton",
+      "unit_price": 215.0,
+      "vendor": "Kraus (online); Home Depot sells it for less",
       "vendor_pn": "faucet"
+    },
+    {
+      "description": "Vent hood: Hauslane WM-530, matte white, pyramid",
+      "extended": 289.99,
+      "id": "hood",
+      "lead_time_weeks": null,
+      "lifecycle": "unknown",
+      "needed": 1.0,
+      "purchased": 1.0,
+      "quoted_lead_weeks": null,
+      "ref": "hood",
+      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
+      "source_basis": "supplier",
+      "source_names": [
+        "Best Buy (online)"
+      ],
+      "sources": 1,
+      "stock": null,
+      "unit_price": 289.99,
+      "vendor": "Best Buy (online)",
+      "vendor_pn": "hood"
     },
     {
       "description": "Magnetic knife strip: on the backsplash, just south of the range",
@@ -317,6 +359,90 @@
       "vendor_pn": "drywall_paint"
     },
     {
+      "description": "Installer and electrician: wall-mount chimney hood on the old hood's duct and circuit, cabinet over it removed",
+      "extended": 750.0,
+      "id": "hood_install",
+      "lead_time_weeks": null,
+      "lifecycle": "unknown",
+      "needed": 1.0,
+      "purchased": 1.0,
+      "quoted_lead_weeks": null,
+      "ref": "hood_install",
+      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
+      "source_basis": "supplier",
+      "source_names": [
+        "an appliance installer"
+      ],
+      "sources": 1,
+      "stock": null,
+      "unit_price": 750.0,
+      "vendor": "an appliance installer",
+      "vendor_pn": "hood_install"
+    },
+    {
+      "description": "Glass-panel fronts in the cabinet line's frame: the wine cabinet's door and the corner cabinet's door",
+      "extended": 300.0,
+      "id": "glass_doors",
+      "lead_time_weeks": null,
+      "lifecycle": "unknown",
+      "needed": 1.0,
+      "purchased": 1.0,
+      "quoted_lead_weeks": null,
+      "ref": "glass_doors",
+      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
+      "source_basis": "supplier",
+      "source_names": [
+        "the cabinet supplier"
+      ],
+      "sources": 1,
+      "stock": null,
+      "unit_price": 300.0,
+      "vendor": "the cabinet supplier",
+      "vendor_pn": "glass_doors"
+    },
+    {
+      "description": "Diamond wine lattice for the 15 in wall cabinet, white oak",
+      "extended": 150.0,
+      "id": "wine_lattice",
+      "lead_time_weeks": null,
+      "lifecycle": "unknown",
+      "needed": 1.0,
+      "purchased": 1.0,
+      "quoted_lead_weeks": null,
+      "ref": "wine_lattice",
+      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
+      "source_basis": "supplier",
+      "source_names": [
+        "a cabinet shop or online insert maker"
+      ],
+      "sources": 1,
+      "stock": null,
+      "unit_price": 150.0,
+      "vendor": "a cabinet shop or online insert maker",
+      "vendor_pn": "wine_lattice"
+    },
+    {
+      "description": "Three 27 x 10 in solid oak shelves on hidden brackets",
+      "extended": 240.0,
+      "id": "open_shelves",
+      "lead_time_weeks": null,
+      "lifecycle": "unknown",
+      "needed": 1.0,
+      "purchased": 1.0,
+      "quoted_lead_weeks": null,
+      "ref": "open_shelves",
+      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
+      "source_basis": "supplier",
+      "source_names": [
+        "a cabinet shop"
+      ],
+      "sources": 1,
+      "stock": null,
+      "unit_price": 240.0,
+      "vendor": "a cabinet shop",
+      "vendor_pn": "open_shelves"
+    },
+    {
       "description": "Electrician: new 120 V refrigerator receptacle at the hall end",
       "extended": 700.0,
       "id": "fridge_circuit",
@@ -380,134 +506,29 @@
       "vendor_pn": "pantry_shelves"
     },
     {
-      "description": "Plumber: supply, drain and vent to the island through the floor, ceiling below patched",
-      "extended": 3000.0,
-      "id": "prep_rough",
-      "lead_time_weeks": null,
-      "lifecycle": "unknown",
-      "needed": 1.0,
-      "purchased": 1.0,
-      "quoted_lead_weeks": null,
-      "ref": "prep_rough",
-      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
-      "source_basis": "supplier",
-      "source_names": [
-        "a plumber"
-      ],
-      "sources": 1,
-      "stock": null,
-      "unit_price": 3000.0,
-      "vendor": "a plumber",
-      "vendor_pn": "prep_rough"
-    },
-    {
-      "description": "15 in undermount bar sink",
-      "extended": 250.0,
-      "id": "prep_bowl",
-      "lead_time_weeks": null,
-      "lifecycle": "unknown",
-      "needed": 1.0,
-      "purchased": 1.0,
-      "quoted_lead_weeks": null,
-      "ref": "prep_bowl",
-      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
-      "source_basis": "supplier",
-      "source_names": [
-        "Ruvati (online)"
-      ],
-      "sources": 1,
-      "stock": null,
-      "unit_price": 250.0,
-      "vendor": "Ruvati (online)",
-      "vendor_pn": "prep_bowl"
-    },
-    {
-      "description": "IKEA MACKSJON pull-down faucet",
-      "extended": 109.0,
-      "id": "prep_faucet",
-      "lead_time_weeks": null,
-      "lifecycle": "unknown",
-      "needed": 1.0,
-      "purchased": 1.0,
-      "quoted_lead_weeks": null,
-      "ref": "prep_faucet",
-      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
-      "source_basis": "supplier",
-      "source_names": [
-        "IKEA Renton"
-      ],
-      "sources": 1,
-      "stock": null,
-      "unit_price": 109.0,
-      "vendor": "IKEA Renton",
-      "vendor_pn": "prep_faucet"
-    },
-    {
-      "description": "Second sink cut-out in the island top",
-      "extended": 250.0,
-      "id": "prep_cutout",
-      "lead_time_weeks": null,
-      "lifecycle": "unknown",
-      "needed": 1.0,
-      "purchased": 1.0,
-      "quoted_lead_weeks": null,
-      "ref": "prep_cutout",
-      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
-      "source_basis": "supplier",
-      "source_names": [
-        "the counter fabricator"
-      ],
-      "sources": 1,
-      "stock": null,
-      "unit_price": 250.0,
-      "vendor": "the counter fabricator",
-      "vendor_pn": "prep_cutout"
-    },
-    {
-      "description": "Electrician: receptacle at the pantry shelf",
-      "extended": 350.0,
-      "id": "mw_outlet",
-      "lead_time_weeks": null,
-      "lifecycle": "unknown",
-      "needed": 1.0,
-      "purchased": 1.0,
-      "quoted_lead_weeks": null,
-      "ref": "mw_outlet",
-      "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
-      "source_basis": "supplier",
-      "source_names": [
-        "an electrician"
-      ],
-      "sources": 1,
-      "stock": null,
-      "unit_price": 350.0,
-      "vendor": "an electrician",
-      "vendor_pn": "mw_outlet"
-    },
-    {
-      "description": "LVP: LifeProof Sterling Oak",
-      "extended": 5102.163,
+      "description": "Hybrid plank: OptiMax Cypress Point Herringbone (light greige oak look)",
+      "extended": 7068.7395,
       "id": "floor",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
-      "needed": 1382.7,
-      "purchased": 1382.7,
+      "needed": 1445.55,
+      "purchased": 1445.55,
       "quoted_lead_weeks": null,
       "ref": "floor",
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "Home Depot, 2901 184th St SW, Lynnwood"
+        "Floor & Decor, 13200 Aurora Ave N, Seattle"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 3.69,
-      "vendor": "Home Depot, 2901 184th St SW, Lynnwood",
+      "unit_price": 4.89,
+      "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle",
       "vendor_pn": "floor"
     },
     {
-      "description": "Floating click LVP installation",
-      "extended": 4399.5,
+      "description": "Herringbone hybrid plank installation",
+      "extended": 6913.5,
       "id": "floor_labor",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -522,7 +543,7 @@
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 3.5,
+      "unit_price": 5.5,
       "vendor": "the flooring installer",
       "vendor_pn": "floor_labor"
     },

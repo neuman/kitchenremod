@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "gate": "kitchen.dishwasher_room",
+  "rho": "03f62d69b69771647d0d8f671f11d69806ad554d383d32708670dbb01cd288e5",
+  "code": {
+    "digest": "b4b52e4e4c14a80980a60aa93aaf0161d69ef6226fdaacba7a209f98eaf53252",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "dishwasher_standing_in"
+        ],
+        "1868dc08bbc8017c21e129c03dfa94c253b28982d838ef87252609673de31136",
+        22.5
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C7": "3a985e9f8a2de9f4700331f588f1f9f1d2d9a69b8a65acd0e02f9243bb464a4e",
+      "acceptance:C7": "aeb0de9a0ae1fc1480956a145219a25565c73b4f3a4efba4529b84079b46ce5f"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": 22.5,
+    "limit": 21.0,
+    "units": "in",
+    "comparator": ">=",
+    "settles": "dishwasher standing room",
+    "detail": "open dishwasher door to the island: 22.5 in (limit >= 21 in)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "dishwasher-room"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "e33042dc518042ef7e9254d119d03a51fa18e23a4c4fcb673031b9231bbe7cfd"
+}

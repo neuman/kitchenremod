@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/fd-marcel-red-oak.jpg",
+  "kind": "reference",
+  "description": "Floor & Decor display board: Marcel Red Oak smooth solid hardwood, pale, made in Canada, 5.49 USD per sq ft",
+  "sha256": "a02c7b90d95cd3a4489e82c0dd5c33d037447107deed2b85af036ec101f1f352",
+  "added": "2026-11-22T04:31:06Z",
+  "extractions": [
+    {
+      "what": "Marcel Red Oak, smooth solid hardwood, 3/4 in, made in Canada, pale whitewashed oak; 5.49 USD per sq ft on the store tag",
+      "grounds": [
+        "floor"
+      ]
+    }
+  ]
+}

@@ -110,9 +110,10 @@ def one_spice_in_the_pantry(ctx):
 
 
 def plates_by_the_refrigerator(ctx):
-    """near_use: the dinner plates in the wall cabinet beside the refrigerator,
-    12 ft from the dishwasher they come out of."""
-    return _with(ctx, stow_pins="plates_dinner=w1_u3340:s1")
+    """near_use: the dinner plates on the top shelf of the wall cabinet beside the
+    refrigerator (its lower shelves hold the leftovers tubs), far from the dishwasher
+    they come out of."""
+    return _with(ctx, stow_pins="plates_dinner=w1_u1840:s3")
 
 
 def cups_on_the_top_shelf(ctx):

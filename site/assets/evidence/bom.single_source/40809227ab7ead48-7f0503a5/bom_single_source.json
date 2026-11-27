@@ -1,0 +1,401 @@
+{
+  "single_source": [
+    {
+      "ref": "cabinets",
+      "source": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
+      "basis": "supplier",
+      "suppliers": [
+        "Pius Kitchen and Bath, 2462 1st Ave S, Seattle"
+      ]
+    },
+    {
+      "ref": "cab_install",
+      "source": "IKEA-kitchen installer",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA-kitchen installer"
+      ]
+    },
+    {
+      "ref": "handles",
+      "source": "LynnsGraceland on Amazon",
+      "basis": "supplier",
+      "suppliers": [
+        "LynnsGraceland on Amazon"
+      ]
+    },
+    {
+      "ref": "counter",
+      "source": "a Lynnwood fabricator",
+      "basis": "supplier",
+      "suppliers": [
+        "a Lynnwood fabricator"
+      ]
+    },
+    {
+      "ref": "backsplash",
+      "source": "a tile setter; tile from a Talavera importer (online)",
+      "basis": "supplier",
+      "suppliers": [
+        "a tile setter; tile from a Talavera importer (online)"
+      ]
+    },
+    {
+      "ref": "sink",
+      "source": "The Sink Boutique (online)",
+      "basis": "supplier",
+      "suppliers": [
+        "The Sink Boutique (online)"
+      ]
+    },
+    {
+      "ref": "faucet",
+      "source": "IKEA Renton",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton"
+      ]
+    },
+    {
+      "ref": "knife_strip",
+      "source": "IKEA Renton (KUNGSFORS magnetic knife rack)",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton (KUNGSFORS magnetic knife rack)"
+      ]
+    },
+    {
+      "ref": "demo",
+      "source": "a demolition crew",
+      "basis": "supplier",
+      "suppliers": [
+        "a demolition crew"
+      ]
+    },
+    {
+      "ref": "plumb_reconnect",
+      "source": "a plumber",
+      "basis": "supplier",
+      "suppliers": [
+        "a plumber"
+      ]
+    },
+    {
+      "ref": "undercab_labor",
+      "source": "an electrician",
+      "basis": "supplier",
+      "suppliers": [
+        "an electrician"
+      ]
+    },
+    {
+      "ref": "undercab_lights",
+      "source": "IKEA Renton",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton"
+      ]
+    },
+    {
+      "ref": "drywall_paint",
+      "source": "a painter",
+      "basis": "supplier",
+      "suppliers": [
+        "a painter"
+      ]
+    },
+    {
+      "ref": "fridge_circuit",
+      "source": "an electrician",
+      "basis": "supplier",
+      "suppliers": [
+        "an electrician"
+      ]
+    },
+    {
+      "ref": "ice_line",
+      "source": "a plumber",
+      "basis": "supplier",
+      "suppliers": [
+        "a plumber"
+      ]
+    },
+    {
+      "ref": "pantry_shelves",
+      "source": "IKEA Renton",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton"
+      ]
+    },
+    {
+      "ref": "mw_outlet",
+      "source": "an electrician",
+      "basis": "supplier",
+      "suppliers": [
+        "an electrician"
+      ]
+    },
+    {
+      "ref": "floor",
+      "source": "Floor & Decor, 13200 Aurora Ave N, Seattle",
+      "basis": "supplier",
+      "suppliers": [
+        "Floor & Decor, 13200 Aurora Ave N, Seattle"
+      ]
+    },
+    {
+      "ref": "floor_labor",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ]
+    },
+    {
+      "ref": "floor_prep",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ]
+    },
+    {
+      "ref": "floor_removal",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ]
+    },
+    {
+      "ref": "baseboard",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ]
+    },
+    {
+      "ref": "floor_trim",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ]
+    }
+  ],
+  "accepted_in_writing": [],
+  "covered_by_qualified_alternate": [],
+  "unrecorded": [
+    {
+      "ref": "cabinets",
+      "source": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
+      "basis": "supplier",
+      "suppliers": [
+        "Pius Kitchen and Bath, 2462 1st Ave S, Seattle"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "cab_install",
+      "source": "IKEA-kitchen installer",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA-kitchen installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "handles",
+      "source": "LynnsGraceland on Amazon",
+      "basis": "supplier",
+      "suppliers": [
+        "LynnsGraceland on Amazon"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "counter",
+      "source": "a Lynnwood fabricator",
+      "basis": "supplier",
+      "suppliers": [
+        "a Lynnwood fabricator"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "backsplash",
+      "source": "a tile setter; tile from a Talavera importer (online)",
+      "basis": "supplier",
+      "suppliers": [
+        "a tile setter; tile from a Talavera importer (online)"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "sink",
+      "source": "The Sink Boutique (online)",
+      "basis": "supplier",
+      "suppliers": [
+        "The Sink Boutique (online)"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "faucet",
+      "source": "IKEA Renton",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "knife_strip",
+      "source": "IKEA Renton (KUNGSFORS magnetic knife rack)",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton (KUNGSFORS magnetic knife rack)"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "demo",
+      "source": "a demolition crew",
+      "basis": "supplier",
+      "suppliers": [
+        "a demolition crew"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "plumb_reconnect",
+      "source": "a plumber",
+      "basis": "supplier",
+      "suppliers": [
+        "a plumber"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "undercab_labor",
+      "source": "an electrician",
+      "basis": "supplier",
+      "suppliers": [
+        "an electrician"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "undercab_lights",
+      "source": "IKEA Renton",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "drywall_paint",
+      "source": "a painter",
+      "basis": "supplier",
+      "suppliers": [
+        "a painter"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "fridge_circuit",
+      "source": "an electrician",
+      "basis": "supplier",
+      "suppliers": [
+        "an electrician"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "ice_line",
+      "source": "a plumber",
+      "basis": "supplier",
+      "suppliers": [
+        "a plumber"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "pantry_shelves",
+      "source": "IKEA Renton",
+      "basis": "supplier",
+      "suppliers": [
+        "IKEA Renton"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "mw_outlet",
+      "source": "an electrician",
+      "basis": "supplier",
+      "suppliers": [
+        "an electrician"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "floor",
+      "source": "Floor & Decor, 13200 Aurora Ave N, Seattle",
+      "basis": "supplier",
+      "suppliers": [
+        "Floor & Decor, 13200 Aurora Ave N, Seattle"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "floor_labor",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "floor_prep",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "floor_removal",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "baseboard",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "floor_trim",
+      "source": "the flooring installer",
+      "basis": "supplier",
+      "suppliers": [
+        "the flooring installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    }
+  ],
+  "lines_with_no_manufacturer_recorded": 23,
+  "limit": 0.0
+}

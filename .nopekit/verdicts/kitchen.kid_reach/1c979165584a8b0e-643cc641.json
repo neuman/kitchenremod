@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "gate": "kitchen.kid_reach",
+  "rho": "1c979165584a8b0ef5abe1624e6a91864403a71694da12d24fe35a29a799c55e",
+  "code": {
+    "digest": "5e8a2c694cc21a08b44f3511e6d89b808731e78c182ef3e12a93c3105568669c",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_kid_max_in"
+        ],
+        "79f81904284648ba1b427e828852e5fc5652e8f5819aebc4ecb777adf4009f0d",
+        34.4
+      ],
+      [
+        [
+          "stow_kid_over_in"
+        ],
+        "18cd72996cb532a0b7609f788ad22b98acb801d249a10b95beaba5988692335c",
+        -3.3999999999999986
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C22": "0dfe084fa36013d5cf6847eb32745181e543e1b83de1b55f2a2b39439194ef52",
+      "acceptance:C22": "5fefb70d6178a708408c1c5bb944c0bbce0da12db60d32af310085c74d9f3f7b"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": -3.4,
+    "limit": 0.0,
+    "units": "in",
+    "comparator": "<=",
+    "settles": "highest children's shelf over the small child's shoulder",
+    "detail": "child's shoulder at 34.4 in; highest shelf of theirs above it by: -3.4 in (limit <= 0 in)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "kid-reach"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "23f41ad75762c445ef7956d3dd14eff771aa152d7b5b30ce63f05ef496ef18c3"
+}

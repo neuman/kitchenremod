@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "gate": "bom.availability",
+  "rho": "8950e40e02d1e0d139a859066df44b0b51162fe0cd7b8ff572b21c19adeaacb5",
+  "code": {
+    "digest": "e5c2a051b112c506378fdd84ec03d3085f770254426ac8559f34bfb5a8f0cb2f",
+    "files": [
+      "<pack:sourcing>/bomlib.py",
+      "<pack:sourcing>/gates/sourcing.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "bom",
+          "bom"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "bom",
+          "budget_total"
+        ],
+        "49a591d1ff2417b0fe97251a4a19e8f753b1c54d9f4b931f5a5a5525b0d58f4b",
+        60000.0
+      ],
+      [
+        [
+          "bom",
+          "build_quantity"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ],
+      [
+        [
+          "bom",
+          "charges"
+        ],
+        "fd053ada4e24522a78b3fa3842f44f969cd0ded16e1866650055e4d13cd47c81"
+      ],
+      [
+        [
+          "bom",
+          "currency"
+        ],
+        "80d78a1fa9b71501a051a47776aa3278e6e0fa97b83a72e02141ddfe0d4b486c",
+        "USD"
+      ],
+      [
+        [
+          "bom",
+          "lead_time_budget_weeks"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "bom",
+          "lines"
+        ],
+        "d5869d6495a1be2f69ad08bc6ac604d088ef69cd1b7049f8edae4a714281ceed"
+      ],
+      [
+        [
+          "bom",
+          "schema"
+        ],
+        "ec05e2e7609cd37cc85a36007a2adfeb4a5c9daabccdd9a40d8e63996acd2dc4",
+        "nopekit.bom/1"
+      ],
+      [
+        [
+          "bom"
+        ],
+        "6470277797e9757c0a5d03bcd17856066c824b454fcf749d849c2c4dca676b4e"
+      ],
+      [
+        [
+          "bom.bom"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "bom.lead_time_budget_weeks"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "lead_time_budget_weeks"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "sourcing"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "sourcing.bom"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "sourcing.lead_time_budget_weeks"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {},
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": false,
+    "measured": null,
+    "limit": null,
+    "units": "weeks",
+    "comparator": "<=",
+    "settles": "longest lead time",
+    "detail": "longest lead unknown wk (-); no lead-time budget set (nothing to compare against); 26 unknown, 0 EOL, 0 flagged; no ship date: cabinets(no lead_time_weeks), cab_install(no lead_time_weeks), counter(no lead_time_weeks), backsplash(no lead_time_weeks)",
+    "evidence": [
+      "<out>/bom_availability.json"
+    ],
+    "locators": [
+      {
+        "view": "bom",
+        "target": "cabinets",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "cab_install",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "counter",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "backsplash",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "sink",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "faucet",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "knife_strip",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "demo",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "plumb_reconnect",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "undercab_labor",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "undercab_lights",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "drywall_paint",
+        "kind": "row",
+        "label": "no ship date: no lead_time_weeks",
+        "severity": "",
+        "position": null,
+        "value": null
+      }
+    ],
+    "claims": [
+      "availability",
+      "lead-time",
+      "ship-date",
+      "stock"
+    ],
+    "tier": 0,
+    "pack": "sourcing"
+  },
+  "digest": "a069c5f098ac0f68a1c34b7e4cdbe8333dfe9d77297c355eca2035b9f6fbecc9"
+}

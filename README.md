@@ -25,11 +25,39 @@ draws the chosen one to those numbers over the sink. Seven spring-coil faucets
 (IKEA MAJSJÖN and TAKSJÖN, Kraus Bolden, Delta Antoni and Trinsic Pro, Moen Align,
 Kohler Tournant) and three goosenecks are in it; add one by adding a catalog entry.
 
+Hood and uppers (the owner's sketch, November 2026): a wall-mount chimney hood replaces the old
+hood and the short cabinet over it, its flue cover up to the ceiling. `CATALOG["hood"]` holds five
+30 in ducted hoods (Hauslane, ZLINE x2, Cafe, Cosmo) with prices seen online, and each one's
+`style` (`pyramid`, `glass` or `slab`) sets how the configurator draws it. The 33 in upper over
+the prep counter is split into a 15 in glass-front wine cabinet with a diamond lattice and an 18 in
+cabinet beside the refrigerator. The corner is a Pius WDC2430 diagonal corner wall cabinet (one
+glass door across the corner, two adjustable shelves, 24 in along each wall; face `SE`, fronts
+`diag`). The 27 in upper left of the window is three open oak shelves. What is on show (`show` in `model/inventory.py`: glasses, serving pieces)
+goes to the open shelves and the glass cabinet first.
+
+Contractors' quotes: a quote is a `managed_by` option (*Running the job* in the configurator)
+that puts its one price on the bill in place of the lines whose work it names (`covers`), and
+leaves every line it does not name at the model's own figure: `quoted()` in the model and
+`quoted()` in the configurator do the same. PRORAB Homeworks' estimate 1013 is the first
+(`managed_by="prorab"`); what was read from it is `inputs/prorab-estimate-1013.json`. The PDF
+itself carries the household's personal details and is kept out of the repository
+(`.gitignore`).
+
 Build the site with `tools/build_site.sh`, not a bare `nopekit site build`: it runs the
 build and then `tools/ground_map.py`, which finishes the grounding map (columns CHOICES,
 IMPLICATIONS, CLAIMS; every catalog and yes/no choice swapped through its options so it
 has lines; every claim joined to the choices it is about) and fails if anything on the map
 is joined to nothing. The map stays a drawing on a phone (`site/engineering/index.html`).
+
+New options (`"new": True` in a catalog entry puts a **New** badge on it in the configurator):
+GS cabinet boxes with 27estore high-gloss lacquer doors in any of the 210 RAL Classic colours
+(`model/ral.py`; the swatches fold by RAL family), IKEA SEKTION with TERRSJÖ wave-pattern fronts
+(drawn with their scallops and colour-matched knobs), Pius Kitchen and Bath's Slim Shaker in white oak
+and its four other finishes (a colour with `texture: "wood"` draws oak grain; a line's `rail` sets the
+shaker frame width), and seven floors from Floor & Decor's boards
+of 2026-11-21 (`inputs/fd-*.json`): a herringbone hybrid plank, two NuCore vinyls, two engineered
+and two solid hardwoods. A floor that is not click LVP carries its own install rate and waste;
+a wear layer that was not read is `None` and fails C14 until someone reads it off the box.
 
 The configurator also has a magnetic knife strip option (`CATALOG["knife_strip"]`), an
 "Everyday clutter" layer drawn from the reference photographs (papers, plants, toys: the things

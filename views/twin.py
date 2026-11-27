@@ -183,8 +183,10 @@ def variants(k):
             continue
         if isl == 0 and (prep or mw == "island" or depth != 40.0 or aisle != 48.0):
             continue
+        # the waterfall ends are a selection, not a layout: the configurator draws and prices them
+        # from the island top (configurator.js, bill() and rebuild()), so every layout is without them
         yield dataclasses.replace(base, fridge_at=fridge, pantry=pantry, island_len=isl, island_top_d=depth,
-                                  island_aisle=aisle, prep_sink=prep, microwave_at=mw)
+                                  island_aisle=aisle, prep_sink=prep, microwave_at=mw, island_waterfall="none")
 
 
 # --------------------------------------------------------------------------- #
@@ -300,6 +302,8 @@ def configurator(ctx, k) -> dict:
         for b in st["bays"]:
             row = {n: (round(b[n], 2) if isinstance(b[n], float) else b[n]) for n in ("id", "host", "unit", "kind", "face", "x", "y", "z", "dx", "dy", "dz", "front", "words")}
             row["place"] = k.place_words(b["unit"])
+            if b.get("seen"):
+                row["seen"] = True      # on an open shelf or behind glass: drawn with the doors shut
             row["e"] = how[b["id"]]
             no[b["id"]] = intern(bay_table, tables[0], row)
         puts = [intern(put_table, tables[1], [thing_no[p["t"]], no[p["bay"]], p["x"], p["y"], p["z"], p["rot"]]) for p in st["placed"]]
@@ -350,7 +354,7 @@ def configurator(ctx, k) -> dict:
         "catalog": k.CATALOG, "colors": k.COLORS, "claims": acceptances,
         "money": {"budget": k.CONFIG.budget_usd, "tax": k.CONFIG.sales_tax, "contingency": k.CONFIG.contingency,
                   "permits": k.PERMITS_USD, "floor_area": k.CONFIG.floor_area_sqft,
-                  "floor_order": round(rec["floor_order_sqft"], 1)},
+                  "floor_order": round(rec["floor_order_sqft"], 1), "floor_waste": k.FLOOR_WASTE},
         "people": {"kid_small": k.CONFIG.kid_small_h, "kid_big": k.CONFIG.kid_big_h},
         "wear_limit": acceptances.get("C14", {}).get("limit"),
     }

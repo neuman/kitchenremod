@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "gate": "kitchen.triangle_total",
+  "rho": "d89858ecf600650eee0af7b22b5a49264b49e3ca8d7fb3ebb3604b0eb08308b4",
+  "code": {
+    "digest": "b35a5475b571154d3c901b789c69315c4e9366fa221213e8d95b18dbc912fff2",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "triangle_total_ft"
+        ],
+        "a21db2045584c11afff5a9e8f5f175af1fa4f5da82d23f69a526466361fa3cc6",
+        19.127461475539118
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C4": "ac7d79ecf0b8d1403fd121d7ad1ca90f39e7c9652729768e32e3396f9f96dff8",
+      "acceptance:C4": "fbe6a3b44eb76dd7f6d7e2bade4cdd6bc7bef32872afd91e413d7c72677eab0e"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": 19.13,
+    "limit": 26.0,
+    "units": "ft",
+    "comparator": "<=",
+    "settles": "triangle perimeter",
+    "detail": "the three legs sum to: 19.13 ft (limit <= 26 ft)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "triangle-total"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "6c41aead33514cd26e5f77f78ffe31876bb1296ac35db0fc64ea30d3c8624829"
+}

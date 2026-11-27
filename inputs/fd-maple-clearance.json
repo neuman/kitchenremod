@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/fd-maple-clearance.jpg",
+  "kind": "reference",
+  "description": "Floor & Decor display board: hard maple strip floor on clearance, 4.11 USD per sq ft (was 5.39)",
+  "sha256": "5dfc1c62808d18a2e50c20eace617a11ad77318a88c66d045862faf22379a27c",
+  "added": "2026-11-22T04:31:05Z",
+  "extractions": [
+    {
+      "what": "a maple strip floor, name not legible; CLEARANCE while supplies last, 4.11 USD per sq ft, was 5.39 (24% off); shown beside the store's hardness rating chart",
+      "grounds": [
+        "floor"
+      ]
+    }
+  ]
+}

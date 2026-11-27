@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/pius-slim-shaker-kitchen.png",
+  "kind": "reference",
+  "description": "Kitchen in Pius White Oak Slim Shaker lowers with white slim shaker uppers, black bar pulls",
+  "sha256": "731114821c28891b5c94b3288b4aa6064d89b2d171eb57dfa880391116c4c6a1",
+  "added": "2026-11-26T07:02:59Z",
+  "extractions": [
+    {
+      "what": "Pius White Oak Slim Shaker: oak-veneer lowers and island with white slim-rail shaker uppers, matte black bar pulls and knobs; framed, partial overlay, narrow rails; the look the user sent with https://www.piuskb.com/product-page/natural-slim-shaker",
+      "grounds": [
+        "cab_line"
+      ]
+    }
+  ]
+}

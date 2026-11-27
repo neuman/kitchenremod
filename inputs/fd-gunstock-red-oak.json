@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/fd-gunstock-red-oak.jpg",
+  "kind": "reference",
+  "description": "Floor & Decor display board: Gunstock Red Oak smooth engineered hardwood, 3.69 USD per sq ft",
+  "sha256": "8214c14f71f1703ae3e9d31e91b8f668fb22f3fc847631c30a226048002e517d",
+  "added": "2026-11-22T04:31:06Z",
+  "extractions": [
+    {
+      "what": "Gunstock Red Oak, smooth engineered hardwood, about 3/8 in, narrow planks in random lengths, orange-brown stain; 3.69 USD per sq ft on the store tag",
+      "grounds": [
+        "floor"
+      ]
+    }
+  ]
+}

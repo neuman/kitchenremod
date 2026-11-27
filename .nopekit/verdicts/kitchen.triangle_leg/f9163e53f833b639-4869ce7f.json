@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "gate": "kitchen.triangle_leg",
+  "rho": "f9163e53f833b639ca8000fc6e878fc61ae24b1b9d9ad697eac305756ca40abd",
+  "code": {
+    "digest": "e08d100cb6f095ee1105b3a1dce12fd5dca9cf08521381e6ebd38831de50ec0e",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "leg_fridge_wet_ft"
+        ],
+        "e9752ae7a23a0b25b37e6ca328af2664cc9442b83dace75bc3038845088ccc57",
+        12.77905526524642
+      ],
+      [
+        [
+          "leg_range_fridge_ft"
+        ],
+        "c8d567356e7b20ec69859e31aab01c29ef150901aa88cfaa65e4cb8afd894fc2",
+        8.13506321255233
+      ],
+      [
+        [
+          "leg_wet_range_ft"
+        ],
+        "88084101c90c618d0e87b15ad79181e0eaf9a7e501fedad7f9b55a090cb2a6a0",
+        6.043390558655335
+      ],
+      [
+        [
+          "triangle_longest_ft"
+        ],
+        "e9752ae7a23a0b25b37e6ca328af2664cc9442b83dace75bc3038845088ccc57",
+        12.77905526524642
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C3": "08ca6a4ea44b84cf914c288ce6b5028b87522322d08889062cbee49af7b5ebad",
+      "acceptance:C3": "5c83aca455340c095431d8634b14ffbe643222f1cf42347cadc47a675ab3c2cf"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": false,
+    "measured": 12.78,
+    "limit": 9.0,
+    "units": "ft",
+    "comparator": "<=",
+    "settles": "longest triangle leg",
+    "detail": "sink-range 6.0, range-fridge 8.1, fridge-sink 12.8; longest: 12.78 ft (limit <= 9 ft)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "triangle-leg"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "8e1f6d8e7f32414717cf776f9d18f118f32294ccf172d4b57321ffa897332912"
+}

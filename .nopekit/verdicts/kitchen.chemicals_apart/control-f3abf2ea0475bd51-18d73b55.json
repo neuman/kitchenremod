@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.chemicals_apart",
+  "rho": "f3abf2ea0475bd51f7be5846cdb1253bd656ca9d3b7315dc2cf316c447c533aa",
+  "static": "85b170e43c0175da128515055da7625d2ab664e940563b14a4d05c32aa09fdb6",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "eaf0b04c6d8b72f2ba9f60b7047f5c96cba655b3105500cfd4195272ed32ccc9",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "7512833b39c76227b01b7ea48a57fd3b92cbb0076f37b4986ad311fcf5574a96",
+      "files": {
+        "selftest/bad_configs.py": "64252ac1b87bdac0f9e23a4944e241b8e94e9e79954a165733809d5d5152f5d0",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:soap_in_the_pantry",
+      "expect": "fail",
+      "note": "the dish soap refill pinned to the pantry shelf the snacks are on",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "1700a33a64fda183655ade25f81eb110e725864fc9ecc50949299e2908d693b8",
+    "files": {
+      "model/inventory.py": "831d9f27fce17944f7b534c52d5c19cece88873ce3bdfbf2891d19a0c5b35c39",
+      "model/kitchen.py": "48f2587f561d342299dbfdc58368ee60433420c7dfc3e9e4a23c1cca44b7f187",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "64252ac1b87bdac0f9e23a4944e241b8e94e9e79954a165733809d5d5152f5d0",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_mixed"
+        ],
+        "631f145ab703057be4f7f82bf1277011f0e89d5c919730965b557dac19a0e288"
+      ],
+      [
+        [
+          "stow_mixed_count"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C19": "30fb665129f6922dd476e5397c4f35e6b66108ddd1a5e499cd5516265c71b34b",
+      "acceptance:C19": "a7f551990b89c870be561b379eb04db30cbb0543c39c28c6ac3d16f7774b0419"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_mixed"
+          ],
+          "7acc585478bbe701b58a6ba5d89ed5e4055fce21d238f1bb4e7b6d3733fd1778"
+        ],
+        [
+          [
+            "stow_mixed_count"
+          ],
+          "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+          0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C19": "30fb665129f6922dd476e5397c4f35e6b66108ddd1a5e499cd5516265c71b34b",
+        "acceptance:C19": "a7f551990b89c870be561b379eb04db30cbb0543c39c28c6ac3d16f7774b0419"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 0.0,
+    "limit": 0.0,
+    "units": "cabinets",
+    "detail": "no cabinet holds food and a chemical; holding both: 0 cabinets (limit <= 0 cabinets)",
+    "goalpost": [
+      {
+        "key": "C19",
+        "measured": 0.0,
+        "units": "cabinets",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "cabinets"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "cabinets"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "cabinets"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "cabinets"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:soap_in_the_pantry (the dish soap refill pinned to the pantry shelf the snacks are on): food and chemicals together in: Pantry (the old refrigerator alcove): 1 cabinets (limit <= 0 cabinets)",
+  "measured": 1.0,
+  "limit": 0.0,
+  "units": "cabinets",
+  "digest": "4effa4447b75a0b03a0691b710ae2468749d5b46e44f88aece6678ba85062d0b"
+}

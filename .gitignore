@@ -9,3 +9,9 @@ __pycache__/
 /out/
 /.vscode/launch.json
 # nopekit:end
+
+# Private: kept on this machine, never published. The quote carries the household's names,
+# address, email and phone; the photographs show the inside of their cabinets. Their records
+# (inputs/*.json: what was read from each, no personal details) are tracked; the bytes are not.
+/inputs/data/prorab-estimate-1013.pdf
+/inputs/references/20261113_*.jpg

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "gate": "kitchen.chemicals_apart",
+  "rho": "d58f2f28885fba0781242b75831eb5bb34be23d74e09c3f0064a42365f616d23",
+  "code": {
+    "digest": "eaf0b04c6d8b72f2ba9f60b7047f5c96cba655b3105500cfd4195272ed32ccc9",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_mixed"
+        ],
+        "7acc585478bbe701b58a6ba5d89ed5e4055fce21d238f1bb4e7b6d3733fd1778"
+      ],
+      [
+        [
+          "stow_mixed_count"
+        ],
+        "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+        0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C19": "30fb665129f6922dd476e5397c4f35e6b66108ddd1a5e499cd5516265c71b34b",
+      "acceptance:C19": "a7f551990b89c870be561b379eb04db30cbb0543c39c28c6ac3d16f7774b0419"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": 0.0,
+    "limit": 0.0,
+    "units": "cabinets",
+    "comparator": "<=",
+    "settles": "cabinets holding both food and chemicals",
+    "detail": "no cabinet holds food and a chemical; holding both: 0 cabinets (limit <= 0 cabinets)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "chemicals-apart"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "b28b133c0386173ad96c80392f752aaccd505d56cfaf93031c491f2559f508e2"
+}

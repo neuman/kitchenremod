@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "gate": "kitchen.island_knee",
+  "rho": "5c2e1340b2239b431cfaf0ed88dcc65776888660121dc1cbc5d8f85fe11dcd44",
+  "code": {
+    "digest": "f34dc4ddfc019a5aef762818661157f8f260097c5f87815bf100a54930b1020e",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "island_knee_in"
+        ],
+        "b34f99646d287db0e67fa4f3d5b7715260045d9c6226d860a653be73642ea84f",
+        15.0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C9": "d50a64d921c7feb2a4ae2ca0327e4b0ea391bf36202a824698c6256ae83d0f1e",
+      "acceptance:C9": "c9e9cbd9022bbff2f57d5aebe895bc1e538e719cdee938cae5426a6163903bee"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": 15.0,
+    "limit": 15.0,
+    "units": "in",
+    "comparator": ">=",
+    "settles": "island knee room",
+    "detail": "overhang past the island bases: 15 in (limit >= 15 in)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "island-knee"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "a63586e5fd9c01724e53e7949f13ee323d4aac21525d6ffb2bdd8af84ff30e87"
+}

@@ -33,6 +33,7 @@ _HERE = _os.path.dirname(_os.path.abspath(globals().get("__file__", "model/kitch
 if _HERE not in _sys.path:
     _sys.path.insert(0, _HERE)
 import inventory  # noqa: E402
+import ral  # noqa: E402  (the RAL Classic colours, for the 27estore fronts)
 
 # ----------------------------------------------------------------------------
 # The catalog: every thing that can be chosen, with its price and where the price
@@ -117,6 +118,12 @@ class Config:
     inside 9 ft a leg once the refrigerator is at the hall end; without it the walk
     from the refrigerator to the only sink is 12.7 ft. See PARAMS."""
 
+    island_waterfall: str = "none"
+    """The island top carried down to the floor at its ends in the same stone, mitred at
+    the corner: 'none', 'south' (the end toward the living room, the one seen from the
+    hall and the sofa) or 'both'. Each end is a slab the island top's depth across and
+    counter height tall, at the counter's installed rate, plus the mitre (CATALOG)."""
+
     pantry: str = "open"
     """What the old alcove becomes when the refrigerator leaves it. No wall is
     removed for any of them: 'open' (the recess lined with shelves on its back and
@@ -140,6 +147,9 @@ class Config:
     counter: str = ""
     sink: str = ""
     faucet: str = ""
+    hood: str = "hauslane_wm530_white"
+    """The vent hood: a wall-mount chimney hood whose flue cover runs to the ceiling,
+    in place of the old under-cabinet hood and the short cabinet over it."""
     knife_strip: str = "backsplash"
     """Where the magnetic knife strip hangs. Today it is on the backsplash beside
     the microwave, in the corner. 'backsplash' puts it on the long wall just south
@@ -150,7 +160,9 @@ class Config:
     floor: str = ""
     handles: str = "integrated"
     managed_by: str = "self"
-    """'self': the person hires the trades; 'gc': a general contractor adds 18%."""
+    """'self': the person hires the trades; 'gc': a general contractor adds 18%;
+    'prorab': PRORAB Homeworks' estimate 1013, one price in place of the lines it
+    covers (CATALOG["managed_by"]["prorab"], quoted())."""
     cab_install: str = "pro"
     floor_removal: str = "pro"
 
@@ -203,9 +215,9 @@ for _name, _aid in (("alcove_w", "A1"), ("alcove_d", "A1"),
                     ("kitchen_w", "A3"), ("floor_area_sqft", "A3"), ("fridge_d", "A3"),
                     ("kid_small_h", "A6"), ("kid_big_h", "A6"),
                     ("cab_line", "A2"), ("counter", "A2"), ("floor", "A2"), ("sink", "A2"),
-                    ("faucet", "A2"), ("backsplash", "A2"), ("cab_install", "A2"), ("floor_removal", "A2"),
+                    ("faucet", "A2"), ("hood", "A2"), ("backsplash", "A2"), ("cab_install", "A2"), ("floor_removal", "A2"),
                     ("handles", "A4"), ("lower_color", "A4"), ("upper_color", "A4"),
-                    ("stow_pins", "A7"), ("pantry", "A7")):
+                    ("stow_pins", "A7"), ("pantry", "A7"), ("island_waterfall", "A2")):
     _row = next((r for r in PARAMS if r["name"] == _name), None)
     if _row is None:
         _row = {"name": _name}
@@ -230,6 +242,12 @@ SHOULDER = 0.80          # shoulder height over stature, children 5 to 9
 PANTRY_BACK_D = 12.0     # in, the shelves across the back of the alcove
 PANTRY_SIDE_D = 10.0     # in, the shelves down each side; 40 in of alcove leaves 20 in to reach through
 WALL_H = 96.0            # in, the wall plate. Above it the ceiling is vaulted
+HOOD_Z = 64.0            # in, the hood canopy's underside: 28 in over the cooktop (makers ask 24 to 30 over electric)
+HOOD_D, HOOD_CANOPY_H = 20.0, 10.0      # in, a 30 in chimney hood's canopy, wall to front and bottom to the flue
+HOOD_FLUE_W, HOOD_FLUE_D = 11.0, 10.0   # in, its flue cover. Typical figures, not one maker's
+WDC_W, WDC_D = 24.0, 12.0   # Pius WDC24xx diagonal corner wall cabinet: 24 in along each wall, 12 in deep (inputs: Pius cabinet guide)
+OPEN_SHELF_Z = (54.0, 65.0, 76.0)       # in, the open shelves' undersides: the lowest where the uppers' bottoms are
+OPEN_SHELF_D, OPEN_SHELF_T = 10.0, 1.5  # in, board depth and thickness
 NICHE_Y0 = 30.0          # in from the sink wall: the old refrigerator recess starts where return wall 3 ends
 NICHE_HEAD = 82.0        # in, the underside of the header over the recess's opening. By eye from the photo
 TABLE_Y = 118.0          # in from the sink wall: the dining table's north end. By eye from the photos
@@ -294,13 +312,26 @@ def wall1(c: Config) -> list[dict]:
 
     # uppers, from the corner south
     uz30, uz40 = CAB_TOP - 30, UPPER_TALL_TOP - 40
-    out.append(_box("w1_u_corner", "upper", "upper", 0, 0, uz30, c.upper_d, 24, 30, "E", "corner", "corner wall 24"))
+    # the corner: a Pius WDC2430, a diagonal corner wall cabinet with one door across the corner and two
+    # adjustable shelves, reached in full (not a blind corner). 24 in along each wall, so it takes the corner
+    # of the sink wall too, up to the open shelves. Its face is the diagonal ("SE"); its door is glazed
+    out.append(_box("w1_u_corner", "upper", "upper", 0, 0, uz30, WDC_W, WDC_W, 30, "SE", "diag", "WDC2430 diagonal corner wall, glass door"))
+    out[-1].update(glass=True, side_d=WDC_D, door_w=round(WDC_D * math.sqrt(2), 2))
     out.append(_box("w1_u30", "upper", "upper", 0, 24, uz30, c.upper_d, 30, 30, "E", "door2", "wall 30x30"))
-    out.append(_box("w1_u_fill", "filler", "upper", 0, 54, uz30, c.upper_d, range_y - 54, UPPER_TALL_TOP - uz30, "E", "", "filler"))
-    out.append(_box("w1_u_hood", "upper", "upper", 0, range_y, UPPER_TALL_TOP - 24, c.upper_d, 30, 24, "E", "door2", "wall 30x24 over hood"))
-    out.append(_box("hood", "appliance", "hood", 0, range_y, UPPER_TALL_TOP - 30, 18, 30, 6, "E", "", "hood"))
+    # the filler between that cabinet and the hood, as tall as it: with no cabinet over the hood, nothing taller shows
+    out.append(_box("w1_u_fill", "filler", "upper", 0, 54, uz30, c.upper_d, range_y - 54, CAB_TOP - uz30, "E", "", "filler"))
+    # the chimney hood: its canopy 28 in over the cooktop, its flue cover up to the flat ceiling.
+    # The boxes are the usual envelope of a 30 in wall-mount hood; the drawing takes the shape
+    # from CATALOG["hood"]; no gate reads more than where the boxes are
+    out.append(_box("hood", "appliance", "hood", 0, range_y, HOOD_Z, HOOD_D, 30, HOOD_CANOPY_H, "E", "", "hood canopy"))
+    out.append(_box("hood_flue", "appliance", "hood", 0, range_y + (30 - HOOD_FLUE_W) / 2, HOOD_Z + HOOD_CANOPY_H,
+                    HOOD_FLUE_D, HOOD_FLUE_W, WALL_H - HOOD_Z - HOOD_CANOPY_H, "E", "", "hood flue cover, to the ceiling"))
     out.append(_box("w1_u3040", "upper", "upper", 0, range_y + 30, uz40, c.upper_d, 30, 40, "E", "door2", "wall 30x40"))
-    out.append(_box("w1_u3340", "upper", "upper", 0, range_y + 60, uz40, c.upper_d, 33, 40, "E", "door2", "wall 33x40"))
+    # over the prep counter: a 15 in glass-front wine cabinet, a diamond lattice behind its door, then an
+    # 18 in wall cabinet beside the refrigerator (the contractor's 33 in box, split)
+    out.append(_box("w1_u_wine", "upper", "upper", 0, range_y + 60, uz40, c.upper_d, 15, 40, "E", "door1", "wine cabinet 15x40, glass door"))
+    out[-1].update(glass=True, insert="wine")
+    out.append(_box("w1_u1840", "upper", "upper", 0, range_y + 75, uz40, c.upper_d, 18, 40, "E", "door1", "wall 18x40"))
     if c.fridge_at == "hall":
         out.append(_box("w1_u_fridge", "upper", "upper", 0, fridge_y, UPPER_TALL_TOP - 21, c.base_d, FRIDGE_W, 21, "E", "door2", "wall 36x21 over fridge"))
     else:
@@ -327,7 +358,9 @@ def wall2(c: Config) -> list[dict]:
     out.append(_box("w2_fill_r", "filler", "lower", x, 0, 0, 1.0, c.base_d, c.base_h, "S", "", "filler 1"))
     uz = CAB_TOP - 30
     win_x0 = sink_x - c.window_w / 2
-    out.append(_box("w2_u27", "upper", "upper", 24, 0, uz, 27, c.upper_d, 30, "S", "door2", "wall 27x30"))
+    # open shelves left of the window, where a 27 in wall cabinet was: three solid boards on hidden brackets
+    for i, z in enumerate(OPEN_SHELF_Z):
+        out.append(_box(f"w2_open{i}", "openshelf", "shelf", 24, 0, z, 27, OPEN_SHELF_D, OPEN_SHELF_T, "S", "", "open shelf 27"))
     out.append(_box("w2_u33", "upper", "upper", x + 1.0 - 33, 0, uz, 33, c.upper_d, 30, "S", "door2", "wall 33x30"))
     out.append(_box("window", "window", "window", win_x0, -1, 44, c.window_w, 1, 40, "S", "", "window 49"))
     return out
@@ -356,6 +389,11 @@ def island(c: Config) -> list[dict]:
         out.append(_box(f"isl_b{i}", kind, "lower", x0 + 1, y, 0, c.base_d, w, c.base_h, "W", fronts, label))
     out.append(_box("isl_back", "panel", "lower", x0 + 1 + c.base_d, y0 + over, 0, 0.75, run, c.base_h, "E", "", "island back panel"))
     out.append(_box("isl_top", "counter", "counter", x0, y0, c.base_h, c.island_top_d, c.island_len, c.counter_t, "", "", "island top"))
+    # waterfall ends: the top's stone turned down to the floor, flush with the top's end and its two edges.
+    # The top overhangs the bases by 2 in at each end, so a 1.5 in slab stands clear of them
+    for end in waterfall_ends(c):
+        ye = y0 if end == "north" else y0 + c.island_len - c.counter_t
+        out.append(_box(f"isl_fall_{end}", "waterfall", "counter", x0, ye, 0, c.island_top_d, c.counter_t, c.base_h, "", "", f"waterfall end, {end}"))
     if c.prep_sink:
         ys = y0 + over + (n - 0.5) * w
         out.append(_box("prep_sink", "sink", "sink", x0 + 5, ys - 7.5, c.base_h + c.counter_t - 7, 15, 15, 7.05, "", "", "prep sink 15"))
@@ -363,6 +401,13 @@ def island(c: Config) -> list[dict]:
         ys = y0 + (c.island_len - (c.island_len // STOOL_W) * STOOL_W) / 2 + s * STOOL_W + STOOL_W / 2
         out.append(_box(f"stool{s}", "stool", "stool", x0 + c.island_top_d - 9, ys - 7.5, 0, 15, 15, 25, "", "", "stool"))
     return out
+
+
+def waterfall_ends(c: Config) -> tuple:
+    """Which ends of the island the top turns down at."""
+    if c.island_len <= 0:
+        return ()
+    return {"none": (), "south": ("south",), "both": ("north", "south")}[c.island_waterfall]
 
 
 def alcove(c: Config) -> list[dict]:
@@ -517,12 +562,14 @@ def room(c: Config) -> list[dict]:
 DRAWER_TRAVEL = 20.0     # in, a full-extension drawer pulled out
 DW_DOOR, OVEN_DOOR, FREEZER_TRAVEL, MW_TRAVEL = 26.0, 21.0, 24.0, 16.0
 PANTRY_DOOR_W = 36.0
-SOLID = ("base", "upper", "tall", "appliance", "panel", "filler", "counter", "shelf", "door")
+SOLID = ("base", "upper", "tall", "appliance", "panel", "filler", "counter", "waterfall", "shelf", "openshelf", "door")
 ROOM_SOLID = ("wall", "post", "brick")
 TOL = 0.1                # in; boxes that only touch do not collide
 
 
 def _face_w(b):
+    if b["face"] == "SE":
+        return b["door_w"]          # a diagonal corner cabinet: its face is the door across the corner
     return b["dy"] if b["face"] in ("E", "W") else b["dx"]
 
 
@@ -547,6 +594,8 @@ def front_rects(b: dict) -> list:
         return [[w - 12, w, z0, z1, "corner"]]
     if f == "door2":
         return doors(z0, z1)
+    if f == "diag":
+        return [[0, w, z0, z1, "door"]]
     if f == "door1":
         return [[0, w, z0, z1, "door"]]
     if f == "door1tall":
@@ -584,6 +633,18 @@ def open_volumes(c: Config, boxes: list[dict]) -> list[dict]:
         if not b["face"]:
             continue
         w = _face_w(b)
+        if b["face"] == "SE":
+            # the diagonal door, hinged at its sink-wall end (W, D): its free end swings out from (D, W) through
+            # the room side to square out of the corner. The box round the leaf from 10 degrees open to fully open;
+            # before that it is inside the cabinet's own box
+            hx, hy, pts = b["x"] + b["dx"], b["y"] + b["side_d"], []
+            for a in range(10, 95, 5):
+                ang = math.radians(135 - a)
+                pts += [(hx + s * w * math.cos(ang), hy + s * w * math.sin(ang)) for s in (0.0, 0.5, 1.0)]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            out.append({"id": f"{b['id']}:door0", "of": b["id"], "kind": "door", "x": min(xs), "y": min(ys), "z": b["z"],
+                        "dx": max(xs) - min(xs), "dy": max(ys) - min(ys), "dz": b["dz"]})
+            continue
         if b["kind"] in ("base", "upper", "tall"):
             for i, (u0, u1, z0, z1, kind) in enumerate(front_rects(b)):
                 if kind == "door":
@@ -769,7 +830,21 @@ COLORS = {
     "artisanal_ash": _c("Artisanal Ash", "#B9BCBC"),
     "timber": _c("Timber", "#B08A60"),
     "gs_black": _c("Black", "#1F2023"),
+    # IKEA TERRSJÖ: one colour, a matt terracotta with vertical scallops (`texture` tells the drawing)
+    "terrsjo": {"name": "TERRSJÖ red-brown wave pattern", "hex": "#A9542E", "texture": "wave"},
+    # Pius Kitchen and Bath's Slim Shaker line: five finishes, hex read off product photos, not swatches.
+    # `texture: "wood"` draws a wood grain on the front (oak veneer panel, solid wood frame).
+    "pius_white_oak": {"name": "White Oak (Pius)", "hex": "#CFB08A", "ral": "", "texture": "wood"},
+    "pius_dover_white": _c("Dover White", "#EEEBE3"),
+    "pius_sage": _c("Sage Green", "#9DA88F"),
+    "pius_nordic_ash": {"name": "Nordic Ash", "hex": "#DCCDB6", "ral": "", "texture": "wood"},
+    "pius_shadow_grey": _c("Shadow Grey", "#77797A"),
 }
+# Every RAL Classic colour, as 27estore lacquers them: 'ral_5010' and so on (model/ral.py).
+_RAL_ALL = ral.colors()
+COLORS.update(_RAL_ALL)
+_RAL_ALL_LOW = ["ral_5010", "ral_5002", "ral_5015", "ral_6001", "ral_6029", "ral_8023", "ral_2001", "ral_1023", "ral_3020"]
+_RAL_ALL_UP = ["ral_1013", "ral_9010", "ral_9003", "ral_1014", "ral_7035", "ral_6019"]
 _RAL_LOW = ["ultramarine", "gentian", "sky", "emerald", "mint", "terracotta", "redorange", "yellow", "red"]
 _RAL_UP = ["signalwhite", "purewhite", "oyster", "ivory", "lightgrey", "pastelgreen"]
 _BM = _RAL_LOW + _RAL_UP        # Bofronts matches any Benjamin Moore colour
@@ -834,6 +909,52 @@ CATALOG = {
             "note": "The line in your showroom photo. No public price; a like line sells online at about "
                     "2,540 USD per 10x10, so this figure is a guess. Painted shaker with pulls.",
             "url": "https://www.checkbook.org/wa/seattle/cabinet-suppliers/gs-building-supply/ob7qf"},
+        # `new`: added on 2026-11-21; the configurator marks it New.
+        "gs_27e_lacquer": {
+            "label": "GS boxes + 27estore high-gloss lacquer doors, any RAL colour",
+            "vendor": "GS, 4th Ave S, Seattle + 27estore (online)", "usd_lf": 290.0, "v": "estimate", "new": True,
+            "range": "8,000 to 12,000 USD for this kitchen; ask GS for a boxes-only price",
+            "gloss": True, "integrated": "ask", "sheen": "gloss", "door": "slab",
+            "lower": _RAL_ALL_LOW + [k for k in _RAL_ALL if k not in _RAL_ALL_LOW],
+            "upper": _RAL_ALL_UP + [k for k in _RAL_ALL if k not in _RAL_ALL_UP],
+            "handles": ["integrated", "push", "bar", "begripa", "cup_black", "bar_black"],
+            "note": "Your contractor's GS cabinet boxes with doors and drawer fronts from 27estore: high gloss lacquer "
+                    "on 3/4 in MDF, all four edges lacquered, made to any size up to 4 x 9 ft, in any of the 210 RAL Classic "
+                    "colours shown (27estore says 207; ask which it does not make). 36 USD per sq ft of front (39 list); "
+                    "pearl and metallic colours are 12 USD more per sq ft, which this price leaves out; a gloss back is 60% "
+                    "more; under 40 sq ft pays a small-order fee. A routed pull (model 5330) is offered at extra cost, so ask "
+                    "about the integrated handle. No public price for GS boxes alone: about 100 USD per linear ft is assumed "
+                    "for them, and 27estore's lead time is not stated.",
+            "url": "https://www.27estore.com/high-gloss-color-lacquered-cabinet-doors"},
+        "sektion_terrsjo": {
+            "label": "IKEA SEKTION + TERRSJÖ wave-pattern fronts",
+            "vendor": "IKEA Renton", "usd_lf": 260.0, "v": "estimate", "new": True,
+            "range": "7,500 to 10,000 USD for this kitchen",
+            "gloss": False, "integrated": False, "sheen": "matt", "door": "slab",
+            "lower": ["terrsjo"], "upper": ["ikea_matt_white", "terrsjo"],
+            "handles": ["knob_match", "push", "begripa", "cup_black", "bar_black"],
+            "note": "IKEA's scalloped accent front by Sarah Fager: a matt terracotta door with vertical waves, in one "
+                    "colour only, with a colour-matched knob in the box. 85 USD for 15x30 in and 134 for 18x30 on the "
+                    "store tag in your photo (about 27 to 36 USD per sq ft of front); 24x30 is 164 on ikea.com. Matt, not "
+                    "gloss, and no integrated handle. The uppers here are VOXTORP matt white; TERRSJÖ can go on them too.",
+            "url": "https://www.ikea.com/us/en/p/terrsjoe-door-red-brown-wave-pattern-40605385/"},
+        "pius_slim_shaker": {
+            "label": "Pius Slim Shaker, white oak (assembled, framed)",
+            "vendor": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle", "usd_lf": 200.0, "v": "estimate", "new": True,
+            "range": "5,000 to 8,000 USD for this kitchen; ask Pius for a quote",
+            "gloss": False, "integrated": False, "sheen": "matt", "door": "shaker", "rail": 1.25,
+            "lower": ["pius_white_oak", "pius_sage", "pius_shadow_grey", "pius_nordic_ash"],
+            "upper": ["pius_dover_white", "pius_white_oak", "pius_nordic_ash"],
+            "handles": ["bar_black", "cup_black", "bar", "begripa", "push"],
+            "note": "A slim-rail shaker in white oak: solid wood door frame, oak veneer on an HDF centre panel, solid "
+                    "wood face frame, 1/2 in plywood box, 3/4 in plywood shelves, dovetail drawers, soft-close hinges "
+                    "and full-extension glides; partial overlay doors on a framed box. Sold fully assembled (flat pack "
+                    "on request) and in stock. Also in Dover White, Sage Green, Nordic Ash and Shadow Grey; your "
+                    "photo pairs white uppers with oak lowers. Pius publishes no price: like assembled slim shakers sell "
+                    "online at about 2,800 to 3,300 USD per 10x10 (140 to 165 USD per ft), and real oak from a local "
+                    "showroom costs more, so 200 is a guess. The rail width is not stated; 1.25 in is drawn. Swatch "
+                    "colours are read off photos.",
+            "url": "https://www.piuskb.com/product-page/natural-slim-shaker"},
         "lioher_shop": {
             "label": "Local shop, Lioher finger-pull gloss doors",
             "vendor": "a Seattle-area cabinet shop", "usd_lf": 650.0, "v": "estimate",
@@ -862,6 +983,8 @@ CATALOG = {
         "bar_black": {"label": "Matte black square bar pull, 160 mm centres", "usd_each": 2.2, "v": "seen", "vendor": "Rergy on Amazon, 10 for $21.95",
                       "url": "https://www.amazon.com/dp/B07RZRNTRR?th=1"},
         "bar": {"label": "Bar pulls", "usd_each": 6.0, "v": "estimate", "vendor": "the cabinet supplier", "url": ""},
+        "knob_match": {"label": "TERRSJÖ colour-matched knob (in the box)", "usd_each": 0.0, "v": "seen", "vendor": "IKEA Renton",
+                       "url": "https://www.ikea.com/us/en/p/terrsjoe-door-red-brown-wave-pattern-40605385/"},
     },
     "cab_install": {
         "pro": {"label": "Installer assembles and installs", "usd_lf": 180.0, "v": "estimate",
@@ -946,6 +1069,36 @@ CATALOG = {
                        "style": "gooseneck", "h_in": 15.5, "reach_in": 7.875, "hex": "#C6C8CA", "body": "round", "arm": False,
                        "url": "https://www.homedepot.com/p/203399674"},
     },
+    "hood": {
+        # 30 in wall-mount chimney hoods, ducted, each with a flue cover that reaches a 96 in
+        # ceiling. Prices seen on retailers' pages in November 2026. `style` tells the drawing
+        # what to build: "pyramid" (a sloped canopy), "glass" (a slim body under a tilted glass
+        # canopy) or "slab" (a thin flat canopy). `hex` is the finish; `shell` a second colour
+        # on the canopy where the maker pairs two. Sizes drawn are typical, not the maker's.
+        "hauslane_wm530_white": {"label": "Hauslane WM-530, matte white, pyramid", "usd": 289.99, "v": "seen", "vendor": "Best Buy (online)",
+                                 "style": "pyramid", "hex": "#F1F0EC", "cfm": None,
+                                 "note": "The white one in your sketch, for the least: a convertible pyramid chimney hood in matte white. "
+                                         "289.99 at Best Buy. Its blower rating was not on the page seen; check it is at least 300 CFM.",
+                                 "url": "https://www.bestbuy.com/product/hauslane-30-inches-convertible-wall-range-hood-matte-white/J3GWQPQC6Y"},
+        "zline_kb4stx_wm": {"label": "ZLINE KB4STX-WM-30, stainless with white matte shell, 400 CFM", "usd": 512.99, "v": "seen", "vendor": "Home Depot (online)",
+                            "style": "pyramid", "hex": "#C9CBCD", "shell": "#F1F0EC", "cfm": 400,
+                            "note": "A stainless body with a white matte shell on the canopy, 400 CFM, ducted only. 512.99 at Home Depot.",
+                            "url": "https://www.homedepot.com/p/ZLINE-Kitchen-and-Bath-30-in-400-CFM-Ducted-Vent-Wall-Mount-Range-Hood-with-White-Matte-Shell-in-Stainless-Steel-KB4STX-WM-30/321458108"},
+        "cafe_cvw73014_white": {"label": "Cafe CVW73014MWM, matte white, glass canopy, 350 CFM", "usd": 1034.99, "v": "seen", "vendor": "online retailers (1,034.99 seen at Best Buy)",
+                                "style": "glass", "hex": "#F1F0EC", "cfm": 350,
+                                "note": "GE's Cafe line: a matte white chimney with a glass canopy, 350 CFM, convertible. 1,034.99 at Best Buy.",
+                                "url": "https://www.pcrichard.com/cafe-30-in-convertible-chimney-style-range-hood-with-350-cfm-4-fan-speeds-and-2-halogen-lights-matte-white/CVW73014MWM.html"},
+        "cosmo_63175s": {"label": "Cosmo COS-63175S, stainless, pyramid, 380 CFM", "usd": 214.86, "v": "seen", "vendor": "Home Depot (online)",
+                         "style": "pyramid", "hex": "#C9CBCD", "cfm": 380,
+                         "note": "The cheapest stainless chimney hood seen: Cosmo's Vista pyramid canopy with touch controls, 380 CFM, ducted. "
+                                 "214.86 at Home Depot; 325.99 at Walmart the same week.",
+                         "url": "https://www.homedepot.com/p/Cosmo-30-in-Ducted-Wall-Mount-Range-Hood-in-Stainless-Steel-with-Touch-Controls-LED-Lighting-and-Permanent-Filters-COS-63175S/207084058"},
+        "zline_kl3": {"label": "ZLINE KL3-30, stainless, slim flat canopy, 400 CFM", "usd": 429.95, "v": "seen", "vendor": "ZLINE (online)",
+                      "style": "slab", "hex": "#C9CBCD", "cfm": 400,
+                      "note": "A thin flat canopy under a square flue cover, the plainest shape here; 400 CFM, convertible. 429.95 list at ZLINE; "
+                              "one retailer shows it discontinued, so check stock.",
+                      "url": "https://zlinekitchen.com/products/zline-30-wall-mount-range-hood-stainless-steel-kl3-30"},
+    },
     "knife_strip": {
         # An 18 in magnetic strip, its centre 47 in off the floor: 10 in over the
         # counter, 6 in under the uppers, above both children's shoulders (34 and
@@ -972,7 +1125,9 @@ CATALOG = {
         "paint": {"label": "Painted wall for now", "usd_sqft": 0.0, "v": "estimate", "hex": "#F3F0E8", "vendor": "none", "url": ""},
     },
     "floor": {
-        # wear in mil; usd_sqft is material only
+        # wear in mil; usd_sqft is material only. `kind` is "lvp" unless said; a floor that is
+        # not floating click LVP names its own `install` (labour per sq ft, its label and source)
+        # and `waste`. `wear` None: the maker's figure was not read, so claim C14 fails until it is.
         "flooret_sig_soho": {"label": "Flooret Modin Signature, Soho (natural oak)", "usd_sqft": 4.95, "v": "seen", "wear": 40, "thick_mm": 7, "plank": [9, 72], "hex": "#C8A67A",
                              "vendor": "Flooret (online)", "url": "https://www.flooret.com/products/soho"},
         "flooret_sig_elmstead": {"label": "Flooret Modin Signature, Elmstead (mid brown oak)", "usd_sqft": 4.95, "v": "seen", "wear": 40, "thick_mm": 7, "plank": [9, 72], "hex": "#9E7B56",
@@ -993,6 +1148,46 @@ CATALOG = {
                             "vendor": "a Karndean dealer", "url": "https://carpetexchange.com/karndean/korlok-select-baltic-washed-oak-rkp8101-balticwashedoak.html"},
         "provenza_naturally": {"label": "Provenza Uptown Chic, Naturally Yours", "usd_sqft": 5.09, "v": "seen", "wear": 20, "thick_mm": 8, "plank": [7.15, 60], "hex": "#C6A77F",
                                "vendor": "Contract Furnishings Mart, Everett", "url": "https://nfm.com/provenza-vinyl-uptown-chic-naturally-yours-7-15-x-48-luxury-vinyl-plank/3355304.html"},
+        # Seven boards at Floor & Decor, photographed 2026-11-21 (inputs/fd-*.json). Prices from the store tags;
+        # names, sizes and the rest from the tags where legible and from flooranddecor.com search snippets.
+        "fd_cypress_point_hb": {"label": "OptiMax Cypress Point Herringbone (light greige oak look)", "usd_sqft": 4.89, "v": "tag", "new": True,
+                                "kind": "hybrid", "lay": "herringbone", "wear": None, "thick_mm": 9, "plank": [5, 25], "hex": "#C9B9A4",
+                                "install": {"label": "Herringbone hybrid plank installation", "usd_sqft": 5.50,
+                                            "url": "https://dgfloors.com/herringbone-vinyl-flooring/"}, "waste": 0.15,
+                                "note": "Waterproof, PVC-free hybrid resilient plank with a cork pad, laid as herringbone. 4.89 on the tag; 4.39 seen online. Herringbone costs more to lay and wastes more.",
+                                "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://www.flooranddecor.com/optimax-flooring/cypress-point-herringbone-hybrid-resilient-flooring-101156230.html"},
+        "fd_maple_clearance": {"label": "Hard maple, smooth (clearance; name on the tag not legible)", "usd_sqft": 4.11, "v": "tag", "new": True,
+                               "kind": "solid", "wear": None, "thick_mm": 19, "plank": [3.25, 42], "hex": "#C2A68C",
+                               "install": {"label": "Nail-down hardwood installation", "usd_sqft": 5.00,
+                                           "url": "https://www.homeadvisor.com/cost/flooring/install-wood-flooring"}, "waste": 0.10,
+                               "note": "Clearance, while supplies last: 4.11, was 5.39 (24% off). A maple strip floor under the store's hardness chart; read its name, thickness and finish off the box before counting on it, and buy the whole floor at once.",
+                               "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://www.flooranddecor.com/clearance-wood"},
+        "fd_marcel_red_oak": {"label": "Marcel Red Oak, smooth solid hardwood (pale, made in Canada)", "usd_sqft": 5.49, "v": "tag", "new": True,
+                              "kind": "solid", "wear": 250, "wear_v": "estimate", "thick_mm": 19, "plank": [3.25, 42], "hex": "#D3C6AE",
+                              "install": {"label": "Nail-down hardwood installation", "usd_sqft": 5.00,
+                                          "url": "https://www.homeadvisor.com/cost/flooring/install-wood-flooring"}, "waste": 0.10,
+                              "note": "3/4 in solid red oak, prefinished. A wood floor states no wear layer: 250 mil is the wood above the tongue, which can be sanded and refinished several times.",
+                              "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://www.flooranddecor.com/solid-hardwood-wood"},
+        "fd_gunstock_red_oak": {"label": "Gunstock Red Oak, smooth engineered hardwood", "usd_sqft": 3.69, "v": "tag", "new": True,
+                                "kind": "engineered", "wear": None, "thick_mm": 9.5, "plank": [3.25, 36], "hex": "#9A5F33",
+                                "install": {"label": "Staple-down engineered hardwood installation", "usd_sqft": 4.50,
+                                            "url": "https://www.angi.com/articles/engineered-hardwood-flooring-installation-cost.htm"}, "waste": 0.10,
+                                "note": "3/8 in engineered red oak in a gunstock (orange-brown) stain, random lengths. The wood veneer on top is the wear layer; its thickness was not legible on the tag.",
+                                "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://www.flooranddecor.com/engineered-hardwood-wood/gunstock-red-oak-smooth-engineered-hardwood-100710961.html"},
+        "fd_rustic_natural_red_oak": {"label": "Rustic Natural Red Oak, smooth engineered hardwood (made in USA)", "usd_sqft": 3.69, "v": "tag", "new": True,
+                                      "kind": "engineered", "wear": None, "thick_mm": 9.5, "plank": [3.25, 36], "hex": "#C99A66",
+                                      "install": {"label": "Staple-down engineered hardwood installation", "usd_sqft": 4.50,
+                                                  "url": "https://www.angi.com/articles/engineered-hardwood-flooring-installation-cost.htm"}, "waste": 0.10,
+                                      "note": "3/8 in engineered red oak, natural finish, rustic grade (knots and strong grain). The veneer's thickness was not legible on the tag.",
+                                      "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://www.flooranddecor.com/engineered-hardwood-wood/rustic-natural-red-oak-smooth-engineered-hardwood-101380236.html"},
+        "fd_nucore_honeycomb": {"label": "NuCore Performance Honeycomb (NatureMatch, honey oak look)", "usd_sqft": 3.99, "v": "tag", "new": True,
+                                "kind": "lvp", "wear": None, "thick_mm": 6.5, "plank": [7, 48], "hex": "#CDAE84",
+                                "note": "Waterproof rigid core vinyl with a cork pad; NatureMatch embossing in register with the grain. The wear layer was not legible on the tag.",
+                                "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://www.flooranddecor.com/nucore-performance-flooring/honeycomb-waterproof-rigid-core-luxury-vinyl-plank---cork-pad-101068815.html"},
+        "fd_nucore_glenridge": {"label": "NuCore Glenridge Oak (made in USA)", "usd_sqft": 2.99, "v": "tag", "new": True,
+                                "kind": "lvp", "wear": None, "thick_mm": None, "plank": [7, 48], "hex": "#C2A27E",
+                                "note": "Waterproof rigid core vinyl with a cork pad, the cheapest of the boards. Plank size estimated from the display; the wear layer and thickness were not legible on the tag.",
+                                "vendor": "Floor & Decor, 13200 Aurora Ave N, Seattle", "url": "https://flooranddecor.com/nucore"},
     },
     "floor_removal": {
         "pro": {"label": "Installer removes and hauls the bamboo", "usd_sqft": 3.00, "v": "estimate", "vendor": "the flooring installer",
@@ -1003,6 +1198,31 @@ CATALOG = {
         "self": {"label": "You hire the trades directly", "markup": 0.0, "v": "seen", "vendor": "", "url": ""},
         "gc": {"label": "A general contractor runs it", "markup": 0.18, "v": "seen", "vendor": "a general contractor",
                "url": "https://construction2style.com/contractor-markup-30-percent-normal-what-it-covers/"},
+        # A real quote: one price for the work it lists, in place of the lines below that price the same work.
+        # Read from PRORAB Homeworks' estimate 1013 of 9 November 2026 (inputs/prorab-estimate-1013.json; the PDF
+        # stays on the owner's machine). What it does not name stays on the bill at this model's own figures.
+        "prorab": {"label": "PRORAB Homeworks' quote (estimate 1013)", "markup": 0.0, "v": "quote",
+                   "vendor": "PRORAB Homeworks", "url": "https://prorab.us",
+                   "quote_usd": 50970.0,
+                   "quote_desc": "PRORAB Homeworks estimate 1013, one price: demolition and haul-away (kitchen, bamboo, "
+                                 "carpet, two stair flights); mineral wool under the floor over the addition; subfloor "
+                                 "levelled and 1,237 sq ft of LVP supplied and laid, with 13 stairs and two landings; "
+                                 "cabinets assembled and hung; quartz tops and island top supplied and set, sink cut-outs; "
+                                 "outlets at the island; sink and faucet connected; backsplash wall patched and tiled",
+                   # the lines the quote's own words name: dropped from the bill while it is chosen
+                   "covers": ["demo", "plumb_reconnect", "prep_cutout", "cab_install", "floor", "floor_labor",
+                              "floor_prep", "floor_trim", "floor_removal"],
+                   # it prices quartz in the colour the clients choose: any quartz here is in it; another stone is not
+                   "covers_counter": ["ikea_kasker", "quartz_calacatta", "quartz_premium", "quartz_concrete_light",
+                                      "quartz_concrete", "quartz_soapstone"],
+                   # it sets tile the clients choose: the tile stays on the bill, less a setter's labour
+                   "splash_tile": ["tile", "talavera", "half_talavera", "white_talavera"],
+                   "splash_labour_usd_sqft": 25.0,
+                   "note": "One price for the work in the estimate of 9 November 2026, good to 7 December. Not in it, "
+                           "so still on this bill: the cabinets, sink, faucet and tile you buy; plumbing for an island "
+                           "sink; the refrigerator's new outlet and water line; the pantry outlet and shelves; "
+                           "under-cabinet lights; repainting; baseboards. It also buys the stairs and the insulation "
+                           "over the addition, which no other choice here prices."},
     },
     "pantry": {
         "open": {"label": "Lined with open shelves, walls as they are", "v": "estimate"},
@@ -1013,6 +1233,16 @@ CATALOG = {
         "pantry": {"label": "On a 30 in shelf in the pantry"},
         "island": {"label": "Drawer microwave in the island"},
         "counter": {"label": "On the counter, as today"},
+    },
+    "island_waterfall": {
+        # `usd_end`: the mitre and the extra fabrication for one end, over the slab itself, which is
+        # priced at the chosen counter's installed rate per sq ft. Guides give 400 to 2,500 USD more
+        # per waterfall end in quartz, all told; this model's figure for an end is about 1,600.
+        "none": {"label": "No waterfall", "usd_end": 0.0, "v": "estimate", "vendor": "", "url": ""},
+        "south": {"label": "One end, toward the living room", "usd_end": 600.0, "v": "estimate", "vendor": "the counter fabricator",
+                  "url": "https://bobvila.com/articles/waterfall-countertop"},
+        "both": {"label": "Both ends", "usd_end": 600.0, "v": "estimate", "vendor": "the counter fabricator",
+                 "url": "https://bobvila.com/articles/waterfall-countertop"},
     },
     "fridge_at": {
         "hall": {"label": "Hall end of the long wall (the mock-up)"},
@@ -1035,6 +1265,13 @@ FIXED = {
     "undercab_labor": ("Electrician: under-cabinet lighting", 500.0, "an electrician", "https://homeadvisor.com/cost/electrical/install-under-cabinet-lighting"),
     "undercab_lights": ("IKEA MITTLED LED strips, driver and cords", 250.0, "IKEA Renton", "https://www.ikea.com/us/en/p/mittled-led-kitchen-cntrtp-lighting-strip-dimmable-white-10455434/"),
     "drywall_paint": ("Drywall patch and kitchen repaint", 1500.0, "a painter", "https://www.angi.com/articles/how-much-does-it-cost-paint-room/wa/seattle"),
+    # the chimney hood and the uppers drawn in the owner's sketch of November 2026
+    "hood_install": ("Installer and electrician: wall-mount chimney hood on the old hood's duct and circuit, cabinet over it removed", 750.0,
+                     "an appliance installer", "https://www.bobvila.com/articles/range-hood-installation-cost/"),
+    "glass_doors": ("Glass-panel fronts in the cabinet line's frame: the wine cabinet's door and the corner cabinet's door", 300.0,
+                    "the cabinet supplier", ""),
+    "wine_lattice": ("Diamond wine lattice for the 15 in wall cabinet, white oak", 150.0, "a cabinet shop or online insert maker", ""),
+    "open_shelves": ("Three 27 x 10 in solid oak shelves on hidden brackets", 240.0, "a cabinet shop", ""),
 }
 FRIDGE_MOVE = {
     "fridge_circuit": ("Electrician: new 120 V refrigerator receptacle at the hall end", 700.0, "an electrician", "https://angi.com/articles/cost-to-install-dedicated-circuit.htm"),
@@ -1062,6 +1299,7 @@ FLOOR_WORK = {      # per sq ft of floor, typical
     "floor_labor": ("Floating click LVP installation", 3.50, "the flooring installer", "https://www.countbricks.com/post/lvp-installation-cost"),
     "floor_prep": ("Subfloor prep and levelling", 1.00, "the flooring installer", "https://dgfloors.com/cost-to-install-lvp-flooring/"),
 }
+FLOOR_KIND = {"lvp": "LVP", "hybrid": "Hybrid plank", "solid": "Solid hardwood", "engineered": "Engineered hardwood"}
 FLOOR_WASTE = 0.10          # planks ordered over floor measured; 7% is the low convention, 12 to 15% for diagonal lays
 BASEBOARD_LF, BASEBOARD_USD = 500.0, 3.50   # ASSUMED length; remove and reinstall
 FLOOR_TRIM_USD = 700.0      # transitions at two baths, flush stair nose, scribe at the rail posts
@@ -1087,14 +1325,16 @@ def quantities(c: Config, boxes: list[dict]) -> dict:
     for b in boxes:
         f = b["fronts"]
         fronts += {"drawer3": 3, "door2+drawer": 3, "door2+false": 3, "door2": 2, "door1": 1,
-                   "door1tall": 2, "corner": 1, "microwave": 1}.get(f, 0)
+                   "door1tall": 2, "corner": 1, "diag": 1, "microwave": 1}.get(f, 0)
     run_lf = (c.wall1_len + c.wall2_len + c.island_len) / 12.0
     if c.fridge_at == "hall" and c.pantry == "cabinets":
         run_lf += PANTRY_CAB_LF
     frontage = sum((b["dy"] if b["dx"] <= c.counter_d + 0.01 and b["id"].startswith("top_w1") else b["dx"] if b["id"] == "top_w2" else b["dy"] if b["id"] == "isl_top" else 0) for b in tops)
-    return {"counter_sqft": counter_sqft, "backsplash_sqft": splash_in * c.upper_gap / 144.0,
+    falls = [b for b in boxes if b["kind"] == "waterfall"]
+    return {"waterfall_ends": len(falls), "waterfall_sqft": sum(b["dx"] * b["dz"] for b in falls) / 144.0,
+            "counter_sqft": counter_sqft, "backsplash_sqft": splash_in * c.upper_gap / 144.0,
             "fronts": fronts, "cab_run_lf": run_lf, "counter_frontage_in": frontage,
-            "floor_order_sqft": c.floor_area_sqft * (1 + FLOOR_WASTE)}
+            "floor_order_sqft": c.floor_area_sqft * (1 + CATALOG["floor"][c.floor].get("waste", FLOOR_WASTE))}
 
 
 def bom_lines(c: Config, q: dict) -> list[dict]:
@@ -1110,6 +1350,10 @@ def bom_lines(c: Config, q: dict) -> list[dict]:
         L.append(_line("handles", h["label"], q["fronts"], "each", h["usd_each"], h["vendor"], h["url"], h["v"], "handles"))
     t = cat["counter"][c.counter]
     L.append(_line("counter", "Countertop, installed: " + t["label"], q["counter_sqft"], "sq ft", t["usd_sqft"], t["vendor"], t["url"], t["v"], "counter"))
+    if q["waterfall_ends"]:
+        wf = cat["island_waterfall"][c.island_waterfall]
+        L.append(_line("waterfall_slab", "Island waterfall ends, installed: " + t["label"], q["waterfall_sqft"], "sq ft", t["usd_sqft"], t["vendor"], t["url"], t["v"], "island_waterfall"))
+        L.append(_line("waterfall_mitre", "Waterfall mitre and fabrication, per end", q["waterfall_ends"], "each", wf["usd_end"], wf["vendor"], wf["url"], wf["v"], "island_waterfall"))
     s = cat["backsplash"][c.backsplash]
     if s["usd_sqft"] > 0:
         L.append(_line("backsplash", "Backsplash, installed: " + s["label"], q["backsplash_sqft"], "sq ft", s["usd_sqft"], s["vendor"], s["url"], s["v"], "backsplash"))
@@ -1117,6 +1361,8 @@ def bom_lines(c: Config, q: dict) -> list[dict]:
     L.append(_line("sink", k["label"], 1, "each", k["usd"], k["vendor"], k["url"], k["v"], "sink"))
     f = cat["faucet"][c.faucet]
     L.append(_line("faucet", f["label"], 1, "each", f["usd"], f["vendor"], f["url"], f["v"], "faucet"))
+    hd = cat["hood"][c.hood]
+    L.append(_line("hood", "Vent hood: " + hd["label"], 1, "each", hd["usd"], hd["vendor"], hd["url"], hd["v"], "hood"))
     ks = cat["knife_strip"][c.knife_strip]
     if ks["usd"] > 0 and knife_strip(c):
         L.append(_line("knife_strip", "Magnetic knife strip: " + ks["label"].lower(), 1, "each", ks["usd"], ks["vendor"], ks["url"], ks["v"], "knife_strip"))
@@ -1133,14 +1379,34 @@ def bom_lines(c: Config, q: dict) -> list[dict]:
     for ref, d, usd, ven, url in MICROWAVE[c.microwave_at]:
         L.append(_line(ref, d, 1, "job", usd, ven, url, "estimate", "microwave_at"))
     fl = cat["floor"][c.floor]
-    L.append(_line("floor", "LVP: " + fl["label"], q["floor_order_sqft"], "sq ft", fl["usd_sqft"], fl["vendor"], fl["url"], fl["v"], "floor"))
+    L.append(_line("floor", FLOOR_KIND[fl.get("kind", "lvp")] + ": " + fl["label"], q["floor_order_sqft"], "sq ft", fl["usd_sqft"], fl["vendor"], fl["url"], fl["v"], "floor"))
     for ref, (d, usd, ven, url) in FLOOR_WORK.items():
+        if ref == "floor_labor" and "install" in fl:
+            d, usd, url = fl["install"]["label"], fl["install"]["usd_sqft"], fl["install"]["url"]
         L.append(_line(ref, d, c.floor_area_sqft, "sq ft", usd, ven, url, "estimate", "floor_work"))
     rm = cat["floor_removal"][c.floor_removal]
     L.append(_line("floor_removal", "Old bamboo: " + rm["label"].lower(), c.floor_area_sqft, "sq ft", rm["usd_sqft"], rm["vendor"], rm["url"], rm["v"], "floor_removal"))
     L.append(_line("baseboard", "Baseboard removed and reinstalled", BASEBOARD_LF, "linear ft", BASEBOARD_USD, "the flooring installer", "", "estimate", "floor_work"))
     L.append(_line("floor_trim", "Transitions, stair nose and scribing at the rail", 1, "job", FLOOR_TRIM_USD, "the flooring installer", "", "estimate", "floor_work"))
-    return L
+    mb = cat["managed_by"][c.managed_by]
+    return quoted(c, L, mb) if "quote_usd" in mb else L
+
+
+def quoted(c: Config, L: list[dict], q: dict) -> list[dict]:
+    """The bill with a contractor's quote in it: the quote first, as one line, then
+    every line it does not cover. A backsplash it sets keeps only the tile's price.
+    The configurator's bill() does the same (site/marketing/configurator.js)."""
+    out = [_line("quote", q["quote_desc"], 1, "job", q["quote_usd"], q["vendor"], q["url"], q["v"], "managed_by")]
+    for l in L:
+        if l["ref"] in q["covers"] or (l["ref"] == "counter" and c.counter in q["covers_counter"]):
+            continue
+        if l["ref"] == "backsplash" and c.backsplash in q["splash_tile"]:
+            s = CATALOG["backsplash"][c.backsplash]
+            l = _line("backsplash", "Backsplash tile, set by the quote's tiler: " + s["label"], l["qty_per_unit"], "sq ft",
+                      max(0.0, s["usd_sqft"] - q["splash_labour_usd_sqft"]), s["vendor"].split(";")[-1].strip() if ";" in s["vendor"] else "a tile shop",
+                      s["url"], "estimate", "backsplash")
+        out.append(l)
+    return out
 
 
 def money(c: Config, lines: list[dict]) -> dict:
@@ -1188,12 +1454,13 @@ _FRAME = {"E": ((0.0, -1.0), (1.0, 0.0)), "W": ((0.0, 1.0), (-1.0, 0.0)),
 # what a person calls each place
 PLACE = {
     "corner": "Corner carousel", "w1_b24": "Base between the corner and the range", "w1_b3d30": "Drawers beside the range, prep side",
-    "w1_b33": "Base beside the refrigerator", "w1_b3d36": "Drawers at the hall end", "w1_u_corner": "Corner wall cabinet",
-    "w1_u30": "Wall cabinet beside the hood, corner side", "w1_u_hood": "Cabinet over the hood",
-    "w1_u3040": "Wall cabinet beside the hood, prep side", "w1_u3340": "Wall cabinet over the prep counter",
+    "w1_b33": "Base beside the refrigerator", "w1_b3d36": "Drawers at the hall end", "w1_u_corner": "Corner wall cabinet (glass door)",
+    "w1_u30": "Wall cabinet beside the hood, corner side",
+    "w1_u3040": "Wall cabinet beside the hood, prep side", "w1_u1840": "Wall cabinet beside the refrigerator",
+    "w1_u_wine": "Wine cabinet over the prep counter",
     "w1_u_fridge": "Cabinet over the refrigerator", "w1_u3640": "Wall cabinet at the hall end",
     "w2_b24": "Base left of the sink", "w2_sink": "Under the sink", "w2_b3d18": "Drawers right of the dishwasher",
-    "w2_u27": "Wall cabinet left of the window", "w2_u33": "Wall cabinet over the dishwasher",
+    "w2_open": "Open shelves left of the window", "w2_u33": "Wall cabinet over the dishwasher",
     "pantry": "Pantry (the old refrigerator alcove)", "ctr_range_n": "Counter beside the range, corner side",
     "ctr_range_s": "Counter beside the range, prep side", "ctr_fridge": "End of the long counter",
     "ctr_sink_l": "Counter left of the sink", "ctr_sink_r": "Counter right of the sink",
@@ -1287,6 +1554,32 @@ def bays(c: Config, boxes: list[dict]) -> list[dict]:
             if f == "door2+false":
                 # the bowl, the trap and a disposal take the top and some of the floor: 70% of it is counted
                 cab(b, "under", "undersink", 1.5, w - 1.5, 1.0, 21.0, z0 + 0.75, 14.0, "on the cabinet floor", fill=0.7)
+        elif b["kind"] == "upper" and f == "diag":
+            # two adjustable shelves, three compartments. Each shelf is a pentagon; it is counted as its two
+            # wings, the strip along the long wall (reached as from the east) and the strip along the sink
+            # wall (as from the south), which leaves only the small triangle behind the door's middle
+            sd, W, n = b["side_d"], b["dx"], 3
+            t = b["dz"] / n
+            door = [b["x"] + (W + sd) / 2 + 0.5, b["y"] + (W + sd) / 2 + 0.5]
+            wings = (("a", "E", b["x"] + 0.75, b["y"] + 0.75, sd - 0.75, W - 1.5),
+                     ("b", "S", b["x"] + sd, b["y"] + 0.75, W - sd - 0.75, sd - 0.75))
+            for wid, face, x, y, dx, dy in wings:
+                rows = []
+                for i in range(n):
+                    word = ("bottom shelf", "second shelf", "top shelf")[i]
+                    rows.append(add(b["id"], f"s{i}{wid}", "shelf", face, x, y, b["z"] + i * t + 0.75, dx, dy, t - 1.0, word, pt=door))
+                    rows[-1]["seen"] = bool(b.get("glass"))
+                stacked(rows)
+        elif b["kind"] == "upper" and b.get("insert") == "wine":
+            continue        # a diamond lattice for bottles lying down, not shelves: nothing in the inventory is stowed there
+        elif b["kind"] == "openshelf":
+            above = [o["z"] for o in boxes if o["kind"] == "openshelf" and o["x"] == b["x"] and o["z"] > b["z"]]
+            top = b["z"] + b["dz"]
+            word = ("bottom", "middle", "top")[OPEN_SHELF_Z.index(b["z"])] if b["z"] in OPEN_SHELF_Z else "open"
+            row = add(b["id"], "on", "shelf", b["face"], b["x"] + 0.5, b["y"] + 0.5, top, b["dx"] - 1.0, b["dy"] - 1.0,
+                      (min(above) - top - 0.5) if above else 12.0, f"{word} open shelf", unit="w2_open",
+                      pt=_face_pt(b, _face_w(b) / 2))
+            row["seen"] = True
         elif b["kind"] == "upper" and f in ("door2", "door1", "corner"):
             n = 1 if deep(b) > 20 else max(1, round(b["dz"] / 10.0))
             t = b["dz"] / n
@@ -1294,7 +1587,7 @@ def bays(c: Config, boxes: list[dict]) -> list[dict]:
             for i in range(n):
                 word = "shelf" if n == 1 else ("bottom shelf", "second shelf", "third shelf", "top shelf")[i if i < n - 1 else 3]
                 rows.append(cab(b, f"s{i}", "shelf", 0.75, w - 0.75, 1.0, deep(b) - 0.75, b["z"] + i * t + 0.75, t - 1.0, word, blind=(f == "corner")))
-                rows[-1]["hot"] = b["id"] == "w1_u_hood"       # over the range: steam, grease and a reach over a burner
+                rows[-1]["seen"] = bool(b.get("glass"))         # behind a glass front: on show with the door shut
                 rows[-1]["deep"] = deep(b) > 20                 # over the refrigerator: 2 ft deep and high
             stacked(rows)
         elif b["kind"] == "tall":
@@ -1446,6 +1739,8 @@ def stow(c: Config, boxes: list[dict], f: dict | None = None) -> dict:
             cost += 1.5
         if b.get("deep"):
             cost += {3: 1.5, 2: 0.5, 1: -0.5}[g["freq"]]
+        if b.get("seen"):         # an open shelf or a glass front: what is on show is chosen to be seen
+            cost += -1.0 if g.get("show") else 0.5
         if kind == "susan" or b["blind"]:
             cost += 0.8 * g["freq"]
         others = len(s["kinds"] - {gid})
@@ -1609,8 +1904,8 @@ def stow_table(st: dict) -> list[dict]:
 def build(config: Config | None = None) -> dict:
     """Resolve every derived quantity. Pure, deterministic, no I/O."""
     c = config or CONFIG
-    for g in ("cab_line", "counter", "sink", "faucet", "knife_strip", "backsplash", "floor", "handles",
-              "cab_install", "floor_removal", "managed_by", "pantry", "microwave_at", "fridge_at"):
+    for g in ("cab_line", "counter", "sink", "faucet", "hood", "knife_strip", "backsplash", "floor", "handles",
+              "cab_install", "floor_removal", "managed_by", "pantry", "microwave_at", "fridge_at", "island_waterfall"):
         if getattr(c, g) not in CATALOG[g]:
             raise ValueError(f"{g}={getattr(c, g)!r} is not in CATALOG[{g!r}]: {sorted(CATALOG[g])}")
     if c.knife_strip == "fridge_panel" and c.fridge_at != "hall":
@@ -1639,7 +1934,7 @@ def build(config: Config | None = None) -> dict:
     w1 = sum(b["dy"] for b in boxes if b["id"].startswith("w1_") and b["z"] == 0 and b["kind"] in ("base", "panel", "filler")) + RANGE_W + (FRIDGE_W if c.fridge_at == "hall" else 0)
     w2 = CORNER + sum(b["dx"] for b in boxes if b["id"].startswith("w2_") and b["z"] == 0 and b["id"] != "w2_corner_return") + DW_W
     win = next(b for b in boxes if b["id"] == "window")
-    u_l = next(b for b in boxes if b["id"] == "w2_u27")
+    u_l = next(b for b in boxes if b["id"] == "w2_open0")
     u_r = next(b for b in boxes if b["id"] == "w2_u33")
     window_gap = min(win["x"] - (u_l["x"] + u_l["dx"]), u_r["x"] - (win["x"] + win["dx"]))
 
@@ -1682,7 +1977,7 @@ def build(config: Config | None = None) -> dict:
         "finish_unmet": finish_unmet,
         "finish_unmet_count": len(finish_unmet),
         "handle_integrated": line["integrated"],
-        "floor_wear_mil": fl["wear"],
+        "floor_wear_mil": fl["wear"] or 0,      # not read: nothing to count, so C14 fails
         "knife_strip_to_range_in": (lambda b: (b["y"] - (CORNER + 24 + RANGE_W)) if b else -1.0)(knife_strip(c)),
         "faucet_h_in": CATALOG["faucet"][c.faucet]["h_in"],
         "faucet_style": CATALOG["faucet"][c.faucet]["style"],
@@ -1715,10 +2010,13 @@ def build(config: Config | None = None) -> dict:
 
 # The recorded design. Why these, and what lost, is in decisions/.
 CONFIG = Config(
-    cab_line="sektion_27e_gloss", lower_color="gentian", upper_color="oyster",
-    counter="ikea_kasker", sink="ruvati_32", faucet="majsjon", backsplash="tile",
-    floor="lifeproof_sterling", handles="integrated", managed_by="self",
-    cab_install="self_assemble", floor_removal="pro",
+    fridge_at="hall", pantry="open", island_len=64, island_top_d=40, island_aisle=48,
+    prep_sink=False, microwave_at="counter",
+    cab_line="pius_slim_shaker", lower_color="pius_sage", upper_color="pius_white_oak",
+    handles="cup_black", cab_install="self_assemble",
+    counter="quartz_concrete_light", backsplash="white_talavera", sink="havsen",
+    faucet="kraus_bolden", hood="hauslane_wm530_white", knife_strip="backsplash", floor="fd_cypress_point_hb",
+    floor_removal="pro", managed_by="self",
 )
 
 if __name__ == "__main__":

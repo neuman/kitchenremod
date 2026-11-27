@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "gate": "kitchen.aisle_one_cook",
+  "rho": "95a76a626d79fafa56eac77e69a490d091a1ee685dd59b583d85f6c77118f635",
+  "code": {
+    "digest": "cd43819a99bbbe4ae7cc4c80e2dabec85f9ef8c911526b2b9a6588941b11d7f7",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "work_aisle_in"
+        ],
+        "d02e56545c221cdd393ec7a5919e6e642e78482fd9c903367396e2e8e1d9271b",
+        48.0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C5": "290673a9fa67f4e2e2f7eb700483a3f28f5b548891438e276ba8513b0b18ba90",
+      "acceptance:C5": "6d15edc3d6802995302a3e84c2738ab462cd55e4a74b5eb78bfa04a9473180dd"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": 48.0,
+    "limit": 42.0,
+    "units": "in",
+    "comparator": ">=",
+    "settles": "work aisle width",
+    "detail": "long run to island: 48 in (limit >= 42 in)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "aisle-one"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "dcbc5683c2cbbc0df776e77cc284d24a0d3f914fd795535d7a5181e066c39411"
+}

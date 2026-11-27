@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "gate": "kitchen.floor_wear",
+  "rho": "bb8fab0b7e68cc7dba21802039ba05533e08322294d122348740e05097df8ef4",
+  "code": {
+    "digest": "1bc7dc2c0aebf6720f3b3e800bd97da672494da57e6b21ae148446a303404027",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "floor_wear_mil"
+        ],
+        "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+        0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C14": "a5e49976ef2da5d87a789b0b2c8be0d8ea9aee1b78ce9fc6c6a49538df185042",
+      "acceptance:C14": "a1ba292772ce6fc8417c2c3b688f8ed01c9aa745e2abc718dbf802b215a3a4e7"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": false,
+    "measured": 0.0,
+    "limit": 20.0,
+    "units": "mil",
+    "comparator": ">=",
+    "settles": "floor wear layer",
+    "detail": "stated wear layer: 0 mil (limit >= 20 mil)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "floor-wear"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "00e641a4d47f78015ec3a0a7d30e667aea7c3d939aad73d1b066e56477a41fb5"
+}

@@ -29,15 +29,16 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const signed = (n) => (Math.abs(n) < 0.5 ? "same" : (n > 0 ? "+" : "−") + usd(Math.abs(n)));
-const STORE = "edmonds-kitchen-config-v2";
+const STORE = "edmonds-kitchen-config-v3";
 const PRICE_KEY = { cab_line: "usd_lf", cab_install: "usd_lf", handles: "usd_each", counter: "usd_sqft",
-  backsplash: "usd_sqft", sink: "usd", faucet: "usd", knife_strip: "usd", floor: "usd_sqft", floor_removal: "usd_sqft" };
+  backsplash: "usd_sqft", sink: "usd", faucet: "usd", hood: "usd", knife_strip: "usd", floor: "usd_sqft", floor_removal: "usd_sqft" };
 const UNIT = { cab_line: "linear ft", cab_install: "linear ft", handles: "each", counter: "sq ft",
-  backsplash: "sq ft", sink: "each", faucet: "each", knife_strip: "each", floor: "sq ft", floor_removal: "sq ft" };
+  backsplash: "sq ft", sink: "each", faucet: "each", hood: "each", knife_strip: "each", floor: "sq ft", floor_removal: "sq ft" };
 const BEGRIPA = { white: "#F4F4F0", yellow: "#F5D33B", "light blue": "#9CC4E4", "light red": "#EF6B6B", lilac: "#B79CE0" };
 const BEGRIPA_MIX = ["yellow", "light blue", "light red", "lilac", "white"];     // "mixed": one colour after another along each run
 const BEGRIPA_MIX_SW = "conic-gradient(" + BEGRIPA_MIX.map((n, i) => BEGRIPA[n] + " " + i * 72 + "deg " + (i + 1) * 72 + "deg").join(", ") + ")";
-const BASIS = { seen: "seen online", tag: "store tag", estimate: "estimate" };
+const FLOOR_KIND = { lvp: "LVP", hybrid: "Hybrid plank", solid: "Solid hardwood", engineered: "Engineered hardwood" };
+const BASIS = { seen: "seen online", tag: "store tag", estimate: "estimate", quote: "contractor's quote" };
 
 let T = null;          // twin.json
 let S = null;          // the selection
@@ -47,14 +48,14 @@ let view = { people: "none", flow: false, doors: false, furniture: true, clutter
 function recorded() {
   const r = T.recorded;
   return { fridge_at: r.fridge_at, pantry: r.pantry, island_len: r.island_len, island_top_d: r.island_top_d,
-    island_aisle: r.island_aisle, prep_sink: r.prep_sink, microwave_at: r.microwave_at,
+    island_aisle: r.island_aisle, prep_sink: r.prep_sink, island_waterfall: r.island_waterfall, microwave_at: r.microwave_at,
     cab_line: r.cab_line, lower_color: r.lower_color, upper_color: r.upper_color, handles: r.handles,
-    cab_install: r.cab_install, counter: r.counter, backsplash: r.backsplash, sink: r.sink, faucet: r.faucet, knife_strip: r.knife_strip,
+    cab_install: r.cab_install, counter: r.counter, backsplash: r.backsplash, sink: r.sink, faucet: r.faucet, hood: r.hood, knife_strip: r.knife_strip,
     floor: r.floor, floor_removal: r.floor_removal, managed_by: r.managed_by };
 }
 function normalise(s) {
   // keep a selection inside what the model offers
-  if (s.island_len === 0) { s.prep_sink = false; s.island_top_d = 40; s.island_aisle = 48; if (s.microwave_at === "island") s.microwave_at = "counter"; }
+  if (s.island_len === 0) { s.prep_sink = false; s.island_waterfall = "none"; s.island_top_d = 40; s.island_aisle = 48; if (s.microwave_at === "island") s.microwave_at = "counter"; }
   if (!T.catalog.knife_strip[s.knife_strip]) s.knife_strip = T.recorded.knife_strip;
   if (s.fridge_at === "alcove" && s.knife_strip === "fridge_panel") s.knife_strip = "backsplash";     // no housing to hang it on
   if (s.fridge_at === "alcove") { s.pantry = "open"; if (s.microwave_at === "pantry") s.microwave_at = "counter"; }
@@ -64,28 +65,44 @@ function normalise(s) {
   if (!line.handles.includes(s.handles)) s.handles = line.handles[0];
   return s;
 }
+// the ends of the island its top turns down at (model/kitchen.py, waterfall_ends())
+const waterfallEnds = (s) => (s.island_len ? { none: [], south: ["south"], both: ["north", "south"] }[s.island_waterfall] || [] : []);
 const keyOf = (s) => [s.fridge_at, s.pantry, s.island_len, s.island_top_d, s.island_aisle, s.prep_sink ? 1 : 0, s.microwave_at].join("|");
 const layoutOf = (s) => T.layouts[keyOf(s)];
 const isRecorded = (s) => Object.entries(recorded()).every(([k, v]) => s[k] === v);
 
 // ---------------------------------------------------------------- money
 function bill(s) {
-  const L = layoutOf(s), cat = T.catalog, m = T.money, lines = [];
+  const L = layoutOf(s), cat = T.catalog, m = T.money;
+  let lines = [];
   const add = (group, qty, label) => {
     const o = cat[group][s[group]], price = o[PRICE_KEY[group]];
     const ext = Math.round(qty * price * 100) / 100;
-    if (ext > 0) lines.push({ group, label: label || o.label, qty, unit: UNIT[group], price, ext, vendor: o.vendor, url: o.url, basis: o.v });
+    if (ext > 0) lines.push({ group, ref: group === "cab_line" ? "cabinets" : group, label: label || o.label, qty, unit: UNIT[group], price, ext, vendor: o.vendor, url: o.url, basis: o.v });
   };
   add("cab_line", L.qty.cab_line);
   add("cab_install", L.qty.cab_install, "Cabinets: " + cat.cab_install[s.cab_install].label.toLowerCase());
   add("handles", L.qty.handles);
   add("counter", L.qty.counter, "Countertop, installed: " + cat.counter[s.counter].label);
+  const ends = waterfallEnds(s).length, isl = L.boxes.map((i) => T.boxes[i]).find((b) => b.id === "isl_top");
+  if (ends && isl) {      // each end: the top's depth across, counter height tall, at the counter's rate; and its mitre (model: bom_lines)
+    const t = cat.counter[s.counter], wf = cat.island_waterfall[s.island_waterfall];
+    const qty = Math.round(ends * isl.dx * isl.z / 144 * 100) / 100;
+    lines.push({ group: "island_waterfall", ref: "waterfall_slab", label: "Island waterfall ends, installed: " + t.label, qty, unit: "sq ft", price: t.usd_sqft, ext: Math.round(qty * t.usd_sqft * 100) / 100, vendor: t.vendor, url: t.url, basis: t.v });
+    lines.push({ group: "island_waterfall", ref: "waterfall_mitre", label: "Waterfall mitre and fabrication, per end", qty: ends, unit: "each", price: wf.usd_end, ext: ends * wf.usd_end, vendor: wf.vendor, url: wf.url, basis: wf.v });
+  }
   add("backsplash", L.qty.backsplash, "Backsplash, installed: " + cat.backsplash[s.backsplash].label);
-  add("sink", 1); add("faucet", 1); add("knife_strip", 1, "Magnetic knife strip: " + cat.knife_strip[s.knife_strip].label.toLowerCase());
-  for (const [ref, label, ext, vendor, url, basis] of L.fixed) if (!ref.startsWith("floor") && ref !== "baseboard") lines.push({ group: "work", label, ext, vendor, url, basis });
-  add("floor", m.floor_order, "LVP: " + cat.floor[s.floor].label);
-  for (const [ref, label, ext, vendor, url, basis] of L.fixed) if (ref.startsWith("floor") || ref === "baseboard") lines.push({ group: "floor_work", label, ext, vendor, url, basis });
+  add("sink", 1); add("faucet", 1); add("hood", 1, "Vent hood: " + cat.hood[s.hood].label); add("knife_strip", 1, "Magnetic knife strip: " + cat.knife_strip[s.knife_strip].label.toLowerCase());
+  for (const [ref, label, ext, vendor, url, basis] of L.fixed) if (!ref.startsWith("floor") && ref !== "baseboard") lines.push({ group: "work", ref, label, ext, vendor, url, basis });
+  const fl = cat.floor[s.floor];
+  add("floor", Math.round(m.floor_area * (1 + (fl.waste ?? m.floor_waste)) * 100) / 100, (FLOOR_KIND[fl.kind || "lvp"]) + ": " + fl.label);
+  for (const [ref, label, ext, vendor, url, basis] of L.fixed) if (ref.startsWith("floor") || ref === "baseboard") {
+    // a floor that is not click LVP is laid at its own rate (model/kitchen.py, bom_lines)
+    if (ref === "floor_labor" && fl.install) lines.push({ group: "floor_work", ref, label: fl.install.label, ext: Math.round(m.floor_area * fl.install.usd_sqft * 100) / 100, vendor, url: fl.install.url, basis });
+    else lines.push({ group: "floor_work", ref, label, ext, vendor, url, basis });
+  }
   add("floor_removal", m.floor_area, "Old bamboo: " + cat.floor_removal[s.floor_removal].label.toLowerCase());
+  if (cat.managed_by[s.managed_by].quote_usd) lines = quoted(s, lines, cat.managed_by[s.managed_by]);
   const sub = lines.reduce((a, l) => a + l.ext, 0);
   const markup = sub * cat.managed_by[s.managed_by].markup;
   const cont = (sub + markup) * m.contingency;
@@ -93,7 +110,24 @@ function bill(s) {
   const total = sub + markup + cont + tax + m.permits;
   const floorGroups = ["floor", "floor_work", "floor_removal"];
   const floors = lines.filter((l) => floorGroups.includes(l.group)).reduce((a, l) => a + l.ext, 0);
-  return { lines, sub, markup, cont, tax, permits: m.permits, total, floors, kitchen: sub - floors };
+  const quote = lines.filter((l) => l.group === "quote").reduce((a, l) => a + l.ext, 0);
+  return { lines, sub, markup, cont, tax, permits: m.permits, total, floors, quote, kitchen: sub - floors - quote };
+}
+// A contractor's quote (model/kitchen.py quoted()): the quote first, as one line, then every line it does not cover.
+// A backsplash it sets keeps only the tile's price.
+function quoted(s, lines, q) {
+  const out = [{ group: "quote", ref: "quote", label: q.quote_desc, ext: q.quote_usd, vendor: q.vendor, url: q.url, basis: q.v }];
+  for (const l of lines) {
+    if (q.covers.includes(l.ref) || (l.ref === "counter" && q.covers_counter.includes(s.counter))) continue;
+    if (l.ref === "backsplash" && q.splash_tile.includes(s.backsplash)) {
+      const o = T.catalog.backsplash[s.backsplash], price = Math.max(0, o.usd_sqft - q.splash_labour_usd_sqft);
+      out.push({ ...l, label: "Backsplash tile, set by the quote's tiler: " + o.label, price, ext: Math.round(l.qty * price * 100) / 100,
+        vendor: o.vendor.includes(";") ? o.vendor.split(";").at(-1).trim() : "a tile shop", url: o.url, basis: "estimate" });
+      continue;
+    }
+    out.push(l);
+  }
+  return out;
 }
 const totalWith = (patch) => bill(normalise({ ...S, ...patch })).total;
 
@@ -121,7 +155,7 @@ function checks(s) {
   lay("Fits the room", "C16", (v) => (v ? v + " blocked: " + L.blocked.slice(0, 2).map((p) => p[0].replace(":", " ") + " by " + p[1]).join("; ") : "all " + L.opens.length + " open"));
   lay("Several cooks, a holiday", "C17", (v) => v + " in narrowest (min 36)");
   const wear = T.catalog.floor[s.floor].wear;
-  row("Floors", "C14", wear >= C.C14.limit, wear + " mil (min " + C.C14.limit + ")");
+  row("Floors", "C14", wear != null && wear >= C.C14.limit, wear == null ? "wear layer not read: ask (min " + C.C14.limit + " mil)" : (T.catalog.floor[s.floor].wear_v === "estimate" ? "about " : "") + wear + " mil (min " + C.C14.limit + ")");
   const N = T.stows[L.stow].notes, some = (a, n = 2) => a.slice(0, n).join("; ") + (a.length > n ? "; and " + (a.length - n) + " more" : "");
   lay("A place for everything", "C18", (v) => (v ? v + " with no place: " + some(N.unplaced) : "all " + T.things.length + " things have a place"));
   lay("A place for everything", "C19", (v) => (v ? "together in: " + some(N.mixed) : "no cabinet holds both"));
@@ -167,6 +201,25 @@ function lacquer(hex, sheen) {
   const p = { gloss: [0.14, 1.0, 0.025], satin: [0.42, 0.3, 0.3], matt: [0.75, 0.0, 0.5] }[sheen] || [0.5, 0, 0.5];
   return new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex), roughness: p[0], clearcoat: p[1], clearcoatRoughness: p[2], metalness: 0, envMapIntensity: 1.0 });
 }
+// a wood-veneer front (`texture: "wood"`): vertical grain in world inches, the colour painted in the map
+function woodFront(hex, sheen) {
+  const map = cached("woodfront:" + hex, () => {
+    const r = rng(23);
+    return canvasTex(512, 1024, (g, w, h) => {
+      g.fillStyle = hex; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 14; k++) { g.fillStyle = shade(hex, 0.93 + r() * 0.12); g.globalAlpha = 0.5; g.fillRect(r() * w, 0, 8 + r() * 40, h); }
+      g.globalAlpha = 1;
+      for (let k = 0; k < 260; k++) {       // straight-grain streaks, a few long cathedral arcs
+        g.strokeStyle = "rgba(" + (r() > 0.35 ? "90,60,30" : "255,245,225") + "," + (0.04 + r() * 0.09) + ")"; g.lineWidth = 0.5 + r() * 1.4;
+        const x = r() * w, y = r() * h, len = h * (0.2 + r() * 0.6), bow = r() > 0.9 ? 10 + r() * 14 : (r() - 0.5) * 4;
+        g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + bow, y + len * 0.33, x + bow, y + len * 0.66, x, y + len); g.stroke();
+        g.beginPath(); g.moveTo(x, y - h); g.bezierCurveTo(x + bow, y - h + len * 0.33, x + bow, y - h + len * 0.66, x, y - h + len); g.stroke();
+      }
+    });
+  });
+  map.repeat.set(1 / 24, 1 / 48);     // one tile is 24 in across, 48 in tall
+  const m = lacquer("#ffffff", sheen); m.map = map; m.userData.world = true; return m;
+}
 function steelMat(dark) {
   const maps = cached("steel", () => {
     const r = rng(5);
@@ -178,7 +231,43 @@ function steelMat(dark) {
   });
   return new THREE.MeshPhysicalMaterial({ color: dark ? 0x8a8d91 : 0xcfd1d3, metalness: 1, roughness: dark ? 0.32 : 0.42, roughnessMap: maps.rough, anisotropy: 0.5, envMapIntensity: 1.1 });
 }
+// Herringbone, laid at 45 degrees. Unturned, a plank L x W lies at (kW + jL, kW - jL) and
+// its upright partner W x L at (kW + jL, kW - jL + W); turned 45 degrees that pattern repeats
+// every W*sqrt2 across and L*sqrt2 along, so a tile of m planks across by one period along wraps.
+function herringboneMats(floor) {
+  const [W, L] = floor.plank, m = Math.max(1, Math.round(L / W)), R = Math.SQRT2, tw = m * W * R, tl = L * R;
+  const maps = cached("floorhb:" + floor.hex + W + L, () => {
+    const r = rng(9), tones = [...Array(2 * m)].map(() => 0.86 + r() * 0.26), s = 1024 / tw, H = Math.round(tl * s);
+    const paint = (g, mode) => {
+      g.setTransform(s / R, -s / R, s / R, s / R, 0, 0);      // unturned inches to tile pixels
+      for (let k = -4 * m - 8; k < 6 * m + 8; k++) for (let j = -6; j < 6; j++) {
+        const x = k * W + j * L, y = k * W - j * L;
+        for (const [px, py, dx, dy, t] of [[x, y, L, W, 0], [x, y + W, W, L, 1]]) {
+          const cx = ((px + dx / 2) + (py + dy / 2)) / R, cy = (-(px + dx / 2) + (py + dy / 2)) / R;
+          if (cx < -L || cx > tw + L || cy < -L || cy > tl + L) continue;
+          const idx = 2 * (((k % m) + m) % m) + t, tone = tones[idx], r = rng(101 + idx);   // the same plank on both edges of the tile: the same grain
+          if (mode === "color") {
+            g.fillStyle = shade(floor.hex, tone); g.fillRect(px, py, dx, dy);
+            for (let q = 0; q < 10; q++) {        // grain along the plank
+              g.strokeStyle = "rgba(" + (r() > 0.4 ? "70,45,20" : "255,240,215") + "," + (0.04 + r() * 0.07) + ")"; g.lineWidth = 0.05 + r() * 0.08;
+              g.beginPath(); if (dx > dy) { const yy = py + r() * dy; g.moveTo(px, yy); g.lineTo(px + dx, yy + (r() - 0.5) * 0.3); } else { const xx = px + r() * dx; g.moveTo(xx, py); g.lineTo(xx + (r() - 0.5) * 0.3, py + dy); } g.stroke();
+            }
+            g.strokeStyle = "rgba(40,26,12,0.5)"; g.lineWidth = 0.08; g.strokeRect(px, py, dx, dy);
+          } else {
+            g.fillStyle = "#" + (150 + Math.round(tone * 20)).toString(16).repeat(3); g.fillRect(px, py, dx, dy);
+            g.strokeStyle = "#202020"; g.lineWidth = 0.14; g.strokeRect(px, py, dx, dy);
+          }
+        }
+      }
+    };
+    return { color: canvasTex(1024, H, (g) => paint(g, "color")), bump: canvasTex(1024, H, (g) => paint(g, "bump"), { srgb: false }) };
+  });
+  for (const t of [maps.color, maps.bump]) t.repeat.set(1 / tw, 1 / tl);
+  const mat = new THREE.MeshStandardMaterial({ map: maps.color, bumpMap: maps.bump, bumpScale: 0.6, roughness: 0.46, metalness: 0, envMapIntensity: 0.8 });
+  mat.userData.world = true; return mat;
+}
 function floorMats(floor, W, D) {
+  if (floor.lay === "herringbone") return herringboneMats(floor);
   const [pw, pl] = floor.plank, across = 8, tw = across * pw, tl = 2 * pl;
   const maps = cached("floor:" + floor.hex + pw + pl, () => {
     const r = rng(7), rows = [];
@@ -385,7 +474,7 @@ function worldUV(geo, ox, oy, oz) {
 function box(parent, x, y, z, dx, dy, dz, material, o = {}) {
   dx = Math.max(dx, 0.02); dy = Math.max(dy, 0.02); dz = Math.max(dz, 0.02);
   const r = o.r ? Math.min(o.r, dx / 2.01, dy / 2.01, dz / 2.01) : 0;
-  const geo = r ? new RoundedBoxGeometry(dx, dz, dy, 3, r) : new THREE.BoxGeometry(dx, dz, dy);
+  const geo = r ? new RoundedBoxGeometry(dx, dz, dy, r >= 0.5 ? 3 : r >= 0.2 ? 2 : 1, r) : new THREE.BoxGeometry(dx, dz, dy);   // a small round needs few segments: 3 is 588 triangles a box, 1 is 108
   if (material.userData && material.userData.world) worldUV(geo, x + dx / 2, z + dz / 2, y + dy / 2);
   return place(new THREE.Mesh(geo, material), x, y, z, dx, dy, dz, { ...o, parent });
 }
@@ -424,11 +513,80 @@ function onFace(b, u, z, d) {
 const faceW = (b) => (b.face === "E" || b.face === "W" ? b.dy : b.dx);
 const alongAxis = (b) => (b.face === "E" || b.face === "W" ? "y" : "x");
 
-function drawCabinet(parent, b, mats, s, line, bays) {
+// TERRSJÖ's waves: shallow half-round flutes about 1.6 in apart, standing on the front's face
+function flutes(parent, b, u0, u1, z0, z1, mat) {
+  const g = 0.2, w = u1 - u0 - 2 * g, h = z1 - z0 - 2 * g, n = Math.max(2, Math.round(w / 1.6)), p = w / n;
+  const turn = { E: 0, W: Math.PI, S: -Math.PI / 2, N: Math.PI / 2 }[b.face];
+  const geo = cached("flute:" + p.toFixed(2) + ":" + h.toFixed(2), () => { const q = new THREE.CylinderGeometry(p / 2, p / 2, h, 14, 1, false, 0, Math.PI); q.scale(0.32, 1, 1); return q; });
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.copy(M(...onFace(b, u0 + g + p * (i + 0.5), z0 + g + h / 2, 0.8)));
+    m.rotation.y = turn; m.castShadow = true; m.receiveShadow = true; parent.add(m);
+  }
+}
+
+// A diamond wine lattice filling a wall cabinet behind its glass door, with bottles lying in some of its cells,
+// necks out. Boards run at 45 degrees across the opening, as deep as the cabinet. Drawn for a cabinet on wall 1
+// or the alcove (face E or W): the only one the model has.
+function wineLattice(parent, b, z0, z1, mats) {
+  if (b.face !== "E" && b.face !== "W") return;
+  const S2 = 6.0, th = 0.5, back = b.face === "E" ? b.x + 0.75 : b.x + 1.0, d = b.dx - 1.75, U0 = b.y + 0.75, U1 = b.y + b.dy - 0.75;
+  const wood = woodMat("#c9a57a"), xc = back + d / 2;
+  for (const sl of [1, -1]) {                  // z = sl * u + c: the two families of boards
+    const cs = sl > 0 ? [z0 - U1, z1 - U0] : [z0 + U0, z1 + U1];
+    for (let c = cs[0] + S2 / 2; c < cs[1]; c += S2) {
+      const ua = Math.max(U0, sl > 0 ? z0 - c : c - z1), ub = Math.min(U1, sl > 0 ? z1 - c : c - z0);
+      if (ub - ua < 0.4) continue;
+      const len = (ub - ua) * Math.SQRT2, um = (ua + ub) / 2, zm = sl * um + c;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(d, th, len), wood);
+      m.position.copy(M(xc, um, zm)); m.rotation.x = -Math.atan2(sl, 1); m.castShadow = true; m.receiveShadow = true; parent.add(m);
+    }
+  }
+  const r = rng(Math.round(b.y * 7 + b.z)), cols = ["#4a0f1a", "#1f3b24", "#5a1424", "#2b2a1c", "#c9b77a"];
+  const bmats = cols.map((c) => std(c, { roughness: 0.15, metalness: 0.1 })), foil = std("#7a1d2a", { roughness: 0.4, metalness: 0.5 });
+  const out = b.face === "E" ? 1 : -1, x1 = b.face === "E" ? b.x + b.dx - 0.9 : b.x + 0.9;
+  for (let A = z0 - U1 + S2; A < z1 - U0; A += S2) for (let B = z0 + U0 + S2; B < z1 + U1; B += S2) {
+    const u = (B - A) / 2, z = (A + B) / 2;        // the middle of a diamond: between two boards of each family
+    if (u < U0 + 2 || u > U1 - 2 || z < z0 + 2 || z > z1 - 2 || r() > 0.7) continue;
+    const bl = 7.5, nl = 2.6, bodyC = x1 - out * (nl + bl / 2), neckC = x1 - out * nl / 2;
+    cyl(parent, bodyC, u, z, 1.5, bl, "x", bmats[Math.floor(r() * cols.length)], { cast: false });
+    cyl(parent, neckC, u, z, 0.55, nl, "x", foil, { cast: false });
+  }
+}
+// A diagonal corner wall cabinet (model: fronts "diag", face "SE"; Pius WDC24xx): in plan a pentagon, a wing
+// side_d deep along each wall and one door across the corner between the wings' ends. The carcass is drawn
+// here; the door is an ordinary front, drawn by drawCabinet in a frame turned to the diagonal, hinged at its
+// sink-wall end as the model sweeps it.
+function drawDiagCorner(parent, b, mats, s, line, bays) {
+  const sd = b.side_d || 12, W = b.dx, t = 0.75, z0 = b.z, z1 = b.z + b.dz, H = z1 - z0, inside = mats.carcassUp;
+  const shape = new THREE.Shape([[0, 0], [W, 0], [W, sd], [sd, W], [0, W]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const slab = (z, th, mat) => {       // the outline extruded upward from z: local x, y are plan x, y
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: th, bevelEnabled: false }), mat);
+    m.rotation.x = Math.PI / 2; m.position.set(b.x, z + th, b.y); m.castShadow = true; m.receiveShadow = true; parent.add(m);
+  };
+  slab(z0, t, inside); slab(z1 - t, t, inside);
+  box(parent, b.x, b.y, z0, t, W, H, inside); box(parent, b.x, b.y, z0, W, t, H, inside);              // backs, against both walls
+  box(parent, b.x, b.y + W - t, z0, sd, t, H, inside); box(parent, b.x + W - t, b.y, z0, t, sd, H, inside);  // the wings' ends
+  for (const z of [...new Set((bays || []).filter((y) => y.host === b.id).map((y) => y.z))].sort((p, q) => p - q).slice(1)) slab(z - 0.75, 0.75, mats.shelf);
+  const dw = b.door_w || sd * Math.SQRT2, g = new THREE.Group();
+  g.position.copy(M(b.x + W, b.y + sd, 0)); g.rotation.y = -3 * Math.PI / 4; parent.add(g);   // local +x runs from (W, sd) to (sd, W); local -y is out of the corner
+  drawCabinet(g, { ...b, x: 0, y: 0, dx: dw, dy: 1, face: "N", fronts: "door1", rects: [[0, dw, z0, z1, "door"]] }, mats, s, line, [], true);
+}
+// A square frustum against wall 1 (face E): the canopy of a pyramid hood. bot and top are [out from the wall, along it].
+function frustumE(parent, x0, yc, z0, h, bot, top, material) {
+  const g = new THREE.BoxGeometry(1, 1, 1), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const t = p.getY(i) > 0 ? top : bot; p.setXYZ(i, x0 + (p.getX(i) + 0.5) * t[0], z0 + (p.getY(i) + 0.5) * h, yc + p.getZ(i) * t[1]); }
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, material); m.castShadow = true; m.receiveShadow = true; parent.add(m);
+  return m;
+}
+function drawCabinet(parent, b, mats, s, line, bays, frontsOnly = false) {
+  if (b.fronts === "diag" && !frontsOnly) return drawDiagCorner(parent, b, mats, s, line, bays);
   const body = b.role === "upper" ? mats.upper : mats.lower, inside = b.role === "upper" ? mats.carcassUp : mats.carcass;
   const sinkBase = b.fronts === "door2+false", ew = b.face === "E" || b.face === "W", t = 0.75;
   // the carcass, hollow: a bottom, a back, two sides and, on a wall or tall cabinet, a top. The counter covers a base
   const z0 = b.kind === "base" ? b.z + 4.5 : b.z, z1 = b.z + b.dz - (sinkBase ? 10.5 : 0), H = z1 - z0;
+  if (!frontsOnly) {
   box(parent, b.x, b.y, z0, b.dx, b.dy, t, inside);
   if (b.kind !== "base") box(parent, b.x, b.y, z1 - t, b.dx, b.dy, t, inside);
   if (ew) { box(parent, b.face === "E" ? b.x : b.x + b.dx - t, b.y, z0, t, b.dy, H, inside); box(parent, b.x, b.y, z0, b.dx, t, H, inside); box(parent, b.x, b.y + b.dy - t, z0, b.dx, t, H, inside); }
@@ -439,23 +597,29 @@ function drawCabinet(parent, b, mats, s, line, bays) {
     const ky = b.face === "S" ? [b.y, b.dy - k] : b.face === "N" ? [b.y + k, b.dy - k] : [b.y, b.dy];
     box(parent, kx[0], ky[0], b.z, kx[1], ky[1], 4.5, mats.toe);
   }
+  }
   // a shelf under every compartment the model gives it, but the lowest and the drawers
   const mine = (bays || []).filter((y) => y.host === b.id).sort((p, q) => p.z - q.z);
-  mine.forEach((y, i) => { if (i && y.kind !== "drawer" && y.kind !== "undersink") box(parent, y.x - 0.4, y.y - 0.4, y.z - 0.75, y.dx + 0.8, y.dy + 0.8, 0.75, mats.shelf, { cast: false }); });
+  if (!frontsOnly) mine.forEach((y, i) => { if (i && y.kind !== "drawer" && y.kind !== "undersink") box(parent, y.x - 0.4, y.y - 0.4, y.z - 0.75, y.dx + 0.8, y.dy + 0.8, 0.75, mats.shelf, { cast: false }); });
   const n = { E: [1, 0], W: [-1, 0], S: [0, 1], N: [0, -1] }[b.face], w = faceW(b);
-  if (b.fronts === "corner" && w > 13) panel(parent, b, 0, w - 12, z0, z1, 0.6, body, { gap: 0, r: 0.05 });    // the blind end of a corner cabinet: closed
+  if (!frontsOnly && b.fronts === "corner" && w > 13) panel(parent, b, 0, w - 12, z0, z1, 0.6, body, { gap: 0, r: 0.05 });    // the blind end of a corner cabinet: closed
+  if (!frontsOnly && b.insert === "wine") wineLattice(parent, b, z0 + t, z1 - t, mats);
   (b.rects || []).forEach(([u0, u1, z0, z1, kind], i) => {
     const fg = new THREE.Group();
     if (kind === "mw") { panel(fg, b, u0, u1, z0, z1, 0.8, mats.blackGlass); panel(fg, b, u0 + 2, u1 - 2, z1 - 2.2, z1 - 1.4, 1.5, mats.steelDark, { off: 0.8, gap: 0, r: 0.3 }); parent.add(fg); return; }
     const lowerish = b.role !== "upper" && !(b.kind === "tall" && z0 > 50);   // the upper door of a tall cabinet is handled at its bottom edge
     const jpull = s.handles === "integrated" && line.door !== "shaker" && kind !== "corner", lip = jpull ? 1.25 : 0;
     const [pz0, pz1] = lowerish ? [z0, z1 - lip] : [z0 + lip, z1];
-    if (line.door === "shaker" && kind !== "corner") {
-      const f = 2.25; panel(fg, b, u0, u1, z0, z1, 0.4, body, { r: 0.05 });
+    if ((line.door === "shaker" && kind !== "corner") || b.glass) {
+      // rail: a slim shaker's frame width. A glass front is the same frame round a pane, in any line
+      const f = line.door === "shaker" ? (line.rail || 2.25) : 2.0;
+      if (b.glass) panel(fg, b, u0 + f - 0.3, u1 - f + 0.3, z0 + f - 0.3, z1 - f + 0.3, 0.2, mats.doorGlass, { off: 0.25, gap: 0, r: 0 });
+      else panel(fg, b, u0, u1, z0, z1, 0.4, body, { r: 0.05 });
       panel(fg, b, u0, u0 + f, z0, z1, 0.8, body, { r: 0.06 }); panel(fg, b, u1 - f, u1, z0, z1, 0.8, body, { r: 0.06 });
       panel(fg, b, u0 + f - 0.2, u1 - f + 0.2, z0, z0 + f, 0.8, body, { r: 0.06 }); panel(fg, b, u0 + f - 0.2, u1 - f + 0.2, z1 - f, z1, 0.8, body, { r: 0.06 });
     } else {
       panel(fg, b, u0, u1, pz0, pz1, 0.8, body);
+      if (T.colors[b.role === "upper" ? s.upper_color : s.lower_color].texture === "wave" && kind !== "corner") flutes(fg, b, u0, u1, pz0, pz1, body);
       if (jpull) panel(fg, b, u0, u1, lowerish ? z1 - lip : z0, lowerish ? z1 : z0 + lip, 0.2, lowerish ? mats.recess : mats.recessUp, { r: 0 });
     }
     const mid = (u0 + u1) / 2, ax = alongAxis(b);
@@ -482,6 +646,12 @@ function drawCabinet(parent, b, mats, s, line, bays) {
       const bar = (u, z, d, lu, lz, ld) => { const m = new THREE.Mesh(ax === "y" ? new THREE.BoxGeometry(ld, lz, lu) : new THREE.BoxGeometry(lu, lz, ld), mats.pullBlack); m.position.copy(M(...onFace(b, u, z, d))); m.castShadow = true; fg.add(m); };
       bar(hu, hz, 1.75, horiz ? len : 0.5, horiz ? 0.5 : len, 0.4);
       for (const e of [-1, 1]) bar(horiz ? hu + e * (len / 2 - 0.25) : hu, horiz ? hz : hz + e * (len / 2 - 0.25), 1.2, 0.5, 0.5, 0.8);
+    } else if (s.handles === "knob_match") {
+      // a 1.2 in knob in the front's own colour, near the opening edge; centred on a drawer
+      const horiz = kind === "drawer", hu = horiz ? mid : (u0 < 0.5 && u1 < w - 0.5 ? u1 - 2 : u0 + 2), hz = horiz ? (z0 + z1) / 2 : (lowerish ? z1 - 3 : z0 + 3);
+      const nax = ax === "y" ? "x" : "y";
+      cyl(fg, ...onFace(b, hu, hz, 1.2), 0.25, 0.9, nax, body);
+      cyl(fg, ...onFace(b, hu, hz, 1.85), 0.6, 0.45, nax, body);
     } else if (s.handles === "bar") {
       const horiz = kind === "drawer", len = horiz ? Math.min(7, (u1 - u0) * 0.45) : 6;
       const hu = horiz ? mid : (u0 < 0.5 && u1 < w - 0.5 ? u1 - 2 : u0 + 2), hz = horiz ? (z0 + z1) / 2 : (lowerish ? z1 - 6 : z0 + 6);
@@ -528,7 +698,7 @@ function drawThings(root, ST, s) {
     g.userData.tip = th.label + " · " + bay.place + ", " + bay.words;
     root.add(g);
     // shut away behind a door or in a drawer: not drawn until the cabinets start to open
-    G.items.push({ g, home: [x, y, z], e: bay.e, shut: bay.kind !== "counter" && !(bay.kind === "pantry" && s.pantry === "open" && bay.host.startsWith("pantry_shelf")) });
+    G.items.push({ g, home: [x, y, z], e: bay.e, shut: bay.kind !== "counter" && !bay.seen && !(bay.kind === "pantry" && s.pantry === "open" && bay.host.startsWith("pantry_shelf")) });
   }
 }
 // The exploded view, t from 0 to 1. Doors swing open first. Then each compartment's contents slide out of the
@@ -549,8 +719,9 @@ function applyExplode(t) {
     it.g.position.copy(M(it.home[0] + e[0] * p1 + e[2] * p2, it.home[1] + e[1] * p1 + e[3] * p2, it.home[2] + e[4] * p2));
     it.g.visible = !it.shut || t > 0.005;
   }
-  G.t = t; G.dirty = true;
+  G.t = t; G.dirty = true; shadowsDirty();
 }
+function shadowsDirty() { if (G.renderer) G.renderer.shadowMap.needsUpdate = true; }
 
 // ---- the cabinet labels (an overlay): what is kept in each drawer and behind each door, as a tag on its front.
 // A drawer has one tag. Behind doors and in the pantry there is one for each set of kinds, over the shelves that hold it;
@@ -648,8 +819,21 @@ function drawAppliance(parent, b, mats) {
     panel(parent, b, 2.5, w - 2.5, 31.2, 32.4, 0.25, mats.steelDark, { off: 0.9, gap: 0, r: 0.1 });
     const k = b.face === "S" ? [b.x, b.y, b.dx, b.dy - 3] : [b.x, b.y, b.dx - 3, b.dy]; box(parent, k[0], k[1], 0, k[2], k[3], 4.5, mats.toe);
   } else if (b.role === "hood") {
-    box(parent, b.x, b.y + 0.2, b.z + 1.5, b.dx, b.dy - 0.4, b.dz - 1.5, mats.steel, { r: 0.3 });
-    box(parent, b.x, b.y + 0.2, b.z, b.dx + 2, b.dy - 0.4, 1.5, mats.steel, { r: 0.3 });
+    // a chimney hood (catalog.hood): the canopy in its style, the flue cover up to the ceiling
+    const spec = T.catalog.hood[S.hood] || {}, steel = !spec.hex || spec.hex === "#C9CBCD";
+    const fin = steel ? mats.steel : std(spec.hex, { roughness: 0.55 }), shell = spec.shell ? std(spec.shell, { roughness: 0.55 }) : fin;
+    const flue = T.boxes.find((o) => o.id === "hood_flue") || { dx: 10, dy: 11 };
+    if (b.id === "hood_flue") { box(parent, b.x, b.y, b.z, b.dx, b.dy, b.dz, shell, { r: 0.15 }); return; }
+    const band = 2.5, yc = b.y + b.dy / 2;
+    box(parent, b.x, b.y, b.z, b.dx, b.dy, band, fin, { r: 0.25 });
+    box(parent, b.x + 1.5, b.y + 1.5, b.z - 0.05, b.dx - 3, b.dy - 3, 0.1, mats.steelDark, { cast: false });     // the filters underneath
+    if (spec.style === "slab") box(parent, b.x, yc - flue.dy / 2, b.z + band, flue.dx, flue.dy, b.dz - band, shell, { r: 0.15 });
+    else if (spec.style === "glass") {
+      box(parent, b.x, yc - flue.dy / 2, b.z + band, flue.dx, flue.dy, b.dz - band, shell, { r: 0.15 });
+      const gx0 = b.dx - 1, gz0 = b.z + band + 0.3, gx1 = flue.dx, gz1 = b.z + b.dz - 0.5, len = Math.hypot(gx1 - gx0, gz1 - gz0);
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(len, 0.3, b.dy - 1), mats.hoodGlass);
+      pane.position.copy(M(b.x + (gx0 + gx1) / 2, yc, (gz0 + gz1) / 2)); pane.rotation.z = Math.atan2(gz1 - gz0, gx1 - gx0); parent.add(pane);
+    } else frustumE(parent, b.x, yc, b.z + band, b.dz - band, [b.dx, b.dy], [flue.dx, flue.dy], shell);
   } else if (b.role === "microwave") {
     box(parent, b.x, b.y, b.z, b.dx, b.dy, b.dz, std("#1b1d20", { roughness: 0.35, metalness: 0.4 }), { r: 0.4 });
     const f = { ...b, face: b.face || "S" }; panel(parent, f, 1, faceW(f) - 5, b.z + 1, b.z + b.dz - 1, 0.15, mats.blackGlass, { gap: 0, r: 0 });
@@ -758,7 +942,7 @@ function drawClutter(root, s, byId, mats) {
   // ---- the sink wall: a shopping bag left on the counter
   box(root, 121, 6, Z, 13, 7, 14, c("#2a63b8", { roughness: 0.9 }), { r: 0.8 });
   const win = byId.window; if (win) { cyl(root, win.x + win.dx * 0.3, 3.5, 75, 0.06, 14, "z", c("#444"), { cast: false }); pot(win.x + win.dx * 0.3, 3.5, 62, 3, 5, "#b9643c"); bush(win.x + win.dx * 0.3, 3.5, 64, 4.2); }
-  for (const [x, y, z] of [[6, 12, 84], [6, 40, 84], [40, 6, 84], [122, 6, 84]]) { pot(x, y, z, 1.8, 3, "#f3f1ea"); bush(x, y, z + 2, 2.2, "#5a9a52"); }
+  for (const [x, y, z] of [[6, 12, 84], [6, 40, 84], [122, 6, 84]]) { pot(x, y, z, 1.8, 3, "#f3f1ea"); bush(x, y, z + 2, 2.2, "#5a9a52"); }
   // ---- the island, if there is one: the mail and a fruit bowl at the seats' end
   const isl = byId.isl_top; if (isl) { box(root, isl.x + isl.dx - 14, isl.y + 6, isl.z + isl.dz, 9, 11, 0.5, c("#f3f1ea")); cyl(root, isl.x + isl.dx - 12, isl.y + isl.dy - 12, isl.z + isl.dz + 1.6, 5.5, 3.2, "z", c("#d9d3c3"), { r2: 3 }); for (const [dx, dy, hex] of [[-1.5, 0, "#e0a22a"], [1.6, 0.8, "#c5402c"], [0, -1.8, "#e98a1f"]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), c(hex)); m.position.copy(M(isl.x + isl.dx - 12 + dx, isl.y + isl.dy - 12 + dy, isl.z + isl.dz + 3.4)); root.add(m); } }
   // ---- by the pillar and the office wall: the two steel bins, a shoebox on a carton
@@ -793,8 +977,13 @@ function drawClutter(root, s, byId, mats) {
 function initScene(host) {
   G.host = host;
   const r = (G.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" }));
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // A browser that has lost its GPU draws WebGL in software, where every frame takes about a second: there,
+  // draw at 1x and leave out the ambient-occlusion pass (?quality=full puts them back).
+  const gl = r.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  G.soft = !/[?&]quality=full\b/.test(location.search) && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "");
+  r.setPixelRatio(G.soft ? 1 : Math.min(devicePixelRatio, 2));
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.shadowMap.autoUpdate = false;     // the sun is fixed: the shadow map is redrawn when the scene changes (shadowsDirty), not each frame
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.8;
   host.append(r.domElement);
   RectAreaLightUniformsLib.init();
@@ -807,7 +996,7 @@ function initScene(host) {
   G.cam = new THREE.PerspectiveCamera(42, 1, 3, 4000);
   G.ctl = new OrbitControls(G.cam, r.domElement);
   Object.assign(G.ctl, { enableDamping: true, dampingFactor: 0.08, maxPolarAngle: Math.PI / 2 - 0.02, minDistance: 12, maxDistance: 900 });
-  G.ctl.addEventListener("change", () => (G.dirty = true));
+  G.ctl.addEventListener("change", () => { G.dirty = true; G.camMoved = true; });
   // daylight: sun through the south gable, sky from each window, the skylight, and a little bounce
   G.scene.add(new THREE.HemisphereLight(0xdfe9f5, 0xc9b79c, 0.22));
   const sun = new THREE.DirectionalLight(0xfff0dc, 1.7);
@@ -821,7 +1010,7 @@ function initScene(host) {
   area(0xffffff, 2.6, 32, 36, [82, 38, 95], [82, 38, 0]);         // skylight over the sink run
   area(0xfff3e2, 0.8, 52, 80, [228, 78, 40], [228, 200, 40]);      // office slider
   for (const [x, y] of [[9, 40], [9, 105], [9, 137], [38, 9], [122, 9]]) { const p = new THREE.PointLight(0xffe2b8, 140, 60, 2); p.position.copy(M(x, y, 52.5)); G.scene.add(p); }
-  try {
+  if (!G.soft) try {
     const rt = new THREE.WebGLRenderTarget(4, 4, { samples: 4, type: THREE.HalfFloatType });
     G.composer = new EffectComposer(r, rt);
     G.composer.addPass(new RenderPass(G.scene, G.cam));
@@ -856,12 +1045,15 @@ function initScene(host) {
   (function loop() {
     requestAnimationFrame(loop);
     if (!visible || document.hidden) return;
-    if (G.ctl.update() || G.dirty) { frame(); G.dirty = false; }
+    const moving = G.ctl.update() || G.camMoved, now = performance.now(); G.camMoved = false;
+    if (moving) { frame(true); G.dirty = false; G.settle = now; }
+    else if (G.dirty) { frame(false); G.dirty = false; G.settle = 0; }
+    else if (G.settle && now - G.settle > 150) { frame(false); G.settle = 0; }
   })();
 }
-function frame() {
+function frame(fast) {
   fadeWalls(); placeLabels();
-  if (G.composer) { try { G.composer.render(); return; } catch (e) { G.composer = null; } }
+  if (G.composer && !fast) { try { G.composer.render(); return; } catch (e) { G.composer = null; } }
   G.renderer.render(G.scene, G.cam);
 }
 function resize() {
@@ -898,7 +1090,7 @@ function fadeWalls() {
     if (w.hidden === hide) continue;
     // `transparent` is compiled into the wall's shader: without needsUpdate a wall that was solid when the scene
     // was built stays solid when it should fade, and walls come and go with the order things were clicked in
-    w.hidden = hide; w.mesh.material.opacity = hide ? 0.06 : 1; w.mesh.material.transparent = hide; w.mesh.material.depthWrite = !hide; w.mesh.material.needsUpdate = true; w.mesh.castShadow = !hide;
+    w.hidden = hide; w.mesh.material.opacity = hide ? 0.06 : 1; w.mesh.material.transparent = hide; w.mesh.material.depthWrite = !hide; w.mesh.material.needsUpdate = true; w.mesh.castShadow = !hide; shadowsDirty();
   }
 }
 function captureEnv() {
@@ -927,7 +1119,8 @@ function rebuild() {
   let begripaN = 0;
   if (view.begripa !== "mixed" && !BEGRIPA[view.begripa]) view.begripa = "yellow";
   const mats = {
-    lower: lacquer(lowerHex, line.sheen), upper: lacquer(upperHex, line.sheen),
+    lower: T.colors[s.lower_color].texture === "wood" ? woodFront(lowerHex, line.sheen) : lacquer(lowerHex, line.sheen),
+    upper: T.colors[s.upper_color].texture === "wood" ? woodFront(upperHex, line.sheen) : lacquer(upperHex, line.sheen),
     carcass: std(shade(lowerHex, 0.92), { roughness: 0.5 }), carcassUp: std(shade(upperHex, 0.97), { roughness: 0.5 }),
     toe: std("#1c1c1c", { roughness: 0.7 }), recess: std(shade(lowerHex, 0.3), { roughness: 0.9 }), recessUp: std(shade(upperHex, 0.5), { roughness: 0.9 }),
     shelf: std("#eeece6", { roughness: 0.6 }), drawer: std("#e4e2dc", { roughness: 0.55 }),
@@ -936,6 +1129,8 @@ function rebuild() {
     counter: stoneMat(counter, s.counter), begripa: () => begripaMats[view.begripa === "mixed" ? BEGRIPA_MIX[begripaN++ % BEGRIPA_MIX.length] : view.begripa],
     wall: () => std("#f3f0e9", { roughness: 0.93 }), trim: std("#f7f5f0", { roughness: 0.6 }),
     glass: new THREE.MeshPhysicalMaterial({ color: 0xdfeef6, transparent: true, opacity: 0.16, roughness: 0.02, metalness: 0, envMapIntensity: 1.4 }),
+    doorGlass: new THREE.MeshPhysicalMaterial({ color: 0xe6f0f2, transparent: true, opacity: 0.14, roughness: 0.03, metalness: 0, envMapIntensity: 1.6, depthWrite: false }),
+    hoodGlass: new THREE.MeshPhysicalMaterial({ color: 0xcfdfe4, transparent: true, opacity: 0.4, roughness: 0.04, metalness: 0, envMapIntensity: 1.6 }),
   };
   // ---- the room
   const V = T.vault || [[-5, 96], [185, 150], [277, 120]], WH = T.wall_h || 96;
@@ -1029,6 +1224,7 @@ function rebuild() {
       box(root, b.x - 2.5, 0, b.z, 2.5, 1.2, b.dz, mats.trim); box(root, b.x + b.dx, 0, b.z, 2.5, 1.2, b.dz, mats.trim); box(root, b.x + b.dx / 2 - 0.75, 0, b.z, 1.5, 1.0, b.dz, mats.trim);
       const pane = new THREE.Mesh(new THREE.PlaneGeometry(b.dx, b.dz), new THREE.MeshBasicMaterial({ map: skyTex(), toneMapped: false })); pane.position.copy(M(b.x + b.dx / 2, 0.25, b.z + b.dz / 2)); root.add(pane);
     } else if (b.kind === "shelf") box(root, b.x, b.y, b.z, b.dx, b.dy, b.dz, woodMat("#d8c7a6"), { r: 0.1 });
+    else if (b.kind === "openshelf") box(root, b.x, b.y, b.z, b.dx, b.dy, b.dz, T.colors[s.upper_color].texture === "wood" ? mats.upper : woodMat("#c9a57a"), { r: 0.12 });
     else if (b.kind === "door") {       // the pantry door, hinged at its north edge: it opens west, into the kitchen
       const fg = new THREE.Group(), pivot = new THREE.Group(), hx = b.x + b.dx / 2, hy = b.y;
       pivot.position.copy(M(hx, hy, 0)); fg.position.copy(M(-hx, -hy, 0)); pivot.add(fg); root.add(pivot);
@@ -1070,6 +1266,7 @@ function rebuild() {
     if (win && sill < 54) { box(root, 0, 0, sill, win.x - 2.5, 0.35, 54 - sill, sm, { cast: false }); box(root, win.x + win.dx + 2.5, 0, sill, 138 - (win.x + win.dx + 2.5), 0.35, 54 - sill, sm, { cast: false }); }
   }
   const glow = new THREE.MeshBasicMaterial({ color: 0xfff0d8, toneMapped: false });
+  { const isl = byId.isl_top; if (isl) for (const end of waterfallEnds(s)) box(root, isl.x, end === "north" ? isl.y : isl.y + isl.dy - isl.dz, 0, isl.dx, isl.dz, isl.z + 0.02, mats.counter, { r: 0.18 }); }
   for (const i of L.boxes) { const b = T.boxes[i]; if (b.kind === "upper" && b.z < 60 && b.id !== "w1_u_hood") { if (b.face === "E") box(root, 2, b.y + 1.5, b.z - 0.25, 0.8, b.dy - 3, 0.2, glow, { cast: false }); else box(root, b.x + 1.5, 2, b.z - 0.25, b.dx - 3, 0.8, 0.2, glow, { cast: false }); } }
   // ---- the ceiling: a vault rising from the long wall to a ridge beam, with the skylight. Indoors only.
   const ceil = std("#f5f2eb", { roughness: 0.95, side: THREE.DoubleSide });
@@ -1133,20 +1330,31 @@ function save() { try { localStorage.setItem(STORE, JSON.stringify({ S, view }))
 function choice(field, options, { delta = true, sub = null } = {}) {
   const now = bill(S).total;
   return el("div", { class: "cfg-choices", role: "radiogroup" }, options.map(([value, label, disabled]) => {
-    const on = S[field] === value;
+    const on = S[field] === value, fresh = !!(T.catalog[field] && T.catalog[field][value] && T.catalog[field][value].new);
     const d = delta && !on && !disabled ? totalWith({ [field]: value }) - now : null;
     return el("button", { class: "cfg-choice" + (on ? " is-on" : ""), type: "button", role: "radio", "aria-checked": String(on), disabled: !!disabled,
       onclick: () => set({ [field]: value }) },
-      el("span", { class: "cfg-choice-label", text: label }),
+      el("span", { class: "cfg-choice-label" }, fresh ? el("span", { class: "cfg-new", text: "New" }) : null, label),
       sub ? el("span", { class: "cfg-choice-sub", text: sub(value) }) : null,
       d != null ? el("span", { class: "cfg-delta " + (d > 0.5 ? "up" : d < -0.5 ? "down" : ""), text: signed(d) }) : null);
   }));
 }
 function swatches(field, ids) {
-  return el("div", { class: "cfg-swatches" }, ids.map((id) => {
-    const c = T.colors[id], on = S[field] === id;
-    return el("button", { class: "cfg-swatch" + (on ? " is-on" : ""), type: "button", title: c.name + (c.ral ? " · " + c.ral : ""), "aria-label": c.name, "aria-pressed": String(on),
+  const one = (id) => {
+    const c = T.colors[id], on = S[field] === id, name = c.name + (c.ral ? " · " + c.ral : "") + (c.upcharge ? " · " + c.upcharge : "");
+    return el("button", { class: "cfg-swatch" + (on ? " is-on" : "") + (c.finish ? " is-pearl" : ""), type: "button", title: name, "aria-label": name, "aria-pressed": String(on),
       style: "--sw:" + c.hex, onclick: () => set({ [field]: id }) });
+  };
+  if (ids.length <= 40) return el("div", { class: "cfg-swatches" }, ids.map(one));
+  const fams = new Map();
+  for (const id of [...ids].sort((a, b) => (T.colors[a].ral || "").localeCompare(T.colors[b].ral || ""))) {
+    const f = T.colors[id].family || "Other"; if (!fams.has(f)) fams.set(f, []); fams.get(f).push(id);
+  }
+  return el("div", { class: "cfg-families" }, [...fams].map(([f, list]) => {
+    const d = el("details", { class: "cfg-family" }, el("summary", {}, el("span", { text: f }), el("span", { class: "cfg-family-n", text: String(list.length) })),
+      el("div", { class: "cfg-swatches is-dense" }, list.map(one)));
+    if (list.includes(S[field])) d.open = true;
+    return d;
   }));
 }
 const catOpts = (g) => Object.entries(T.catalog[g]).map(([k, o]) => [k, o.label]);
@@ -1159,8 +1367,8 @@ function renderControls() {
     group("Cabinets", "Each line offers its own colours. Prices are per linear foot of run, as IKEA quotes them.",
       choice("cab_line", catOpts("cab_line"), { sub: (k) => cat.cab_line[k].sheen + (cat.cab_line[k].integrated === true ? " · integrated handle" : cat.cab_line[k].integrated === "ask" ? " · integrated handle to confirm" : " · pulls") }),
       el("p", { class: "cfg-note", text: line.note })),
-    group("Lower colour", lc.name + (lc.ral ? " · " + lc.ral : ""), swatches("lower_color", line.lower)),
-    group("Upper colour", uc.name + (uc.ral ? " · " + uc.ral : ""), swatches("upper_color", line.upper)),
+    group("Lower colour", lc.name + (lc.ral ? " · " + lc.ral : "") + (lc.upcharge ? " · " + lc.upcharge + ", not in the price" : ""), swatches("lower_color", line.lower)),
+    group("Upper colour", uc.name + (uc.ral ? " · " + uc.ral : "") + (uc.upcharge ? " · " + uc.upcharge + ", not in the price" : ""), swatches("upper_color", line.upper)),
     group("Handles", S.handles === "begripa" ? "BEGRIPA colour: " + (view.begripa === "mixed" ? "mixed, all five" : view.begripa) : null,
       choice("handles", line.handles.map((h) => [h, cat.handles[h].label])),
       S.handles === "begripa" ? el("div", { class: "cfg-swatches" }, [["mixed", BEGRIPA_MIX_SW], ...Object.entries(BEGRIPA)].map(([n, sw]) => el("button", { class: "cfg-swatch" + (view.begripa === n ? " is-on" : ""), type: "button", title: "BEGRIPA " + (n === "mixed" ? "mixed colours" : n), "aria-label": "BEGRIPA " + (n === "mixed" ? "mixed colours" : n), "aria-pressed": String(view.begripa === n), style: "--sw:" + sw, onclick: () => { view.begripa = n; save(); render(); } }))) : null),
@@ -1170,7 +1378,8 @@ function renderControls() {
       el("div", { class: "cfg-row" },
         el("div", {}, el("h4", { text: "Top depth" }), choice("island_top_d", [[40, "40 in", noIsland], [36, "36 in", noIsland]], { delta: false })),
         el("div", {}, el("h4", { text: "Aisle to the range" }), choice("island_aisle", [[48, "48 in", noIsland], [42, "42 in", noIsland]], { delta: false }))),
-      el("h4", { text: "Island prep sink" }), choice("prep_sink", [[true, "Yes", noIsland], [false, "No"]])),
+      el("h4", { text: "Island prep sink" }), choice("prep_sink", [[true, "Yes", noIsland], [false, "No"]]),
+      el("h4", { text: "Waterfall ends" }), choice("island_waterfall", [["none", cat.island_waterfall.none.label], ["south", cat.island_waterfall.south.label, noIsland], ["both", cat.island_waterfall.both.label, noIsland]])),
     group("Old refrigerator alcove", alcove ? "The refrigerator is still in it." : "No wall comes down: the alcove stays the size of the refrigerator. Assumed 40 in wide and 34 in deep. Measure it.",
       choice("pantry", [["open", cat.pantry.open.label, alcove], ["door", cat.pantry.door.label, alcove], ["cabinets", cat.pantry.cabinets.label, alcove]])),
     group("Microwave", null, choice("microwave_at", [["pantry", cat.microwave_at.pantry.label, alcove], ["island", cat.microwave_at.island.label, noIsland], ["counter", cat.microwave_at.counter.label]])),
@@ -1178,17 +1387,22 @@ function renderControls() {
     group("Backsplash", null, choice("backsplash", catOpts("backsplash"))),
     group("Sink and faucet", null, choice("sink", catOpts("sink"), { sub: (k) => usd(cat.sink[k].usd) }), choice("faucet", catOpts("faucet"), { sub: (k) => { const f = cat.faucet[k]; return usd(f.usd) + " · " + (f.style === "spring" ? "spring coil" : "gooseneck") + " · " + Math.round(f.h_in) + " in tall"; } }),
       el("p", { class: "cfg-note", text: cat.faucet[S.faucet].note || "" })),
+    group("Vent hood", "A wall-mount chimney hood, its flue cover up to the ceiling, in place of the old hood and the short cabinet over it. Each is 30 in and ducted; the install is on the bill as a fixed line.",
+      choice("hood", catOpts("hood"), { sub: (k) => { const h = cat.hood[k]; return usd(h.usd) + " · " + ({ pyramid: "pyramid canopy", glass: "glass canopy", slab: "flat canopy" }[h.style] || h.style) + (h.cfm ? " · " + h.cfm + " CFM" : ""); } }),
+      el("p", { class: "cfg-note", text: cat.hood[S.hood].note || "" })),
     group("Magnetic knife strip", "Today it hangs by the microwave in the corner. Both new homes are over the counter south of the range, on the range-to-refrigerator leg of the cook's triangle, 47 in up: above both children's shoulders.",
       choice("knife_strip", [["backsplash", cat.knife_strip.backsplash.label], ["fridge_panel", cat.knife_strip.fridge_panel.label, alcove], ["none", cat.knife_strip.none.label]])),
     group("Upstairs floor", T.money.floor_area.toLocaleString() + " sq ft of floor, " + T.money.floor_order.toLocaleString() + " sq ft ordered with waste.",
-      choice("floor", catOpts("floor"), { sub: (k) => { const f = cat.floor[k]; return "$" + f.usd_sqft.toFixed(2) + " / sq ft · " + f.wear + " mil · " + f.plank[0] + " x " + f.plank[1] + " in · " + f.vendor.split(",")[0]; } })),
+      choice("floor", catOpts("floor"), { sub: (k) => { const f = cat.floor[k]; return "$" + f.usd_sqft.toFixed(2) + " / sq ft · " + (f.kind && f.kind !== "lvp" ? FLOOR_KIND[f.kind].toLowerCase() + " · " : "") + (f.wear == null ? "wear layer not read" : (f.wear_v === "estimate" ? "~" : "") + f.wear + " mil") + " · " + f.plank[0] + " x " + f.plank[1] + " in" + (f.lay === "herringbone" ? " herringbone" : "") + " · " + f.vendor.split(",")[0]; } }),
+      cat.floor[S.floor].note ? el("p", { class: "cfg-note", text: cat.floor[S.floor].note }) : null),
     group("Who does the work", null,
       el("h4", { text: "Cabinet assembly" }), choice("cab_install", catOpts("cab_install")),
       el("h4", { text: "Old bamboo floor" }), choice("floor_removal", catOpts("floor_removal")),
-      el("h4", { text: "Running the job" }), choice("managed_by", catOpts("managed_by"))),
+      el("h4", { text: "Running the job" }), choice("managed_by", catOpts("managed_by")),
+      cat.managed_by[S.managed_by].note ? el("p", { class: "cfg-note", text: cat.managed_by[S.managed_by].note }) : null),
   );
   for (const b of host.querySelectorAll(".cfg-choice")) {
-    const f = T.catalog.floor, lab = b.querySelector(".cfg-choice-label").textContent;
+    const f = T.catalog.floor, lab = b.querySelector(".cfg-choice-label").lastChild.textContent;
     const hit = Object.values(f).find((o) => o.label === lab) || Object.values(T.catalog.counter).find((o) => o.label === lab);
     if (hit) b.style.setProperty("--chip", hit.hex), b.classList.add("has-chip");
   }
@@ -1204,8 +1418,9 @@ function renderSummary() {
       el("span", { class: "cfg-total-of", text: " of " + usd(budget) + (over ? " · " + usd(b.total - budget) + " over" : " · " + usd(budget - b.total) + " to spare") })),
     el("div", { class: "cfg-bar", role: "img", "aria-label": "Share of the budget used" },
       el("span", { class: "cfg-bar-k", style: "width:" + (b.kitchen / b.sub) * pct + "%", title: "Kitchen " + usd(b.kitchen) }),
-      el("span", { class: "cfg-bar-f", style: "width:" + (b.floors / b.sub) * pct + "%", title: "Floors " + usd(b.floors) })),
-    el("p", { class: "cfg-split", text: "Kitchen " + usd(b.kitchen) + " · floors " + usd(b.floors) + " · contingency " + usd(b.cont) + " · tax " + usd(b.tax) + (b.markup ? " · contractor " + usd(b.markup) : "") }));
+      el("span", { class: "cfg-bar-f", style: "width:" + (b.floors / b.sub) * pct + "%", title: "Floors " + usd(b.floors) }),
+      b.quote ? el("span", { class: "cfg-bar-q", style: "width:" + (b.quote / b.sub) * pct + "%", title: "Contractor's quote " + usd(b.quote) }) : null),
+    el("p", { class: "cfg-split", text: (b.quote ? "Quote " + usd(b.quote) + " · kitchen outside it " + usd(b.kitchen) + " · floors outside it " + usd(b.floors) : "Kitchen " + usd(b.kitchen) + " · floors " + usd(b.floors)) + " · contingency " + usd(b.cont) + " · tax " + usd(b.tax) + (b.markup ? " · contractor " + usd(b.markup) : "") }));
   const lenses = [...new Set(c.rows.map((r) => r.lens))];
   $("#cfg-chips").replaceChildren(...lenses.map((l) => {
     const rows = c.rows.filter((r) => r.lens === l), bad = rows.filter((r) => !r.ok).length;
@@ -1277,9 +1492,9 @@ function summaryText() {
   return ["Edmonds kitchen: my configuration", "Total " + usd(b.total) + " of " + usd(T.money.budget),
     "Cabinets: " + cat.cab_line[S.cab_line].label, "Lower: " + T.colors[S.lower_color].name + " " + (T.colors[S.lower_color].ral || ""), "Upper: " + T.colors[S.upper_color].name + " " + (T.colors[S.upper_color].ral || ""),
     "Handles: " + cat.handles[S.handles].label + (S.handles === "begripa" ? " (" + (view.begripa === "mixed" ? "mixed colours" : view.begripa) + ")" : ""), "Refrigerator: " + cat.fridge_at[S.fridge_at].label,
-    "Island: " + (S.island_len ? S.island_len + " x " + S.island_top_d + " in, " + S.island_aisle + " in aisle, prep sink " + (S.prep_sink ? "yes" : "no") : "none"),
+    "Island: " + (S.island_len ? S.island_len + " x " + S.island_top_d + " in, " + S.island_aisle + " in aisle, prep sink " + (S.prep_sink ? "yes" : "no") + ", waterfall: " + cat.island_waterfall[S.island_waterfall].label.toLowerCase() : "none"),
     "Alcove: " + cat.pantry[S.pantry].label, "Microwave: " + cat.microwave_at[S.microwave_at].label,
-    "Counter: " + cat.counter[S.counter].label, "Backsplash: " + cat.backsplash[S.backsplash].label, "Sink: " + cat.sink[S.sink].label, "Faucet: " + cat.faucet[S.faucet].label, "Knife strip: " + cat.knife_strip[S.knife_strip].label,
+    "Counter: " + cat.counter[S.counter].label, "Backsplash: " + cat.backsplash[S.backsplash].label, "Sink: " + cat.sink[S.sink].label, "Faucet: " + cat.faucet[S.faucet].label, "Hood: " + cat.hood[S.hood].label, "Knife strip: " + cat.knife_strip[S.knife_strip].label,
     "Floor: " + cat.floor[S.floor].label, "Cabinet assembly: " + cat.cab_install[S.cab_install].label, "Old floor: " + cat.floor_removal[S.floor_removal].label, "Managed by: " + cat.managed_by[S.managed_by].label,
     "Failing answers: " + (c.rows.filter((r) => !r.ok).map((r) => r.id).join(", ") || "none"), "", "model fields: " + JSON.stringify(S)].join("\n");
 }

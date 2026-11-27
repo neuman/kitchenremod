@@ -1,0 +1,15 @@
+{
+  "path": "inputs/references/fd-nucore-honeycomb.jpg",
+  "kind": "reference",
+  "description": "Floor & Decor display board: NuCore Performance Honeycomb waterproof rigid core vinyl with cork pad, NatureMatch, 3.99 USD per sq ft",
+  "sha256": "a9e1cfd3afbf2a07a3de6c81ee6b59fe90283b888cb4ac323d6a0315f3f251c0",
+  "added": "2026-11-22T04:31:06Z",
+  "extractions": [
+    {
+      "what": "NuCore Performance Honeycomb, waterproof rigid core vinyl with cork pad, NatureMatch texture, honey-beige oak look; 3.99 USD per sq ft on the store tag",
+      "grounds": [
+        "floor"
+      ]
+    }
+  ]
+}
