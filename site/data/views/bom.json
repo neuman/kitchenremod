@@ -212,8 +212,8 @@
       "vendor_pn": "faucet"
     },
     {
-      "description": "Vent hood: Hauslane WM-530, matte white, pyramid",
-      "extended": 289.99,
+      "description": "Vent hood: Cosmo COS-63175S, stainless, pyramid, 380 CFM",
+      "extended": 214.86,
       "id": "hood",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -224,12 +224,12 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "Best Buy (online)"
+        "Home Depot (online)"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 289.99,
-      "vendor": "Best Buy (online)",
+      "unit_price": 214.86,
+      "vendor": "Home Depot (online)",
       "vendor_pn": "hood"
     },
     {

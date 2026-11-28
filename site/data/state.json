@@ -3635,65 +3635,6 @@
       "proposer": "",
       "sha256": "731114821c28891b5c94b3288b4aa6064d89b2d171eb57dfa880391116c4c6a1",
       "url": ""
-    },
-    {
-      "added": "2026-11-16T06:11:46Z",
-      "basis": "",
-      "bytes": 128727,
-      "description": "PRORAB Homeworks estimate 1013, 9 November 2026, good to 7 December 2026: kitchen remodel, LVP floors and stairs, floor insulation over the addition; one price, scope and terms. Kept off the public repository: it carries the household's personal details",
-      "extracted": true,
-      "extractions": [
-        {
-          "confidence": "stated",
-          "grounds": [
-            "managed_by",
-            "A2"
-          ],
-          "note": "",
-          "what": "One price, no line prices: subtotal $50,970.00, tax 10.7% $5,453.80, total $56,423.80; $2,000 off for signing the same day. In it: protection and demolition (cabinets, counters, sink and faucet, backsplash tile, bamboo, carpet, the floor of two stair flights and landings) and haul-away; plywood subfloor lifted over the new addition, mineral wool laid between the joists, subfloor relaid; subfloor cleaned and self-levelled where needed; about 1,237 sq ft of LVP supplied and laid with underlayment and transitions; LVP on 13 stairs (6 and 7) and two landings with nosing; base, wall and island cabinets assembled, levelled and fastened, with fillers, panels and trim; quartz counters and island top fabricated and set, with sink and faucet cut-outs; wiring and outlets to the island; the new sink and faucet connected to the existing plumbing and tested; drywall behind the backsplash repaired and the clients' tile set. Not named: supply of the cabinets, sink, faucet or tile; plumbing to the island; moving the refrigerator's power or water; dishwasher, disposal, range and hood hook-ups; under-cabinet lights; paint; baseboards. Excluded: concealed subfloor damage, structural repair, significant plumbing or electrical relocation."
-        },
-        {
-          "confidence": "stated",
-          "grounds": [
-            "floor_area_sqft",
-            "A3"
-          ],
-          "note": "",
-          "what": "LVP over approximately 1,237 sq ft of floor, 'subject to field verification before material ordering' (the floor plan the model uses gives 1,257 sq ft)"
-        },
-        {
-          "confidence": "stated",
-          "grounds": [
-            "sales_tax"
-          ],
-          "note": "",
-          "what": "Sales tax charged at 10.7% on the whole price, labour included"
-        },
-        {
-          "confidence": "stated",
-          "grounds": [
-            "floor"
-          ],
-          "note": "",
-          "what": "The plank is not named and its wear layer is stated twice, differently: '30 mil' in the scope, '22 mil (50 years warranty)' under What's included. The clients choose the colour"
-        },
-        {
-          "confidence": "stated",
-          "grounds": [
-            "managed_by"
-          ],
-          "note": "",
-          "what": "Terms: 2% deposit on approval, 48% at the start, 40% before the backsplash, 10% at substantial completion; the estimate expires 7 December 2026; no start date, duration or lead times. Permits are the client's (terms section 5). Workmanship warranty two years; liability capped at what was paid for the work in question; final payment counts as acceptance and waives claims for visible defects (section 12). The company keeps an irrevocable right to photograph the work and publish the photographs without the client's name or address (section 6a). Clients choose the LVP colour, quartz, tile and cabinet style; 'final cabinet specifications, tile selection, and material allowances must be confirmed before ordering'"
-        }
-      ],
-      "id": "prorab-estimate-1013",
-      "kind": "other",
-      "licence": "",
-      "note": "",
-      "path": "inputs/data/prorab-estimate-1013.pdf",
-      "proposer": "",
-      "sha256": "dab41317cd24d3958c098586b017379e0474e694a7ee379cd519fc838e08cfd4",
-      "url": ""
     }
   ],
   "locator_problems": [],
@@ -3887,8 +3828,7 @@
       "source": "",
       "sourced_from": [
         "claim:A3",
-        "input:floorplan-upstairs",
-        "input:prorab-estimate-1013"
+        "input:floorplan-upstairs"
       ],
       "tags": [],
       "units": "",
@@ -4462,7 +4402,7 @@
       ],
       "tags": [],
       "units": "",
-      "value": "hauslane_wm530_white"
+      "value": "cosmo_63175s"
     },
     {
       "changed_in": "",
@@ -4533,8 +4473,7 @@
         "input:fd-marcel-red-oak",
         "input:fd-nucore-glenridge-oak",
         "input:fd-nucore-honeycomb",
-        "input:fd-rustic-natural-red-oak",
-        "input:prorab-estimate-1013"
+        "input:fd-rustic-natural-red-oak"
       ],
       "tags": [],
       "units": "",
@@ -4574,14 +4513,12 @@
       "home": "model/kitchen.py Config.managed_by",
       "model_error": "",
       "name": "managed_by",
-      "rationale": "'self': the person hires the trades; 'gc': a general contractor adds 18%; 'prorab': PRORAB Homeworks' estimate 1013, one price in place of the lines it covers (CATALOG[\"managed_by\"][\"prorab\"], quoted()).",
+      "rationale": "'self': the person hires the trades; 'gc': a general contractor adds 18%.",
       "read_by": [],
       "record": "",
       "rejected": [],
       "source": "",
-      "sourced_from": [
-        "input:prorab-estimate-1013"
-      ],
+      "sourced_from": [],
       "tags": [],
       "units": "",
       "value": "self"
@@ -4669,9 +4606,7 @@
       "record": "",
       "rejected": [],
       "source": "",
-      "sourced_from": [
-        "input:prorab-estimate-1013"
-      ],
+      "sourced_from": [],
       "tags": [],
       "units": "",
       "value": 0.107
@@ -7046,12 +6981,12 @@
         "row_id": "the BOM line's `ref` — the string a buyer types on a purchase order, and what every locator in this pack targets",
         "source": "params['bom']",
         "totals": {
-          "charge_total": 11493.51,
-          "nre_per_unit": 11493.51,
+          "charge_total": 11475.49,
+          "nre_per_unit": 11475.49,
           "order_minimum_total": 0,
-          "parts_total": 47087.68,
-          "per_unit": 58581.1895,
-          "run_total": 58581.19,
+          "parts_total": 47012.55,
+          "per_unit": 58488.0395,
+          "run_total": 58488.04,
           "unpriced_lines": []
         },
         "totals_note": "run_total is parts + per-order minimum shortfalls + one-time charges, so it is larger than the Extended column adds to. per_unit amortises the charges over the run, which is why a per-unit price quoted from one build quantity is fiction at another"

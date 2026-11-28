@@ -56,7 +56,9 @@ function recorded() {
 function normalise(s) {
   // keep a selection inside what the model offers
   if (s.island_len === 0) { s.prep_sink = false; s.island_waterfall = "none"; s.island_top_d = 40; s.island_aisle = 48; if (s.microwave_at === "island") s.microwave_at = "counter"; }
-  if (!T.catalog.knife_strip[s.knife_strip]) s.knife_strip = T.recorded.knife_strip;
+  // a choice saved in this browser whose option the catalog no longer offers goes back to the recorded one
+  for (const k of ["cab_install", "counter", "backsplash", "sink", "faucet", "hood", "knife_strip", "floor", "floor_removal", "managed_by", "island_waterfall"])
+    if (!T.catalog[k][s[k]]) s[k] = T.recorded[k];
   if (s.fridge_at === "alcove" && s.knife_strip === "fridge_panel") s.knife_strip = "backsplash";     // no housing to hang it on
   if (s.fridge_at === "alcove") { s.pantry = "open"; if (s.microwave_at === "pantry") s.microwave_at = "counter"; }
   const line = T.catalog.cab_line[s.cab_line];

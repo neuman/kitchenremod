@@ -38,9 +38,8 @@ goes to the open shelves and the glass cabinet first.
 Contractors' quotes: a quote is a `managed_by` option (*Running the job* in the configurator)
 that puts its one price on the bill in place of the lines whose work it names (`covers`), and
 leaves every line it does not name at the model's own figure: `quoted()` in the model and
-`quoted()` in the configurator do the same. PRORAB Homeworks' estimate 1013 is the first
-(`managed_by="prorab"`); what was read from it is `inputs/prorab-estimate-1013.json`. The PDF
-itself carries the household's personal details and is kept out of the repository
+`quoted()` in the configurator do the same. What was read from a quote goes in `inputs/`; the
+document itself carries the household's personal details and is kept out of the repository
 (`.gitignore`).
 
 Build the site with `tools/build_site.sh`, not a bare `nopekit site build`: it runs the

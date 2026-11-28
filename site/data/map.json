@@ -469,12 +469,6 @@
       ],
       "input:pius-slim-shaker-kitchen": [
         "value:cab_line"
-      ],
-      "input:prorab-estimate-1013": [
-        "value:floor",
-        "value:floor_area_sqft",
-        "value:managed_by",
-        "value:sales_tax"
       ]
     }
   },
@@ -3797,7 +3791,7 @@
       "source": "unrecorded",
       "station": "station:s_total",
       "units": "",
-      "value_text": "5651",
+      "value_text": "5642",
       "zone": null
     },
     "counter": {
@@ -3947,7 +3941,7 @@
       "source": "assumption",
       "station": null,
       "units": "",
-      "value_text": "hauslane_wm530_white",
+      "value_text": "cosmo_63175s",
       "zone": "zone:other"
     },
     "island_aisle": {
@@ -4387,7 +4381,7 @@
       "source": "unrecorded",
       "station": "station:s_total",
       "units": "",
-      "value_text": "47088",
+      "value_text": "47013",
       "zone": null
     },
     "tax_usd": {
@@ -4397,7 +4391,7 @@
       "source": "unrecorded",
       "station": "station:s_total",
       "units": "",
-      "value_text": "5643",
+      "value_text": "5634",
       "zone": null
     },
     "total_usd": {
@@ -4407,7 +4401,7 @@
       "source": "unrecorded",
       "station": "station:s_total",
       "units": "",
-      "value_text": "58581",
+      "value_text": "58488",
       "zone": null
     },
     "triangle_longest_ft": {

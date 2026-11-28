@@ -147,7 +147,7 @@ class Config:
     counter: str = ""
     sink: str = ""
     faucet: str = ""
-    hood: str = "hauslane_wm530_white"
+    hood: str = "cosmo_63175s"
     """The vent hood: a wall-mount chimney hood whose flue cover runs to the ceiling,
     in place of the old under-cabinet hood and the short cabinet over it."""
     knife_strip: str = "backsplash"
@@ -160,9 +160,7 @@ class Config:
     floor: str = ""
     handles: str = "integrated"
     managed_by: str = "self"
-    """'self': the person hires the trades; 'gc': a general contractor adds 18%;
-    'prorab': PRORAB Homeworks' estimate 1013, one price in place of the lines it
-    covers (CATALOG["managed_by"]["prorab"], quoted())."""
+    """'self': the person hires the trades; 'gc': a general contractor adds 18%."""
     cab_install: str = "pro"
     floor_removal: str = "pro"
 
@@ -1198,31 +1196,8 @@ CATALOG = {
         "self": {"label": "You hire the trades directly", "markup": 0.0, "v": "seen", "vendor": "", "url": ""},
         "gc": {"label": "A general contractor runs it", "markup": 0.18, "v": "seen", "vendor": "a general contractor",
                "url": "https://construction2style.com/contractor-markup-30-percent-normal-what-it-covers/"},
-        # A real quote: one price for the work it lists, in place of the lines below that price the same work.
-        # Read from PRORAB Homeworks' estimate 1013 of 9 November 2026 (inputs/prorab-estimate-1013.json; the PDF
-        # stays on the owner's machine). What it does not name stays on the bill at this model's own figures.
-        "prorab": {"label": "PRORAB Homeworks' quote (estimate 1013)", "markup": 0.0, "v": "quote",
-                   "vendor": "PRORAB Homeworks", "url": "https://prorab.us",
-                   "quote_usd": 50970.0,
-                   "quote_desc": "PRORAB Homeworks estimate 1013, one price: demolition and haul-away (kitchen, bamboo, "
-                                 "carpet, two stair flights); mineral wool under the floor over the addition; subfloor "
-                                 "levelled and 1,237 sq ft of LVP supplied and laid, with 13 stairs and two landings; "
-                                 "cabinets assembled and hung; quartz tops and island top supplied and set, sink cut-outs; "
-                                 "outlets at the island; sink and faucet connected; backsplash wall patched and tiled",
-                   # the lines the quote's own words name: dropped from the bill while it is chosen
-                   "covers": ["demo", "plumb_reconnect", "prep_cutout", "cab_install", "floor", "floor_labor",
-                              "floor_prep", "floor_trim", "floor_removal"],
-                   # it prices quartz in the colour the clients choose: any quartz here is in it; another stone is not
-                   "covers_counter": ["ikea_kasker", "quartz_calacatta", "quartz_premium", "quartz_concrete_light",
-                                      "quartz_concrete", "quartz_soapstone"],
-                   # it sets tile the clients choose: the tile stays on the bill, less a setter's labour
-                   "splash_tile": ["tile", "talavera", "half_talavera", "white_talavera"],
-                   "splash_labour_usd_sqft": 25.0,
-                   "note": "One price for the work in the estimate of 9 November 2026, good to 7 December. Not in it, "
-                           "so still on this bill: the cabinets, sink, faucet and tile you buy; plumbing for an island "
-                           "sink; the refrigerator's new outlet and water line; the pantry outlet and shelves; "
-                           "under-cabinet lights; repainting; baseboards. It also buys the stairs and the insulation "
-                           "over the addition, which no other choice here prices."},
+        # A contractor's quote goes here as one more option: `quote_usd` and `quote_desc` put its one price on
+        # the bill, `covers` names the lines it replaces, and quoted() keeps every other line at this model's figure.
     },
     "pantry": {
         "open": {"label": "Lined with open shelves, walls as they are", "v": "estimate"},
@@ -2015,7 +1990,7 @@ CONFIG = Config(
     cab_line="pius_slim_shaker", lower_color="pius_sage", upper_color="pius_white_oak",
     handles="cup_black", cab_install="self_assemble",
     counter="quartz_concrete_light", backsplash="white_talavera", sink="havsen",
-    faucet="kraus_bolden", hood="hauslane_wm530_white", knife_strip="backsplash", floor="fd_cypress_point_hb",
+    faucet="kraus_bolden", hood="cosmo_63175s", knife_strip="backsplash", floor="fd_cypress_point_hb",
     floor_removal="pro", managed_by="self",
 )
 

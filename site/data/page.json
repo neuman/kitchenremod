@@ -2375,7 +2375,7 @@
         {
           "lost": [],
           "name": "managed_by",
-          "rationale": "'self': the person hires the trades; 'gc': a general contractor adds 18%; 'prorab': PRORAB Homeworks' estimate 1013, one price in place of the lines it covers (CATALOG[\"managed_by\"][\"prorab\"], quoted()).",
+          "rationale": "'self': the person hires the trades; 'gc': a general contractor adds 18%.",
           "value_text": "self"
         },
         {
