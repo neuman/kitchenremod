@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.aisle_one_cook",
+  "rho": "b4d9d66b6b3deb17df3ff812eb99866ccaeea2af6998352fc33fa846a124a818",
+  "static": "4c33be3f33c7fa946042289a4b25c0e3af5c0c0952ebc6c31286d56347e32961",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "cd43819a99bbbe4ae7cc4c80e2dabec85f9ef8c911526b2b9a6588941b11d7f7",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:island_crowds_range",
+      "expect": "fail",
+      "note": "the island pushed to 30 in from the long run",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "work_aisle_in"
+        ],
+        "3d654dca2bf8e623024ab053b3736a76d0b08ccb25bfec37922cf05ebc30cdfe",
+        30.0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C5": "290673a9fa67f4e2e2f7eb700483a3f28f5b548891438e276ba8513b0b18ba90",
+      "acceptance:C5": "6d15edc3d6802995302a3e84c2738ab462cd55e4a74b5eb78bfa04a9473180dd"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "work_aisle_in"
+          ],
+          "d02e56545c221cdd393ec7a5919e6e642e78482fd9c903367396e2e8e1d9271b",
+          48.0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C5": "290673a9fa67f4e2e2f7eb700483a3f28f5b548891438e276ba8513b0b18ba90",
+        "acceptance:C5": "6d15edc3d6802995302a3e84c2738ab462cd55e4a74b5eb78bfa04a9473180dd"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 48.0,
+    "limit": 42.0,
+    "units": "in",
+    "detail": "long run to island: 48 in (limit >= 42 in)",
+    "goalpost": [
+      {
+        "key": "C5",
+        "measured": 48.0,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 4.2,
+            "outcome": "pass",
+            "measured": 48.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 21.0,
+            "outcome": "pass",
+            "measured": 48.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 84.0,
+            "outcome": "fail",
+            "measured": 48.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 420.0,
+            "outcome": "fail",
+            "measured": 48.0,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 21,
+    "boundary": "",
+    "results": [
+      {
+        "key": [
+          "work_aisle_in"
+        ],
+        "before": 48.0,
+        "after": 35.7,
+        "outcome": "fail",
+        "measured": 35.7,
+        "limit": 42.0
+      }
+    ],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:island_crowds_range (the island pushed to 30 in from the long run): long run to island: 30 in (limit >= 42 in)",
+  "measured": 30.0,
+  "limit": 42.0,
+  "units": "in",
+  "digest": "c6029ac71ede3560c56e6c372818ac9cee535cf023b831fb151b4f3f4f612dfa"
+}

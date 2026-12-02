@@ -18,7 +18,7 @@
     },
     {
       "ref": "handles",
-      "purchase_qty": 41.0,
+      "purchase_qty": 36.0,
       "stock": null,
       "lead_time_weeks": null,
       "effective_weeks": null,
@@ -50,6 +50,14 @@
     },
     {
       "ref": "faucet",
+      "purchase_qty": 1.0,
+      "stock": null,
+      "lead_time_weeks": null,
+      "effective_weeks": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "ref": "hood",
       "purchase_qty": 1.0,
       "stock": null,
       "lead_time_weeks": null,
@@ -105,6 +113,38 @@
       "lifecycle": "unknown"
     },
     {
+      "ref": "hood_install",
+      "purchase_qty": 1.0,
+      "stock": null,
+      "lead_time_weeks": null,
+      "effective_weeks": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "ref": "glass_doors",
+      "purchase_qty": 1.0,
+      "stock": null,
+      "lead_time_weeks": null,
+      "effective_weeks": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "ref": "wine_lattice",
+      "purchase_qty": 1.0,
+      "stock": null,
+      "lead_time_weeks": null,
+      "effective_weeks": null,
+      "lifecycle": "unknown"
+    },
+    {
+      "ref": "open_shelves",
+      "purchase_qty": 1.0,
+      "stock": null,
+      "lead_time_weeks": null,
+      "effective_weeks": null,
+      "lifecycle": "unknown"
+    },
+    {
       "ref": "fridge_circuit",
       "purchase_qty": 1.0,
       "stock": null,
@@ -122,14 +162,6 @@
     },
     {
       "ref": "pantry_shelves",
-      "purchase_qty": 1.0,
-      "stock": null,
-      "lead_time_weeks": null,
-      "effective_weeks": null,
-      "lifecycle": "unknown"
-    },
-    {
-      "ref": "mw_outlet",
       "purchase_qty": 1.0,
       "stock": null,
       "lead_time_weeks": null,
@@ -193,16 +225,20 @@
     "backsplash(no lead_time_weeks)",
     "sink(no lead_time_weeks)",
     "faucet(no lead_time_weeks)",
+    "hood(no lead_time_weeks)",
     "knife_strip(no lead_time_weeks)",
     "demo(no lead_time_weeks)",
     "plumb_reconnect(no lead_time_weeks)",
     "undercab_labor(no lead_time_weeks)",
     "undercab_lights(no lead_time_weeks)",
     "drywall_paint(no lead_time_weeks)",
+    "hood_install(no lead_time_weeks)",
+    "glass_doors(no lead_time_weeks)",
+    "wine_lattice(no lead_time_weeks)",
+    "open_shelves(no lead_time_weeks)",
     "fridge_circuit(no lead_time_weeks)",
     "ice_line(no lead_time_weeks)",
     "pantry_shelves(no lead_time_weeks)",
-    "mw_outlet(no lead_time_weeks)",
     "floor(no lead_time_weeks)",
     "floor_labor(no lead_time_weeks)",
     "floor_prep(no lead_time_weeks)",

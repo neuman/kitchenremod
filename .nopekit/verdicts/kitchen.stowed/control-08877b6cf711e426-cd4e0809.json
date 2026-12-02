@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.stowed",
+  "rho": "08877b6cf711e4262ced0ac6d61219c79da2dd5c4ea4f0978252209d82bc15ab",
+  "static": "c29b4b1a02589f1996ed503213c248794e9a3ef6a7221ec30509017b67f9e910",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "af5926e2b7ef6e1e6c80ada83e93c4986eb8ba25124d68db168f865496ffb7ab",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:no_island_fridge_in_alcove",
+      "expect": "fail",
+      "note": "no island and the refrigerator left in its alcove: no pantry and three drawers fewer, and things are left over",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_unplaced"
+        ],
+        "fc1184e872f6b6839d605ee92d8c287fad88e5ef31fa12ef6d1b141297574255"
+      ],
+      [
+        [
+          "stow_unplaced_count"
+        ],
+        "6d859823a4d9fc48735f44bc3eea2f85ba67820a2d859aef33d2c88d08131957",
+        3
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C18": "dde0fd80a9ceda4bb5d3a91b300eae88a8b520ce6db5bf885b330ca2406a22a3",
+      "acceptance:C18": "fae1238203113e3ec07c3927219e516945c207e72498737c5016319f3915a369"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_things"
+          ],
+          "b1dade1f4ab2b000e08d12bb6aa256f49c2205e6cfe8707e218d4d0ebcd64b24",
+          293
+        ],
+        [
+          [
+            "stow_unplaced"
+          ],
+          "7acc585478bbe701b58a6ba5d89ed5e4055fce21d238f1bb4e7b6d3733fd1778"
+        ],
+        [
+          [
+            "stow_unplaced_count"
+          ],
+          "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+          0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C18": "dde0fd80a9ceda4bb5d3a91b300eae88a8b520ce6db5bf885b330ca2406a22a3",
+        "acceptance:C18": "fae1238203113e3ec07c3927219e516945c207e72498737c5016319f3915a369"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 0.0,
+    "limit": 0.0,
+    "units": "things",
+    "detail": "all 293 things have a place; left over: 0 things (limit <= 0 things)",
+    "goalpost": [
+      {
+        "key": "C18",
+        "measured": 0.0,
+        "units": "things",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "things"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "things"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "things"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "things"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:no_island_fridge_in_alcove (no island and the refrigerator left in its alcove: no pantry and three drawers fewer, and things are left over): no place for: Instant Pot; Pizza pan; Vegetable oil, a gallon: 3 things (limit <= 0 things)",
+  "measured": 3.0,
+  "limit": 0.0,
+  "units": "things",
+  "digest": "59ced0053556a36c6aadbeb87b4f434b6e83001dc9fb8cf100e0e0c2a80f77c9"
+}

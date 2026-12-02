@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.dishwasher_room",
+  "rho": "acdb231c7754b772dd6f21dde3691830132d2daad185711e49b96d2ab81a36a7",
+  "static": "9bb53315baefdb782313c54a80930224e0af4591a7f0136eacbd17df0351d1b1",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "b4b52e4e4c14a80980a60aa93aaf0161d69ef6226fdaacba7a209f98eaf53252",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:island_crowds_sink",
+      "expect": "fail",
+      "note": "the island moved to 40 in from the sink run",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "dishwasher_standing_in"
+        ],
+        "e60c03d2419d82c1504bb44cc5dda87ad15b603bcb3f8d7fc9454e23af3315e4",
+        14.5
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C7": "3a985e9f8a2de9f4700331f588f1f9f1d2d9a69b8a65acd0e02f9243bb464a4e",
+      "acceptance:C7": "aeb0de9a0ae1fc1480956a145219a25565c73b4f3a4efba4529b84079b46ce5f"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "dishwasher_standing_in"
+          ],
+          "1868dc08bbc8017c21e129c03dfa94c253b28982d838ef87252609673de31136",
+          22.5
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C7": "3a985e9f8a2de9f4700331f588f1f9f1d2d9a69b8a65acd0e02f9243bb464a4e",
+        "acceptance:C7": "aeb0de9a0ae1fc1480956a145219a25565c73b4f3a4efba4529b84079b46ce5f"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 22.5,
+    "limit": 21.0,
+    "units": "in",
+    "detail": "open dishwasher door to the island: 22.5 in (limit >= 21 in)",
+    "goalpost": [
+      {
+        "key": "C7",
+        "measured": 22.5,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 2.1,
+            "outcome": "pass",
+            "measured": 22.5,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 10.5,
+            "outcome": "pass",
+            "measured": 22.5,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 42.0,
+            "outcome": "fail",
+            "measured": 22.5,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 210.0,
+            "outcome": "fail",
+            "measured": 22.5,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 21,
+    "boundary": "",
+    "results": [
+      {
+        "key": [
+          "dishwasher_standing_in"
+        ],
+        "before": 22.5,
+        "after": 17.8,
+        "outcome": "fail",
+        "measured": 17.8,
+        "limit": 21.0
+      }
+    ],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:island_crowds_sink (the island moved to 40 in from the sink run): open dishwasher door to the island: 14.5 in (limit >= 21 in)",
+  "measured": 14.5,
+  "limit": 21.0,
+  "units": "in",
+  "digest": "c205c99f778d89a856be9459106c11a1fc8f3095244a23559b99b17e444ae146"
+}

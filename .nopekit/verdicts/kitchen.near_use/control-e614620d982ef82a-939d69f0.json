@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.near_use",
+  "rho": "e614620d982ef82adbe1b7ef6853e3b092199f7bd09031535483278a25933655",
+  "static": "96d9282e1db8da811a8d91db3ebdb65d1cfccebd715d00c6cbc686a9d391574c",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "2b10e9986c92c2c49cf4973cc8d5e8d87c590305a7c553879922466fada8d40a",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:plates_by_the_refrigerator",
+      "expect": "fail",
+      "note": "the dinner plates pinned to the wall cabinet beside the refrigerator, 12 ft from the dishwasher",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_far_ft"
+        ],
+        "bb9038002adca382e6a45455e0ad46303f5560f331bc987a7453cb39e9c0169a",
+        12.604631534127094
+      ],
+      [
+        [
+          "stow_far_what"
+        ],
+        "0cef7a9d2b9b965012f8d68821c7fd6a83d1339c768254907c600dd58b3e0ebf"
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C21": "67b4d96b944b2713d75d0ab4ced653afcb45b26026ff3a7a59b48a8347b98c46",
+      "acceptance:C21": "994138d3b5478b200de8327b070887b558f9b98285573bce7ea3ebc83c5cd46f"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_far_ft"
+          ],
+          "9a1611a1864d27c7480508791cb0443264a4edaefb6ee911ab8a40939d359ebe",
+          4.605627596273449
+        ],
+        [
+          [
+            "stow_far_what"
+          ],
+          "46a90a72d1e89f4326280123b87b881af2e79643222a4f3b1d7d37faa891d158",
+          "Compost bin, in counter beside the range, prep side, from the prep"
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C21": "67b4d96b944b2713d75d0ab4ced653afcb45b26026ff3a7a59b48a8347b98c46",
+        "acceptance:C21": "994138d3b5478b200de8327b070887b558f9b98285573bce7ea3ebc83c5cd46f"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 4.6,
+    "limit": 5.0,
+    "units": "ft",
+    "detail": "farthest: Compost bin, in counter beside the range, prep side, from the prep: 4.6 ft (limit <= 5 ft)",
+    "goalpost": [
+      {
+        "key": "C21",
+        "measured": 4.6,
+        "units": "ft",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 0.5,
+            "outcome": "fail",
+            "measured": 4.6,
+            "units": "ft"
+          },
+          {
+            "end": "limit",
+            "limit": 2.5,
+            "outcome": "fail",
+            "measured": 4.6,
+            "units": "ft"
+          },
+          {
+            "end": "limit",
+            "limit": 10.0,
+            "outcome": "pass",
+            "measured": 4.6,
+            "units": "ft"
+          },
+          {
+            "end": "limit",
+            "limit": 50.0,
+            "outcome": "pass",
+            "measured": 4.6,
+            "units": "ft"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 20,
+    "boundary": "",
+    "results": [
+      {
+        "key": [
+          "stow_far_ft"
+        ],
+        "before": 4.605627596273449,
+        "after": 5.76,
+        "outcome": "fail",
+        "measured": 5.8,
+        "limit": 5.0
+      }
+    ],
+    "inconclusive": [],
+    "not_mutated": [
+      {
+        "key": [
+          "stow_far_what"
+        ],
+        "why": "word"
+      }
+    ]
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:plates_by_the_refrigerator (the dinner plates pinned to the wall cabinet beside the refrigerator, 12 ft from the dishwasher): farthest: Everyday plates and bowls, in wall cabinet beside the refrigerator, from the dishwasher: 12.6 ft (limit <= 5 ft)",
+  "measured": 12.6,
+  "limit": 5.0,
+  "units": "ft",
+  "digest": "c6671bacccdae675898c65d4ee5293fa4cf312b9ce01db4a0150accbc0f563c0"
+}

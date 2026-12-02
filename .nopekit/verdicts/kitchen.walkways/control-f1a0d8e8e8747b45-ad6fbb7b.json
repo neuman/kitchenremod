@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.walkways",
+  "rho": "f1a0d8e8e8747b45ac36b96e5e1b3b1e14691f6c8eee3b1525ddd8265b7a38a7",
+  "static": "ec2953a43bab10eb19b693c1a9a73222a77f4bd0f948af08dfebe7796121f8b6",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "2e19b6923d12c8b80984bfc5ac2971d2605b468a212bf18aaffadc773ab1585c",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:island_30_from_sink_run",
+      "expect": "fail",
+      "note": "the island 30 in from the sink run",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "walkway_min_in"
+        ],
+        "d0e35b9266aca01c047a1e495b17bb81d3d1a9cd99f5d2c005ade53c5a8b2f71",
+        24.0
+      ],
+      [
+        [
+          "walkways",
+          "east"
+        ],
+        "d0e35b9266aca01c047a1e495b17bb81d3d1a9cd99f5d2c005ade53c5a8b2f71",
+        24.0
+      ],
+      [
+        [
+          "walkways",
+          "north"
+        ],
+        "3d654dca2bf8e623024ab053b3736a76d0b08ccb25bfec37922cf05ebc30cdfe",
+        30.0
+      ],
+      [
+        [
+          "walkways",
+          "south"
+        ],
+        "5ac51587ffb8f5f75f93ad0f7b39e166c5df58f3d3081483feb70799b6be7b90",
+        178.5
+      ],
+      [
+        [
+          "walkways",
+          "west"
+        ],
+        "d02e56545c221cdd393ec7a5919e6e642e78482fd9c903367396e2e8e1d9271b",
+        48.0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C17": "2f5f5ff77a158c6117b27ec18e6c81ea59ea6878ab6c8299c737590ff9a00107",
+      "acceptance:C17": "7618f370456c6f7406b90a8423a4441ac4d578261da190303c251ab04fb500ff"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "fail",
+    "reads": {
+      "params": [
+        [
+          [
+            "walkway_min_in"
+          ],
+          "d0e35b9266aca01c047a1e495b17bb81d3d1a9cd99f5d2c005ade53c5a8b2f71",
+          24.0
+        ],
+        [
+          [
+            "walkways",
+            "east"
+          ],
+          "d0e35b9266aca01c047a1e495b17bb81d3d1a9cd99f5d2c005ade53c5a8b2f71",
+          24.0
+        ],
+        [
+          [
+            "walkways",
+            "north"
+          ],
+          "d02e56545c221cdd393ec7a5919e6e642e78482fd9c903367396e2e8e1d9271b",
+          48.0
+        ],
+        [
+          [
+            "walkways",
+            "south"
+          ],
+          "b6b2523f3400207fdd55068161c8c4df3626be7736ec120a6555ad2b4391f501",
+          160.5
+        ],
+        [
+          [
+            "walkways",
+            "west"
+          ],
+          "d02e56545c221cdd393ec7a5919e6e642e78482fd9c903367396e2e8e1d9271b",
+          48.0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C17": "2f5f5ff77a158c6117b27ec18e6c81ea59ea6878ab6c8299c737590ff9a00107",
+        "acceptance:C17": "7618f370456c6f7406b90a8423a4441ac4d578261da190303c251ab04fb500ff"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 24.0,
+    "limit": 36.0,
+    "units": "in",
+    "detail": "west 48, north 48, south 160.5, east 24; narrowest: 24 in (limit >= 36 in)",
+    "goalpost": []
+  },
+  "mutation": null,
+  "admitted": "no",
+  "detail": "correctly failed on selftest/bad_configs.py:island_30_from_sink_run (the island 30 in from the sink run): west 48, north 30, south 178.5, east 24; narrowest: 24 in (limit >= 36 in)",
+  "measured": 24.0,
+  "limit": 36.0,
+  "units": "in",
+  "digest": "79851226effb28c3034cebaba476726f9ae627ef50fe46543445d80ad4e78e20"
+}

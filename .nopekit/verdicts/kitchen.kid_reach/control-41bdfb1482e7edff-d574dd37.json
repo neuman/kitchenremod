@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.kid_reach",
+  "rho": "41bdfb1482e7edffa90af319c5adef697ae6d124da5466ff8f4e6ce0867d4fc4",
+  "static": "d7f7b916561d60fb39b306e285e25f26fce99fe593214364320ce73798d136f1",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "5e8a2c694cc21a08b44f3511e6d89b808731e78c182ef3e12a93c3105568669c",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:cups_on_the_top_shelf",
+      "expect": "fail",
+      "note": "one of the children's cups pinned to the top shelf over the dishwasher",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_kid_max_in"
+        ],
+        "79f81904284648ba1b427e828852e5fc5652e8f5819aebc4ecb777adf4009f0d",
+        34.4
+      ],
+      [
+        [
+          "stow_kid_over_in"
+        ],
+        "c00a23e3cbf36824f497e2cfd83ca2621e1b68f7fd4e34e9b4be166fe1de0ac5",
+        40.35
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C22": "0dfe084fa36013d5cf6847eb32745181e543e1b83de1b55f2a2b39439194ef52",
+      "acceptance:C22": "5fefb70d6178a708408c1c5bb944c0bbce0da12db60d32af310085c74d9f3f7b"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_kid_max_in"
+          ],
+          "79f81904284648ba1b427e828852e5fc5652e8f5819aebc4ecb777adf4009f0d",
+          34.4
+        ],
+        [
+          [
+            "stow_kid_over_in"
+          ],
+          "18cd72996cb532a0b7609f788ad22b98acb801d249a10b95beaba5988692335c",
+          -3.3999999999999986
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C22": "0dfe084fa36013d5cf6847eb32745181e543e1b83de1b55f2a2b39439194ef52",
+        "acceptance:C22": "5fefb70d6178a708408c1c5bb944c0bbce0da12db60d32af310085c74d9f3f7b"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": -3.4,
+    "limit": 0.0,
+    "units": "in",
+    "detail": "child's shoulder at 34.4 in; highest shelf of theirs above it by: -3.4 in (limit <= 0 in)",
+    "goalpost": [
+      {
+        "key": "C22",
+        "measured": -3.4,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "pass",
+            "measured": -3.4,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "pass",
+            "measured": -3.4,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": -3.4,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": -3.4,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 36,
+    "boundary": "",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": [
+      {
+        "key": [
+          "stow_kid_max_in"
+        ],
+        "why": "never-lands"
+      },
+      {
+        "key": [
+          "stow_kid_over_in"
+        ],
+        "why": "never-lands"
+      }
+    ]
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:cups_on_the_top_shelf (one of the children's cups pinned to the top shelf over the dishwasher): child's shoulder at 34.4 in; highest shelf of theirs above it by: 40.4 in (limit <= 0 in)",
+  "measured": 40.4,
+  "limit": 0.0,
+  "units": "in",
+  "digest": "db2ce2e9f792be6bafc3a0dc20962ca02c9f15160c17698ebea515ac6bb86160"
+}

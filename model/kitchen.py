@@ -96,7 +96,8 @@ class Config:
 
     island_len: float = 64.0
     """in, the island top along the long wall; 0 is no island. 64 is the
-    contractor's: two 30 in bases and a 2 in overhang each end. 76 seats three."""
+    contractor's: two 30 in bases and a 2 in overhang each end (now a 30, an 18 and a
+    9, island_bases, and 3.5 in each end). 76 seats three."""
 
     island_top_d: float = 40.0
     """in, the island top across. 24 in base, 1 in front overhang, 15 in of knee
@@ -228,6 +229,7 @@ next(r for r in PARAMS if r["name"] == "prep_sink").setdefault("grounded_by", []
 RANGE_W, DW_W, FRIDGE_W = 30.0, 24.0, 36.0
 RANGE_D = 26.0           # in, wall to the range's door face: ASSUMED for the kept slide-in range (A3)
 CORNER = 36.0            # DCB36: the corner base takes 36 in of each wall
+SINK_X = CORNER + 2 + 24 + 33 / 2   # in from the corner: the middle of the sink base, under the window
 UPPER_TALL_TOP = 94.0    # tops of the 40 in uppers and of the cabinet over the fridge
 CAB_TOP = 84.0           # tops of the 30 in uppers toward the corner
 FILL_HALL = 2.75         # stated: the filler that lets the fridge door open past the return wall
@@ -290,7 +292,7 @@ def wall1(c: Config) -> list[dict]:
         y += w
 
     base("w1_corner", CORNER, "corner", "corner base 36")
-    base("w1_b24", 24, "door2+drawer", "base 24")
+    base("w1_b3d24", 24, "drawer3", "3-drawer base 24")
     out.append(_box("range", "appliance", "range", 0, y, 0, RANGE_D, RANGE_W, 36, "E", "", "range 30 (kept)"))
     range_y = y
     y += RANGE_W
@@ -337,6 +339,12 @@ def wall1(c: Config) -> list[dict]:
     return out
 
 
+def apron_face(c: Config) -> float:
+    """in, how far an apron-front sink's apron comes down the sink base's face: its
+    apron is flush with the counter's top, so the counter's thickness is taken off."""
+    return CATALOG["sink"][c.sink].get("apron_h", 9.4) - c.counter_t
+
+
 def wall2(c: Config) -> list[dict]:
     """The sink wall's boxes, from the corner east."""
     out = []
@@ -346,7 +354,11 @@ def wall2(c: Config) -> list[dict]:
     x += 2
     out.append(_box("w2_b24", "base", "lower", x, 0, 0, 24, c.base_d, c.base_h, "S", "door2+drawer", "base 24"))
     x += 24
-    out.append(_box("w2_sink", "base", "lower", x, 0, 0, 33, c.base_d, c.base_h, "S", "door2+false", "sink base 33"))
+    apron = CATALOG["sink"][c.sink].get("style") == "apron"
+    out.append(_box("w2_sink", "base", "lower", x, 0, 0, 33, c.base_d, c.base_h, "S",
+                    "door2+apron" if apron else "door2+false", "sink base 33, cut for the apron" if apron else "sink base 33"))
+    if apron:
+        out[-1]["apron_h"] = apron_face(c)
     sink_x = x + 16.5
     x += 33
     out.append(_box("dishwasher", "appliance", "dishwasher", x, 0, 0, DW_W, c.base_d, c.base_h, "S", "", "dishwasher 24 (kept)"))
@@ -364,36 +376,74 @@ def wall2(c: Config) -> list[dict]:
     return out
 
 
+# The island's south end, the one at the right as you face its drawers from the range: a Pius BRC18 (a
+# drawer over a pull-out with two bins) and a BSR12 spice pull-out on the end. The owner's choice, 2026-12-01
+# (a BSR09 at first; the 12 the same day).
+ISLAND_END = ((18.0, "trash", "isl_trash", "trash pull-out base 18"), (12.0, "spice", "isl_spice", "spice pull-out base 12"))
+
+
+def island_bases(c: Config) -> list[dict]:
+    """The island's bases from north to south: {id, y, w, fronts, label}. The end pair (ISLAND_END) is at
+    the south; the run north of it is 30 in three-drawer bases, a narrower one at the north end to fill
+    what is left (Pius makes them 12 to 30 in, by threes). What no base fills is shared out as overhang at
+    the two ends. A drawer microwave takes the northmost 30 and a prep sink the 30 nearest the bins. When
+    the prep sink would leave the island without a drawer base, or finds no 30 free (a 64 in island has
+    room for one 30 beside the end pair), the end pair gives way: on 64 in the contractor's two 30s again."""
+    if c.island_len <= 0:
+        return []
+    row = _island_row(c, ISLAND_END)
+    if c.prep_sink and not (any(r[1] == "drawer3" for r in row) and any(r[1] == "door2+false" for r in row)):
+        row = _island_row(c, ())
+    over = (c.island_len - sum(r[0] for r in row)) / 2.0
+    y = c.counter_d + c.island_north_aisle + over
+    out = []
+    for i, (w, fronts, bid, label) in enumerate(row):
+        out.append({"id": bid or f"isl_b{i}", "y": y, "w": w, "fronts": fronts, "label": label})
+        y += w
+    return out
+
+
+def _island_row(c: Config, end) -> list[list]:
+    """[width, fronts, id or None, label] north to south: the bases before `end`, then `end`."""
+    end = [list(e) for e in end]
+    rest = c.island_len - 4.0 - sum(e[0] for e in end)      # at least a 2 in overhang each end
+    mids = [30.0] * int(rest // 30.0)
+    left = 3.0 * math.floor((rest - 30.0 * len(mids)) / 3.0)
+    if left >= 12.0:
+        mids.insert(0, left)                          # the narrow one at the north end, away from the work
+    row = [[w, "drawer3", None, f"3-drawer base {w:.0f}"] for w in mids]
+    thirties = [r for r in row if r[0] == 30.0]
+    if c.microwave_at == "island" and thirties:
+        thirties[0][1], thirties[0][3] = "microwave", "drawer microwave base 30"
+    if c.prep_sink:
+        free = [r for r in thirties if r[1] == "drawer3"]
+        if free:
+            free[-1][1], free[-1][3] = "door2+false", "prep sink base 30"
+    return row + end
+
+
 def island(c: Config) -> list[dict]:
-    """The island: bases on the range side, knees on the dining side."""
+    """The island: bases on the range side (island_bases), knees on the dining side."""
     if c.island_len <= 0:
         return []
     out = []
     x0 = RANGE_D + c.island_aisle
     y0 = c.counter_d + c.island_north_aisle
-    over = 2.0
-    run = c.island_len - 2 * over
-    n = max(1, round(run / 30.0))
-    w = run / n
-    for i in range(n):
-        y = y0 + over + i * w
-        south = i == n - 1
-        if c.prep_sink and south:
-            kind, fronts, label = "base", "door2+false", f"prep sink base {w:.0f}"
-        elif c.microwave_at == "island" and i == 0:
-            kind, fronts, label = "base", "microwave", f"drawer microwave base {w:.0f}"
-        else:
-            kind, fronts, label = "base", "drawer3", f"3-drawer base {w:.0f}"
-        out.append(_box(f"isl_b{i}", kind, "lower", x0 + 1, y, 0, c.base_d, w, c.base_h, "W", fronts, label))
+    bases = island_bases(c)
+    for b in bases:
+        out.append(_box(b["id"], "base", "lower", x0 + 1, b["y"], 0, c.base_d, b["w"], c.base_h, "W", b["fronts"], b["label"]))
+    over = bases[0]["y"] - y0
+    run = bases[-1]["y"] + bases[-1]["w"] - bases[0]["y"]
     out.append(_box("isl_back", "panel", "lower", x0 + 1 + c.base_d, y0 + over, 0, 0.75, run, c.base_h, "E", "", "island back panel"))
     out.append(_box("isl_top", "counter", "counter", x0, y0, c.base_h, c.island_top_d, c.island_len, c.counter_t, "", "", "island top"))
     # waterfall ends: the top's stone turned down to the floor, flush with the top's end and its two edges.
-    # The top overhangs the bases by 2 in at each end, so a 1.5 in slab stands clear of them
+    # The top overhangs the bases by at least 2 in at each end, so a 1.5 in slab stands clear of them
     for end in waterfall_ends(c):
         ye = y0 if end == "north" else y0 + c.island_len - c.counter_t
         out.append(_box(f"isl_fall_{end}", "waterfall", "counter", x0, ye, 0, c.island_top_d, c.counter_t, c.base_h, "", "", f"waterfall end, {end}"))
     if c.prep_sink:
-        ys = y0 + over + (n - 0.5) * w
+        sb = next(b for b in bases if b["fronts"] == "door2+false")
+        ys = sb["y"] + sb["w"] / 2
         out.append(_box("prep_sink", "sink", "sink", x0 + 5, ys - 7.5, c.base_h + c.counter_t - 7, 15, 15, 7.05, "", "", "prep sink 15"))
     for s in range(int(c.island_len // STOOL_W)):
         ys = y0 + (c.island_len - (c.island_len // STOOL_W) * STOOL_W) / 2 + s * STOOL_W + STOOL_W / 2
@@ -456,13 +506,15 @@ def knife_strip(c: Config) -> dict | None:
 def counters(c: Config) -> list[dict]:
     """The countertop slabs on the two walls (the island's is in island())."""
     z, t, d = c.base_h, c.counter_t, c.counter_d
+    sk = CATALOG["sink"][c.sink]
     range_y = CORNER + 24
     w1_end = (CORNER + 24 + RANGE_W + 30 + 33) if c.fridge_at == "hall" else c.wall1_len - 4
     out = [
         _box("top_w1_north", "counter", "counter", 0, 0, z, d, range_y, t, "", "", "counter, corner to range"),
         _box("top_w1_south", "counter", "counter", 0, range_y + RANGE_W, z, d, w1_end - range_y - RANGE_W, t, "", "", "counter, range to fridge"),
         _box("top_w2", "counter", "counter", d, 0, z, c.wall2_len - d, d, t, "", "", "counter, sink wall"),
-        _box("sink", "sink", "sink", CORNER + 2 + 24 + 1.5, 3, z + t - 9, 30, 18, 9.05, "", "", "sink"),
+        _box("sink", "sink", "sink", SINK_X - sk.get("w", 30.0) / 2, 3, z + t - sk.get("h", 9.05) + 0.05,
+             sk.get("w", 30.0), sk.get("d", 18.0), sk.get("h", 9.05), "", "", "sink"),
     ]
     f = CATALOG["faucet"][c.faucet]
     # the faucet stands 1.5 in off the wall behind the sink's centre; the box is its
@@ -585,6 +637,10 @@ def front_rects(b: dict) -> list:
 
     if f == "drawer3":
         return [[0, w, z0, z0 + 15, "drawer"], [0, w, z0 + 15, z0 + 25, "drawer"], [0, w, z0 + 25, z1, "drawer"]]
+    if f == "door2+apron":
+        # an apron-front sink: its apron covers the top of the box, the doors stop under it
+        a = b.get("apron_h", 8.5)
+        return doors(z0, z1 - a) + [[0, w, z1 - a, z1, "apron"]]
     if f in ("door2+drawer", "door2+false"):
         return doors(z0, z1 - 5) + [[0, w, z1 - 5, z1, "drawer" if f == "door2+drawer" else "false"]]
     if f == "corner":
@@ -600,6 +656,12 @@ def front_rects(b: dict) -> list:
         return [[0, w, z0 + TOE, z0 + 60, "door"], [0, w, z0 + 60, z1, "door"]]
     if f == "microwave":
         return [[0, w, z0, z0 + 10, "drawer"], [0, w, z0 + 10, z1, "mw"]]
+    if f == "trash":
+        # Pius BRC: a pull-out carrying two bins under a 6 in drawer; the pull-out slides like a drawer
+        return [[0, w, z0, z1 - 6, "drawer"], [0, w, z1 - 6, z1, "drawer"]]
+    if f == "spice":
+        # Pius BSR: one tall front on a pull-out, a three-tier spice rack behind it
+        return [[0, w, z0, z1, "drawer"]]
     return []
 
 
@@ -755,9 +817,8 @@ def flow(c: Config) -> dict:
     rect = (ix0, iy0, ix0 + c.island_top_d, iy0 + c.island_len)
     prep = None
     if has_island and c.prep_sink:
-        run = c.island_len - 4
-        n = max(1, round(run / 30.0))
-        prep = (ix0, iy0 + 2 + (n - 0.5) * run / n)
+        sb = next(b for b in island_bases(c) if b["fronts"] == "door2+false")
+        prep = (ix0, sb["y"] + sb["w"] / 2)
     wet = prep or sink            # the sink the cook preps at
     legs = {"wet_range": _dist(wet, rng), "range_fridge": _dist(rng, fridge), "fridge_wet": _dist(fridge, wet)}
     cut = 0.0
@@ -1018,6 +1079,19 @@ CATALOG = {
                       "vendor": "The Sink Boutique (online)", "url": "https://thesinkboutique.com/products/ruvati-roma-32-inch-undermount-stainless-steel-workstation-kitchen-sink-16-gauge-rvh8300"},
         "havsen": {"label": "IKEA HAVSEN apron-front, white", "usd": 299.0, "v": "tag", "style": "apron",
                    "vendor": "IKEA Renton", "url": "https://www.ikea.com/us/en/p/havsen-apron-front-sink-white-40359228/"},
+        # Pius's 30 in single basin, read off its product page on 2026-11-30: overall 30-1/8 W x 19-7/8 front to
+        # back, bowl 28-1/2 x 18-1/2 x 8-1/2 deep, minimum cabinet 33 W, "Supports required for installation. 3cm
+        # Stone strongly recommended." The page gives no height for the 30; 10 in is the 33 in double's, and the
+        # 30's bowl is an inch deeper. Pius's guide has no 33 in farmhouse base (only FSB36), so the SB33 under it
+        # is cut for the apron, or Pius makes an FSB33: ask them.
+        "pius_farmhouse_30": {"label": "Pius Rounded Ceramic Farmhouse Sink, 30 in single basin", "usd": 450.0,
+                              "v": "estimate", "style": "apron", "new": True,
+                              "w": 30.125, "d": 19.875, "h": 10.0, "apron_h": 10.0, "bowl": (28.5, 18.5, 8.5), "min_cab": 33,
+                              "vendor": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
+                              "url": "https://www.piuskb.com/product-page/rounded-ceramic-farmhouse-sink",
+                              "note": "Pius publishes no price; 30 in single-bowl fireclay farmhouse sinks sell for about "
+                                      "350 to 600 USD, so 450 is a guess. Needs a support frame inside the cabinet and "
+                                      "an SB33 cut for the apron (or an FSB33 from Pius)."},
         "kraus_32": {"label": "Kraus Kore 32 in workstation", "usd": 600.0, "v": "seen", "style": "undermount",
                      "vendor": "DirectSinks (online)", "url": "https://directsinks.com/collections/kitchen-sinks-with-off-set-drains/products/kraus-kore-32-inch-undermount-workstation-kitchen-sink"},
         "hillesjon": {"label": "IKEA HILLESJON stainless double bowl", "usd": 189.0, "v": "seen", "style": "undermount",
@@ -1299,8 +1373,8 @@ def quantities(c: Config, boxes: list[dict]) -> dict:
     fronts = 0
     for b in boxes:
         f = b["fronts"]
-        fronts += {"drawer3": 3, "door2+drawer": 3, "door2+false": 3, "door2": 2, "door1": 1,
-                   "door1tall": 2, "corner": 1, "diag": 1, "microwave": 1}.get(f, 0)
+        fronts += {"drawer3": 3, "door2+drawer": 3, "door2+false": 3, "door2+apron": 2, "door2": 2, "door1": 1,
+                   "door1tall": 2, "corner": 1, "diag": 1, "microwave": 1, "trash": 2, "spice": 1}.get(f, 0)
     run_lf = (c.wall1_len + c.wall2_len + c.island_len) / 12.0
     if c.fridge_at == "hall" and c.pantry == "cabinets":
         run_lf += PANTRY_CAB_LF
@@ -1428,7 +1502,7 @@ _FRAME = {"E": ((0.0, -1.0), (1.0, 0.0)), "W": ((0.0, 1.0), (-1.0, 0.0)),
           "S": ((1.0, 0.0), (0.0, 1.0)), "N": ((-1.0, 0.0), (0.0, -1.0))}
 # what a person calls each place
 PLACE = {
-    "corner": "Corner carousel", "w1_b24": "Base between the corner and the range", "w1_b3d30": "Drawers beside the range, prep side",
+    "corner": "Corner carousel", "w1_b3d24": "Drawers between the corner and the range", "w1_b3d30": "Drawers beside the range, prep side",
     "w1_b33": "Base beside the refrigerator", "w1_b3d36": "Drawers at the hall end", "w1_u_corner": "Corner wall cabinet (glass door)",
     "w1_u30": "Wall cabinet beside the hood, corner side",
     "w1_u3040": "Wall cabinet beside the hood, prep side", "w1_u1840": "Wall cabinet beside the refrigerator",
@@ -1439,6 +1513,7 @@ PLACE = {
     "pantry": "Pantry (the old refrigerator alcove)", "ctr_range_n": "Counter beside the range, corner side",
     "ctr_range_s": "Counter beside the range, prep side", "ctr_fridge": "End of the long counter",
     "ctr_sink_l": "Counter left of the sink", "ctr_sink_r": "Counter right of the sink",
+    "isl_trash": "Island, the drawer over the bins", "isl_spice": "Island, spice pull-out on the end",
 }
 
 
@@ -1446,7 +1521,7 @@ def place_words(unit: str) -> str:
     if unit in PLACE:
         return PLACE[unit]
     if unit.startswith("isl_b"):
-        return "Island, " + ("north" if unit.endswith("0") else "south" if unit.endswith("1") else "middle") + " base"
+        return "Island, " + ("north" if unit.endswith("0") else "middle") + " base"
     return unit
 
 
@@ -1504,7 +1579,15 @@ def bays(c: Config, boxes: list[dict]) -> list[dict]:
     for b in boxes:
         f = b["fronts"]
         w = _face_w(b) if b["face"] else 0.0
-        if b["kind"] == "base" and f in ("drawer3", "door2+drawer", "door2+false", "microwave", "corner"):
+        if b["kind"] == "base" and f == "spice":
+            # three wire tiers on the pull-out, each about a third of the inside's height, 4 in deep shelves
+            # front to back down a 20 in rack: reached from the front once it is pulled out
+            z0, z1 = b["z"] + TOE + 0.75, b["z"] + b["dz"] - 0.75
+            t = (z1 - z0) / 3
+            stacked([cab(b, f"t{i}", "shelf", 1.5, w - 1.5, 1.0, 21.0, z0 + i * t + 0.5, t - 1.0,
+                         ("bottom tier", "middle tier", "top tier")[i], front=0) for i in range(3)])
+            continue
+        if b["kind"] == "base" and f in ("drawer3", "door2+drawer", "door2+false", "door2+apron", "microwave", "corner", "trash"):
             z0, z1 = b["z"] + TOE, b["z"] + b["dz"]
             if f == "corner":
                 if b["id"].endswith("_return"):
@@ -1516,9 +1599,11 @@ def bays(c: Config, boxes: list[dict]) -> list[dict]:
                 out[-1]["tallable"] = out[-2]["tallable"] = True
                 continue
             drawers = [(i, r) for i, r in enumerate(front_rects(b)) if r[4] == "drawer"]
+            if f == "trash":
+                drawers = drawers[1:]           # the pull-out below holds the two bins, not things
             for n, (i, (_u0, _u1, rz0, rz1, _k)) in enumerate(drawers):
                 h = rz1 - rz0
-                word = ("bottom drawer", "middle drawer", "top drawer")[n] if len(drawers) == 3 else "drawer"
+                word = ("bottom drawer", "middle drawer", "top drawer")[n] if len(drawers) == 3 else "top drawer" if f == "trash" else "drawer"
                 cab(b, f"d{n}", "drawer", 1.5, w - 1.5, 0.75, 0.75 + DRAWER_IN_D, rz0 + 1.0, h - (2.5 if h >= 8 else 1.75), word, front=i)
             if f == "door2+drawer":
                 lo = z0 + 0.75
@@ -1526,7 +1611,7 @@ def bays(c: Config, boxes: list[dict]) -> list[dict]:
                 stacked([cab(b, "lower", "floor", 0.75, w - 0.75, 0.5, 23.0, lo, t, "behind the doors, on the bottom"),
                          cab(b, "upper", "shelf", 0.75, w - 0.75, 0.5, 23.0, lo + t + 0.75, t, "behind the doors, on the shelf")])
                 out[-1]["tallable"] = out[-2]["tallable"] = True      # leave the shelf out and a 23 in thing stands here
-            if f == "door2+false":
+            if f in ("door2+false", "door2+apron"):
                 # the bowl, the trap and a disposal take the top and some of the floor: 70% of it is counted
                 cab(b, "under", "undersink", 1.5, w - 1.5, 1.0, 21.0, z0 + 0.75, 14.0, "on the cabinet floor", fill=0.7)
         elif b["kind"] == "upper" and f == "diag":
@@ -1989,7 +2074,7 @@ CONFIG = Config(
     prep_sink=False, microwave_at="counter",
     cab_line="pius_slim_shaker", lower_color="pius_sage", upper_color="pius_white_oak",
     handles="cup_black", cab_install="self_assemble",
-    counter="quartz_concrete_light", backsplash="white_talavera", sink="havsen",
+    counter="quartz_concrete_light", backsplash="white_talavera", sink="pius_farmhouse_30",
     faucet="kraus_bolden", hood="cosmo_63175s", knife_strip="backsplash", floor="fd_cypress_point_hb",
     floor_removal="pro", managed_by="self",
 )

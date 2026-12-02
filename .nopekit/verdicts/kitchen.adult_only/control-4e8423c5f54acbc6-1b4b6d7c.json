@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.adult_only",
+  "rho": "4e8423c5f54acbc6b1fe60c76cb65d654c58b6f709e631434408b456f0cc4be0",
+  "static": "51bd899d7013188290dab63419623794dca30682a0c6d3ffce6c89778db6cdcf",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "f2d5458c87e553ab6ecfff68e742b331cd1be20c5fae26639a10e872a4312433",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:liquor_in_a_low_drawer",
+      "expect": "fail",
+      "note": "one bottle of liquor pinned to the bottom drawer beside the dishwasher",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_adult_margin_in"
+        ],
+        "a533d8232154446f307b7ae63450f45bcc211ab2fdc8739b9d2afd5c9140ff77",
+        -57.625
+      ],
+      [
+        [
+          "stow_adult_min_in"
+        ],
+        "1d7b03c767236d9dfaf2926ea05f8600d419552283c452fb87efbb62b5c4723a",
+        63.125
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C23": "d016e6a562f40f2f8700d0fbc65a729b415c9ce87770b038c5e6e6cc68c15d1d",
+      "acceptance:C23": "d9ac2387e6492d152152b48fc2cbaebcda9190bc8ccd3aaab9f4059f18c11eb0"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_adult_margin_in"
+          ],
+          "bccd2d7678cef742b560ba9ba4104e7d98c5f95992fc29d57097797152395a41",
+          1.625
+        ],
+        [
+          [
+            "stow_adult_min_in"
+          ],
+          "1d7b03c767236d9dfaf2926ea05f8600d419552283c452fb87efbb62b5c4723a",
+          63.125
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C23": "d016e6a562f40f2f8700d0fbc65a729b415c9ce87770b038c5e6e6cc68c15d1d",
+        "acceptance:C23": "d9ac2387e6492d152152b48fc2cbaebcda9190bc8ccd3aaab9f4059f18c11eb0"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 1.6,
+    "limit": 0.0,
+    "units": "in",
+    "detail": "taller child reaches 63.1 in; lowest adults-only shelf above that by: 1.6 in (limit >= 0 in)",
+    "goalpost": [
+      {
+        "key": "C23",
+        "measured": 1.6,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "pass",
+            "measured": 1.6,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "pass",
+            "measured": 1.6,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 1.6,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "fail",
+            "measured": 1.6,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 36,
+    "boundary": "",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": [
+      {
+        "key": [
+          "stow_adult_margin_in"
+        ],
+        "why": "never-lands"
+      },
+      {
+        "key": [
+          "stow_adult_min_in"
+        ],
+        "why": "never-lands"
+      }
+    ]
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:liquor_in_a_low_drawer (one bottle of liquor pinned to the bottom drawer beside the dishwasher): taller child reaches 63.1 in; lowest adults-only shelf above that by: -57.6 in (limit >= 0 in)",
+  "measured": -57.6,
+  "limit": 0.0,
+  "units": "in",
+  "digest": "5a885f9209a96d13db8595c5a94de61dfadfac681c37d4b7573b33ab178f77d2"
+}

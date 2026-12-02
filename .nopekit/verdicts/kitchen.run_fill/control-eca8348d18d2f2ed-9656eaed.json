@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.run_fill",
+  "rho": "eca8348d18d2f2ed926d086388eff6ebf4300707a0c8e6a395a42aa7997a581f",
+  "static": "05c71a75c97b5a1d3f2ec8c536c63aa46ce860b0c5575ff1b7b358645f3f5f27",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "a0039e42b56cdc6db88bd896c58a6b11afe6ebb4fe45bdd63925183d87ca065b",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:wall_two_inches_longer",
+      "expect": "fail",
+      "note": "the long wall 2 in longer than the cabinets were drawn for",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "run_fill_error_in"
+        ],
+        "c596bc7c65879c16313fb54e64847c05c5d7f0d5db5291b99b7f555c120e10e2",
+        2.0
+      ],
+      [
+        [
+          "wall1_fill_error_in"
+        ],
+        "c596bc7c65879c16313fb54e64847c05c5d7f0d5db5291b99b7f555c120e10e2",
+        2.0
+      ],
+      [
+        [
+          "wall2_fill_error_in"
+        ],
+        "a4107358283f49baaa6b4c6cf6f83c37775f68878d615d257bd6950391fbfea4",
+        0.0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C12": "e1c34ad4b1daae30b9bf6cc93510fd7b0e08e0f4ea1989c8a11e6858ae5c0a78",
+      "acceptance:C12": "da6bcd326adbc878fa744e64bd1d0d0dba5a60fa82dee92cacf273448585ae31"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "run_fill_error_in"
+          ],
+          "a4107358283f49baaa6b4c6cf6f83c37775f68878d615d257bd6950391fbfea4",
+          0.0
+        ],
+        [
+          [
+            "wall1_fill_error_in"
+          ],
+          "a4107358283f49baaa6b4c6cf6f83c37775f68878d615d257bd6950391fbfea4",
+          0.0
+        ],
+        [
+          [
+            "wall2_fill_error_in"
+          ],
+          "a4107358283f49baaa6b4c6cf6f83c37775f68878d615d257bd6950391fbfea4",
+          0.0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C12": "e1c34ad4b1daae30b9bf6cc93510fd7b0e08e0f4ea1989c8a11e6858ae5c0a78",
+        "acceptance:C12": "da6bcd326adbc878fa744e64bd1d0d0dba5a60fa82dee92cacf273448585ae31"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 0.0,
+    "limit": 0.25,
+    "units": "in",
+    "detail": "wall 1 off by 0, wall 2 by 0; worst: 0 in (limit <= 0.25 in)",
+    "goalpost": [
+      {
+        "key": "C12",
+        "measured": 0.0,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 0.025,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 0.125,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 0.5,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 2.5,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": [
+      {
+        "key": [
+          "run_fill_error_in"
+        ],
+        "why": "zero"
+      },
+      {
+        "key": [
+          "wall1_fill_error_in"
+        ],
+        "why": "zero"
+      },
+      {
+        "key": [
+          "wall2_fill_error_in"
+        ],
+        "why": "zero"
+      }
+    ]
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:wall_two_inches_longer (the long wall 2 in longer than the cabinets were drawn for): wall 1 off by 2, wall 2 by 0; worst: 2 in (limit <= 0.25 in)",
+  "measured": 2.0,
+  "limit": 0.25,
+  "units": "in",
+  "digest": "7f3a6795bea1b61b86ba97c1483bbcd2eb8970046d9ceb2d8fa81adacdf6b5e5"
+}

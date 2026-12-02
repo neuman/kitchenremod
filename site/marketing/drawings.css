@@ -1,0 +1,21 @@
+/* The Pius drawings section of the marketing page (marketing/index.html, #drawings).
+   The sheets are drawings on white paper in either theme, as the contractor's are. */
+.dw { width: calc(100% - 32px); max-width: 74rem; margin: 0 auto; padding: clamp(40px, 7vw, 72px) 0 clamp(8px, 2vw, 16px);
+  border-top: 1px solid var(--grid); }
+.dw h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 12px; }
+.dw-lede { color: var(--ink-2); font-size: 17px; line-height: 1.6; max-width: 46rem; margin: 0 0 24px; }
+.dw-sheets { display: grid; gap: 22px; }
+.dw-sheet { margin: 0; }
+.dw-sheet a { display: block; background: #fff; border: 1px solid var(--grid); border-radius: 10px; padding: 8px;
+  overflow-x: auto; }
+.dw-sheet img { display: block; width: 100%; min-width: 640px; height: auto; }
+.dw-sheet figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.dw h3 { font-size: 21px; letter-spacing: -0.01em; margin: 36px 0 6px; }
+.dw-sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+.dw-table-wrap { overflow-x: auto; }
+.dw-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.dw-table th, .dw-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--grid); }
+.dw-table th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.dw-table td.dw-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dw-table td.dw-code { font-weight: 700; white-space: nowrap; }
+.dw-table td.dw-note { color: var(--ink-2); }

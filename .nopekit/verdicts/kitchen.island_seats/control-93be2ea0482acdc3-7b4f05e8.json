@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.island_seats",
+  "rho": "93be2ea0482acdc3159ab576d5d5625cac739b9af9865744f7e66affc8c206db",
+  "static": "9c9b2775e109d26e6ce782dfb2db04df57863f16cc76c79a690d8b0c5a56c1ee",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "b5b5ea3378cd427b2373c48b4ba0ac643d7695c10ee371fc5dad7086935c3cc5",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:short_island",
+      "expect": "fail",
+      "note": "the island cut to 40 in: one 24 in seat",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "island_seats"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C8": "4ed5c7d69a8a897a3a5f3b114b42d9b75a82e249698fa572e89d947700ff84ad",
+      "acceptance:C8": "d6f8dbf4fe696a663e5880c9b8c998cf76e7f30d45b4a94e6f5e2279f9d03aeb"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "island_seats"
+          ],
+          "772c51c318a4bea2d58dec86dbdafe096cb75369a5638c345acaa0fe5ce8aa82",
+          2
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C8": "4ed5c7d69a8a897a3a5f3b114b42d9b75a82e249698fa572e89d947700ff84ad",
+        "acceptance:C8": "d6f8dbf4fe696a663e5880c9b8c998cf76e7f30d45b4a94e6f5e2279f9d03aeb"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 2.0,
+    "limit": 2.0,
+    "units": "seats",
+    "detail": "24 in seats along the island: 2 seats (limit >= 2 seats)",
+    "goalpost": [
+      {
+        "key": "C8",
+        "measured": 2.0,
+        "units": "seats",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 0.2,
+            "outcome": "pass",
+            "measured": 2.0,
+            "units": "seats"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 2.0,
+            "units": "seats"
+          },
+          {
+            "end": "limit",
+            "limit": 4.0,
+            "outcome": "fail",
+            "measured": 2.0,
+            "units": "seats"
+          },
+          {
+            "end": "limit",
+            "limit": 20.0,
+            "outcome": "fail",
+            "measured": 2.0,
+            "units": "seats"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:short_island (the island cut to 40 in: one 24 in seat): 24 in seats along the island: 1 seats (limit >= 2 seats)",
+  "measured": 1.0,
+  "limit": 2.0,
+  "units": "seats",
+  "digest": "7a04fc091c6124cd0f4c3df03b728c1874cbde545f25f333f5283d3606ded184"
+}

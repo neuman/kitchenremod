@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.doors_open",
+  "rho": "c3f9a403f4107878d82fe64b2c47102e7314df01f163e3efc7653b551e4cf63b",
+  "static": "f63fac797633b89f024c425a263c1644dc8f73b58920d6d00fcca4dc134bed65",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "71a4a4a0192f29ce696f7460bbe30eb9ac8c341510491fefaf5aab8fc793843a",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:island_at_18_in",
+      "expect": "fail",
+      "note": "the island 18 in from the range: the oven door and the drawers hit it",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "82924d62be23950a09ee12df734d8bc9d500ffef8c925aea62e292672c29abbc",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "1cb48b2397624b5b18bb8433cb479c93a3cfabcd9d3cdb30311ec386916a5ddd",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "blocked_door_count"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ],
+      [
+        [
+          "blocked_doors"
+        ],
+        "92af7ff36f4c26044d4a4ee57ace0d60d896c08a8c76044d492c873c6c1d81f2"
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C16": "9a756f8890daf0c368fa9cc984ae45e528eec979f9957ddd7f6424e1bb594005",
+      "acceptance:C16": "d9c21ecd4f4a421a08138e2a2930c786cbf5612ba566f08f7f856e5c13ef44ff"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "blocked_door_count"
+          ],
+          "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+          0
+        ],
+        [
+          [
+            "blocked_doors"
+          ],
+          "7acc585478bbe701b58a6ba5d89ed5e4055fce21d238f1bb4e7b6d3733fd1778"
+        ],
+        [
+          [
+            "opens"
+          ],
+          "466fa3393a265402da07190090b9366ef330c859da367e69276ad5fff30d0419"
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C16": "9a756f8890daf0c368fa9cc984ae45e528eec979f9957ddd7f6424e1bb594005",
+        "acceptance:C16": "d9c21ecd4f4a421a08138e2a2930c786cbf5612ba566f08f7f856e5c13ef44ff"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 0.0,
+    "limit": 0.0,
+    "units": "doors",
+    "detail": "38 doors and drawers swept; blocked: 0 doors (limit <= 0 doors)",
+    "goalpost": [
+      {
+        "key": "C16",
+        "measured": 0.0,
+        "units": "doors",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "doors"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "doors"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "doors"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "doors"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:island_at_18_in (the island 18 in from the range: the oven door and the drawers hit it): blocked: range:oven by isl_b0: 1 doors (limit <= 0 doors)",
+  "measured": 1.0,
+  "limit": 0.0,
+  "units": "doors",
+  "digest": "f25e00b329a21a7ea4b738039c1383126fcdfec1488ab0ce4fc64cbae2942cff"
+}

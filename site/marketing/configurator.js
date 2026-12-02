@@ -582,10 +582,20 @@ function frustumE(parent, x0, yc, z0, h, bot, top, material) {
   const m = new THREE.Mesh(g, material); m.castShadow = true; m.receiveShadow = true; parent.add(m);
   return m;
 }
+// The sink run's sink base follows the sink chosen here, not the one the model was built with: an
+// apron-front sink's apron comes down the top of the box and the doors stop under it (model/kitchen.py,
+// front_rects "door2+apron"); any other sink leaves a 5 in false front over the doors ("door2+false").
+function sinkBaseRects(b, s) {
+  const sk = T.catalog.sink[s.sink], w = faceW(b), z0 = b.z + 4.5, z1 = b.z + b.dz;
+  const a = sk.style === "apron" ? (sk.apron_h || 9.4) - 1.5 : 5;     // the apron is flush with the 1.5 in counter's top
+  const top = z1 - a;
+  const doors = w >= 21 ? [[0, w / 2, z0, top, "door"], [w / 2, w, z0, top, "door"]] : [[0, w, z0, top, "door"]];
+  return doors.concat([[0, w, top, z1, sk.style === "apron" ? "apron" : "false"]]);
+}
 function drawCabinet(parent, b, mats, s, line, bays, frontsOnly = false) {
   if (b.fronts === "diag" && !frontsOnly) return drawDiagCorner(parent, b, mats, s, line, bays);
   const body = b.role === "upper" ? mats.upper : mats.lower, inside = b.role === "upper" ? mats.carcassUp : mats.carcass;
-  const sinkBase = b.fronts === "door2+false", ew = b.face === "E" || b.face === "W", t = 0.75;
+  const sinkBase = b.fronts === "door2+false" || b.fronts === "door2+apron", ew = b.face === "E" || b.face === "W", t = 0.75;
   // the carcass, hollow: a bottom, a back, two sides and, on a wall or tall cabinet, a top. The counter covers a base
   const z0 = b.kind === "base" ? b.z + 4.5 : b.z, z1 = b.z + b.dz - (sinkBase ? 10.5 : 0), H = z1 - z0;
   if (!frontsOnly) {
@@ -606,13 +616,14 @@ function drawCabinet(parent, b, mats, s, line, bays, frontsOnly = false) {
   const n = { E: [1, 0], W: [-1, 0], S: [0, 1], N: [0, -1] }[b.face], w = faceW(b);
   if (!frontsOnly && b.fronts === "corner" && w > 13) panel(parent, b, 0, w - 12, z0, z1, 0.6, body, { gap: 0, r: 0.05 });    // the blind end of a corner cabinet: closed
   if (!frontsOnly && b.insert === "wine") wineLattice(parent, b, z0 + t, z1 - t, mats);
-  (b.rects || []).forEach(([u0, u1, z0, z1, kind], i) => {
+  (b.id === "w2_sink" ? sinkBaseRects(b, s) : (b.rects || [])).forEach(([u0, u1, z0, z1, kind], i) => {
+    if (kind === "apron") return;      // the sink's own apron: drawn with the sink
     const fg = new THREE.Group();
     if (kind === "mw") { panel(fg, b, u0, u1, z0, z1, 0.8, mats.blackGlass); panel(fg, b, u0 + 2, u1 - 2, z1 - 2.2, z1 - 1.4, 1.5, mats.steelDark, { off: 0.8, gap: 0, r: 0.3 }); parent.add(fg); return; }
     const lowerish = b.role !== "upper" && !(b.kind === "tall" && z0 > 50);   // the upper door of a tall cabinet is handled at its bottom edge
-    const jpull = s.handles === "integrated" && line.door !== "shaker" && kind !== "corner", lip = jpull ? 1.25 : 0;
+    const jpull = s.handles === "integrated" && line.door !== "shaker", lip = jpull ? 1.25 : 0;
     const [pz0, pz1] = lowerish ? [z0, z1 - lip] : [z0 + lip, z1];
-    if ((line.door === "shaker" && kind !== "corner") || b.glass) {
+    if (line.door === "shaker" || b.glass) {
       // rail: a slim shaker's frame width. A glass front is the same frame round a pane, in any line
       const f = line.door === "shaker" ? (line.rail || 2.25) : 2.0;
       if (b.glass) panel(fg, b, u0 + f - 0.3, u1 - f + 0.3, z0 + f - 0.3, z1 - f + 0.3, 0.2, mats.doorGlass, { off: 0.25, gap: 0, r: 0 });
@@ -625,7 +636,8 @@ function drawCabinet(parent, b, mats, s, line, bays, frontsOnly = false) {
       if (jpull) panel(fg, b, u0, u1, lowerish ? z1 - lip : z0, lowerish ? z1 : z0 + lip, 0.2, lowerish ? mats.recess : mats.recessUp, { r: 0 });
     }
     const mid = (u0 + u1) / 2, ax = alongAxis(b);
-    if (kind === "false" || kind === "corner") { /* no pull: a false front, or the corner's folding leaf */ }
+    // the corner's leaves are the two halves of the Pius LSB's bi-fold door: each has a pull, as the bill counts
+    if (kind === "false") { /* no pull on a false front */ }
     else if (s.handles === "begripa") {
       const h = new THREE.Mesh(new THREE.CylinderGeometry(2.56, 2.56, 0.45, 32, 1, false, 0, Math.PI), mats.begripa());
       h.position.copy(M(...onFace(b, mid, lowerish ? z1 - 0.5 : z0 + 0.5, 1.05)));
@@ -1240,7 +1252,7 @@ function rebuild() {
       for (const e of [-1, 1]) { cyl(root, cx, cy + e * 7, 8, 0.3, 14, "x", m); cyl(root, cx + e * 7, cy, 8, 0.3, 14, "y", m); }
     } else if (b.kind === "sink") {
       const wall = b.id === "sink";
-      if (wall && cat.sink[s.sink].style === "apron") box(root, b.x - 0.5, 23.3, 26.5, b.dx + 1, 2.9, 9.4, std("#f6f6f2", { roughness: 0.12 }), { r: 0.6 });
+      if (wall && cat.sink[s.sink].style === "apron") { const ah = cat.sink[s.sink].apron_h || 9.4; box(root, b.x - 0.5, 23.3, 35.9 - ah, b.dx + 1, 2.9, ah, std("#f6f6f2", { roughness: 0.12 }), { r: 0.6 }); }
       faucet(root, b.x + b.dx / 2, wall ? b.y - 1.4 : b.y + b.dy + 1.6, 36, wall ? 1 : -1, mats, wall ? cat.faucet[s.faucet] : cat.faucet.macksjon);
     }
   }

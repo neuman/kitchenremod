@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "gate": "bom.single_source",
+  "rho": "4848e350fcb803e30a38307a8ca50106f912cf62ed4330c9b9345c5f362a8497",
+  "code": {
+    "digest": "7e48158689e6eba948b2375a4af12cab1346b0079a78b87e60d8e3d6c38c9f3a",
+    "files": [
+      "<pack:sourcing>/bomlib.py",
+      "<pack:sourcing>/gates/sourcing.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "bom",
+          "bom"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "bom",
+          "budget_total"
+        ],
+        "49a591d1ff2417b0fe97251a4a19e8f753b1c54d9f4b931f5a5a5525b0d58f4b",
+        60000.0
+      ],
+      [
+        [
+          "bom",
+          "build_quantity"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ],
+      [
+        [
+          "bom",
+          "charges"
+        ],
+        "58d6518f49ec52c5d556d550bfc893bd01dc344a78f88a1560b2716f6026cfaa"
+      ],
+      [
+        [
+          "bom",
+          "currency"
+        ],
+        "80d78a1fa9b71501a051a47776aa3278e6e0fa97b83a72e02141ddfe0d4b486c",
+        "USD"
+      ],
+      [
+        [
+          "bom",
+          "lines"
+        ],
+        "a27a66ccc5776f4625023bf0d3061b3748c90e4859992fedb3a24f591e8a13a2"
+      ],
+      [
+        [
+          "bom",
+          "schema"
+        ],
+        "ec05e2e7609cd37cc85a36007a2adfeb4a5c9daabccdd9a40d8e63996acd2dc4",
+        "nopekit.bom/1"
+      ],
+      [
+        [
+          "bom",
+          "single_source_limit"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "bom"
+        ],
+        "9a3c93606d2b3a71fcf7e1d766407974ad739839c846c653fa6c1fd04e9acb2b"
+      ],
+      [
+        [
+          "bom.bom"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "bom.single_source_limit"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "single_source_limit"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "sourcing"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "sourcing.bom"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ],
+      [
+        [
+          "sourcing.single_source_limit"
+        ],
+        "f90507c9e202c31d8d48c448437daae103814dd74a4ef526b3fc2d1d1b998fcb"
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {},
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": false,
+    "measured": 27.0,
+    "limit": 0.0,
+    "units": "lines",
+    "comparator": "<=",
+    "settles": "single source count",
+    "detail": "27 unrecorded single-source line(s) vs limit 0 (27 behind one source in total, 0 with a qualified alternate, 0 accepted in writing): cabinets (supplier Pius Kitchen and Bath, 2462 1st Ave S, Seattle), cab_install (supplier IKEA-kitchen installer), handles (supplier LynnsGraceland on Amazon), counter (supplier a Lynnwood fabricator); 27 line(s) record no manufacturer, so their sources are counted by supplier — two distributors of one factory's part would read as two there",
+    "evidence": [
+      "<out>/bom_single_source.json"
+    ],
+    "locators": [
+      {
+        "view": "bom",
+        "target": "cabinets",
+        "kind": "row",
+        "label": "single source (supplier Pius Kitchen and Bath, 2462 1st Ave S, Seattle) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "cab_install",
+        "kind": "row",
+        "label": "single source (supplier IKEA-kitchen installer) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "handles",
+        "kind": "row",
+        "label": "single source (supplier LynnsGraceland on Amazon) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "counter",
+        "kind": "row",
+        "label": "single source (supplier a Lynnwood fabricator) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "backsplash",
+        "kind": "row",
+        "label": "single source (supplier a tile setter; tile from a Talavera importer (online)) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "sink",
+        "kind": "row",
+        "label": "single source (supplier Pius Kitchen and Bath, 2462 1st Ave S, Seattle) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "faucet",
+        "kind": "row",
+        "label": "single source (supplier Kraus (online); Home Depot sells it for less) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "hood",
+        "kind": "row",
+        "label": "single source (supplier Home Depot (online)) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "knife_strip",
+        "kind": "row",
+        "label": "single source (supplier IKEA Renton (KUNGSFORS magnetic knife rack)) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "demo",
+        "kind": "row",
+        "label": "single source (supplier a demolition crew) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "plumb_reconnect",
+        "kind": "row",
+        "label": "single source (supplier a plumber) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      },
+      {
+        "view": "bom",
+        "target": "undercab_labor",
+        "kind": "row",
+        "label": "single source (supplier an electrician) — no qualified alternate and no written acceptance",
+        "severity": "",
+        "position": null,
+        "value": null
+      }
+    ],
+    "claims": [
+      "single-source",
+      "supply-risk",
+      "second-source",
+      "supply-chain-risk"
+    ],
+    "tier": 0,
+    "pack": "sourcing"
+  },
+  "digest": "0bec40f34108d576c342363edff63110f463167d4bc46e7cc80a985ac0cbae06"
+}

@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="page.css" />
     <link rel="stylesheet" href="marketing.css" />
     <link rel="stylesheet" href="marketing/configurator.css" />
+    <link rel="stylesheet" href="marketing/drawings.css" />
 
     <script>
       // THE IMPORT MAP, chosen at load time: a vendored three.js when
@@ -146,6 +147,35 @@
       <section class="mk-sec" id="choices" hidden></section>
     </main>
 
+    <!-- THE DRAWINGS. This project's own: the contractor's three sheets, and the island,
+         (inputs/sketches/contractor-*.jpg) redrawn from the recorded design with
+         every cabinet named by its Pius code. tools/drawings.py writes the SVGs and
+         the schedule from model/kitchen.py; marketing/drawings.js lays out the table. -->
+    <section class="dw" id="drawings" aria-labelledby="dw-title">
+      <h2 id="dw-title">The recorded design in Pius cabinets</h2>
+      <p class="dw-lede">The contractor's plan and wall elevations, and an elevation of the island, redrawn from the model with every cabinet named by its code in the Pius Kitchen and Bath cabinet guide and its doors and drawers drawn as that guide shows them. These are to scale. Open a sheet to see it full size.</p>
+      <div class="dw-sheets">
+        <figure class="dw-sheet">
+          <a href="marketing/drawings/plan.svg" target="_blank" rel="noopener"><img src="marketing/drawings/plan.svg" width="1355" height="1075" loading="lazy" alt="Plan of the kitchen: wall 1 along the top with the refrigerator at the hallway end, then B33, DB30, the range, DB24 and the LSB36 corner; wall 2 down the right with B24, the SB33 sink base, the dishwasher and DB18; the island with DB30, BRC18 and BSR12 bases facing the range across a 48 inch aisle."></a>
+          <figcaption>Plan. Bases are dashed under the counter, uppers are solid, the hood is dotted.</figcaption>
+        </figure>
+        <figure class="dw-sheet">
+          <a href="marketing/drawings/wall1.svg" target="_blank" rel="noopener"><img src="marketing/drawings/wall1.svg" width="1265" height="760" loading="lazy" alt="Elevation of wall 1, 193 inches: from the hallway end a filler, the refrigerator under W362124, a panel, then B33, DB30, the range under a chimney hood, DB24 and LSB36; uppers W1840, a glass W1540 wine cabinet, W3040, a filler, W3030 and the WDC2430 corner."></a>
+          <figcaption>Wall 1, the range wall, seen from the room: the hallway end at the left.</figcaption>
+        </figure>
+        <figure class="dw-sheet">
+          <a href="marketing/drawings/wall2.svg" target="_blank" rel="noopener"><img src="marketing/drawings/wall2.svg" width="990" height="760" loading="lazy" alt="Elevation of wall 2, 138 inches: from the corner LSB36, a filler, B24, SB33 under the window, the dishwasher, DB18 and a filler; above, the WDC2430 corner, three open shelves, the 49 inch window and W3330."></a>
+          <figcaption>Wall 2, the sink wall, seen from the room: the corner at the left.</figcaption>
+        </figure>
+        <figure class="dw-sheet">
+          <a href="marketing/drawings/island.svg" target="_blank" rel="noopener"><img src="marketing/drawings/island.svg" width="980" height="450" loading="lazy" alt="Elevation of the island, 64 inches, seen from the range: from the sink-wall end DB30 with three drawers, BRC18 with a drawer over a two-bin pull-out, and BSR12, a spice pull-out, on the living-room end; the top overhangs 2 inches at each end."></a>
+          <figcaption>The island, seen from the range across the aisle: the sink-wall end at the left.</figcaption>
+        </figure>
+      </div>
+      <h3>Cabinet schedule</h3>
+      <div id="dw-schedule"><p class="dw-sub">Reading marketing/drawings/schedule.json.</p></div>
+    </section>
+
     <!-- 5: Made with nopekit, the last section of every nopekit site. The
          badge ships with the template (img/made-with-nopekit.png); keep it. -->
     <section class="mk-main madewith mk-madewith" id="made-with-nopekit">
@@ -168,5 +198,6 @@
 
     <script type="module" src="marketing.js"></script>
     <script type="module" src="marketing/configurator.js"></script>
+    <script type="module" src="marketing/drawings.js"></script>
   </body>
 </html>

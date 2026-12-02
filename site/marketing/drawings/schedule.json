@@ -1,0 +1,249 @@
+{
+ "cabinets": [
+  {
+   "code": "B24",
+   "w": 24,
+   "d": 24,
+   "h": 34.5,
+   "includes": "2 doors, 1 drawer, adjustable shelf",
+   "qty": 1,
+   "where": [
+    "Wall 2"
+   ],
+   "note": ""
+  },
+  {
+   "code": "B33",
+   "w": 33,
+   "d": 24,
+   "h": 34.5,
+   "includes": "2 doors, 2 drawers, adjustable shelf",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": "Pius's B33 has two drawers side by side over its doors, as drawn here; the 3D model still shows one."
+  },
+  {
+   "code": "BRC18",
+   "w": 18,
+   "d": 24,
+   "h": 34.5,
+   "includes": "1 drawer, 1 pull-out panel, 2 trash bins",
+   "qty": 1,
+   "where": [
+    "Island"
+   ],
+   "note": "Beside the spice pull-out at the island's south end: a drawer over a pull-out with two bins."
+  },
+  {
+   "code": "BSR12",
+   "w": 12,
+   "d": 24,
+   "h": 34.5,
+   "includes": "1 pull-out panel, 3-tier spice rack",
+   "qty": 1,
+   "where": [
+    "Island"
+   ],
+   "note": "On the island's south end: a pull-out with a three-tier spice rack, across the aisle from the range."
+  },
+  {
+   "code": "DB18",
+   "w": 18,
+   "d": 24,
+   "h": 34.5,
+   "includes": "3 drawers, the bottom two of equal height",
+   "qty": 1,
+   "where": [
+    "Wall 2"
+   ],
+   "note": ""
+  },
+  {
+   "code": "DB24",
+   "w": 24,
+   "d": 24,
+   "h": 34.5,
+   "includes": "3 drawers, the bottom two of equal height",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": ""
+  },
+  {
+   "code": "DB30",
+   "w": 30,
+   "d": 24,
+   "h": 34.5,
+   "includes": "3 drawers, the bottom two of equal height",
+   "qty": 2,
+   "where": [
+    "Wall 1",
+    "Island"
+   ],
+   "note": ""
+  },
+  {
+   "code": "LSB36",
+   "w": 36,
+   "d": 24,
+   "h": 34.5,
+   "includes": "bi-folding door, 2 lazy susans",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": "The corner base: 36 in along each wall, a bi-fold door, two lazy susans."
+  },
+  {
+   "code": "SB33",
+   "w": 33,
+   "d": 24,
+   "h": 34.5,
+   "includes": "2 doors, top face panel, plumbing cut-out",
+   "qty": 1,
+   "where": [
+    "Wall 2"
+   ],
+   "note": "Cut for the apron-front sink: its doors stop under the apron. Pius's guide has no 33 in farmhouse base (only FSB36), so ask Pius for an FSB33, or this SB33 cut down, in Slim Shaker. The sink sits on a support frame inside it."
+  },
+  {
+   "code": "W1540",
+   "w": 15,
+   "d": 12,
+   "h": 40,
+   "includes": "1 door, adjustable shelves",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": "The wine cabinet: a stock W1540 with a glass panel and a diamond lattice from a cabinet shop. Pius's own wine racks (WR3018, WR3024) are 30 in wide and open."
+  },
+  {
+   "code": "W1840",
+   "w": 18,
+   "d": 12,
+   "h": 40,
+   "includes": "1 door, adjustable shelves",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": ""
+  },
+  {
+   "code": "W3030",
+   "w": 30,
+   "d": 12,
+   "h": 30,
+   "includes": "2 doors, adjustable shelves",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": ""
+  },
+  {
+   "code": "W3040",
+   "w": 30,
+   "d": 12,
+   "h": 40,
+   "includes": "2 doors, adjustable shelves",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": ""
+  },
+  {
+   "code": "W3330",
+   "w": 33,
+   "d": 12,
+   "h": 30,
+   "includes": "2 doors, adjustable shelves",
+   "qty": 1,
+   "where": [
+    "Wall 2"
+   ],
+   "note": ""
+  },
+  {
+   "code": "W362124",
+   "w": 36,
+   "d": 24,
+   "h": 21,
+   "includes": "2 doors, 24 in deep",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": "Over the refrigerator, 24 in deep to meet its front."
+  },
+  {
+   "code": "WDC2430",
+   "w": 24,
+   "d": 12,
+   "h": 30,
+   "includes": "1 door, adjustable shelves, full corner access",
+   "qty": 1,
+   "where": [
+    "Wall 1"
+   ],
+   "note": "With a glass panel in its door: ask Pius whether they glaze it."
+  }
+ ],
+ "other": [
+  {
+   "item": "Pius Rounded Ceramic Farmhouse Sink, 30 in single basin",
+   "where": "Wall 2, in the SB33",
+   "size": "30⅛ × 19⅞ in; bowl 28½ × 18½ × 8½ deep",
+   "note": "From Pius, not in the cabinet guide. Minimum cabinet 33 in. Supports required; 3 cm stone recommended. Have it on site before the base is cut and the counter templated."
+  },
+  {
+   "item": "fridge panel",
+   "where": "Wall 1",
+   "size": "1¼ × 94 in",
+   "note": "Not in the Pius guide: ask for it with the order."
+  },
+  {
+   "item": "filler 2 3/4",
+   "where": "Wall 1",
+   "size": "2¾ × 94 in",
+   "note": "Not in the Pius guide: ask for it with the order."
+  },
+  {
+   "item": "filler",
+   "where": "Wall 1",
+   "size": "6 × 30 in",
+   "note": "Not in the Pius guide: ask for it with the order."
+  },
+  {
+   "item": "filler 2",
+   "where": "Wall 2",
+   "size": "2 × 34½ in",
+   "note": "Not in the Pius guide: ask for it with the order."
+  },
+  {
+   "item": "filler 1",
+   "where": "Wall 2",
+   "size": "1 × 34½ in",
+   "note": "Not in the Pius guide: ask for it with the order."
+  },
+  {
+   "item": "island back panel",
+   "where": "Island",
+   "size": "¾ × 34½ in",
+   "note": "Not in the Pius guide: ask for it with the order."
+  },
+  {
+   "item": "open shelf × 3",
+   "where": "Wall 2",
+   "size": "27 × 10 × 1½ in",
+   "note": "Solid oak on hidden brackets, from a cabinet shop."
+  }
+ ],
+ "count": 17,
+ "source": "pius_cabinet_guide.pdf; sizes as listed there (width × depth × height, inches)"
+}

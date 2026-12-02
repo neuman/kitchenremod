@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.kinds_together",
+  "rho": "33778055f12e7d8840f575c572a6f8c93e106d081eb885759c7f169418336aca",
+  "static": "cde949f22d9bb65f4b20fa31efa6bc8929cfbf018eb478f89c7a2d76c37a48c5",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "1523226783128506900923eef654b7d3d3e17221b0318c957db21c76e00ee56d",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:one_spice_in_the_pantry",
+      "expect": "fail",
+      "note": "one spice jar pinned to a pantry shelf, away from the rest",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_split"
+        ],
+        "66711701f024f2d13893561ba6cda0632201cc671d77b327e906600ccf513e68"
+      ],
+      [
+        [
+          "stow_split_count"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C20": "cee76639371d584d69dc6209dae9b51a9767583613934e63853b351cd6fecd2a",
+      "acceptance:C20": "35d2df706855e20715c10afb74d9e27ee2503d523d43d6a0296490eacfb31b01"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_split"
+          ],
+          "7acc585478bbe701b58a6ba5d89ed5e4055fce21d238f1bb4e7b6d3733fd1778"
+        ],
+        [
+          [
+            "stow_split_count"
+          ],
+          "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+          0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C20": "cee76639371d584d69dc6209dae9b51a9767583613934e63853b351cd6fecd2a",
+        "acceptance:C20": "35d2df706855e20715c10afb74d9e27ee2503d523d43d6a0296490eacfb31b01"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 0.0,
+    "limit": 0.0,
+    "units": "kinds",
+    "detail": "every kind is in one place; split: 0 kinds (limit <= 0 kinds)",
+    "goalpost": [
+      {
+        "key": "C20",
+        "measured": 0.0,
+        "units": "kinds",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "kinds"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "kinds"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "kinds"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "kinds"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:one_spice_in_the_pantry (one spice jar pinned to a pantry shelf, away from the rest): split between places: Spices: 1 kinds (limit <= 0 kinds)",
+  "measured": 1.0,
+  "limit": 0.0,
+  "units": "kinds",
+  "digest": "3e5500e6da4a624f0c8dd794129dd741df0996f109dd86575bf4623dc407e179"
+}

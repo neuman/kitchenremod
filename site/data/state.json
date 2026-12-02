@@ -49,7 +49,7 @@
       "owner": "",
       "physical_result": null,
       "rationale": "NKBA Kitchen Planning Guidelines, distance between work centres: no leg over 9 ft. Past that a cook carries food across the room for every step. With an island sink the cook preps there; the window sink is then the clean-up sink, and its distance from the refrigerator is reported, not judged",
-      "reason": "kitchen.triangle_leg : sink-range 6.0, range-fridge 8.1, fridge-sink 12.8; longest: 12.78 ft (limit <= 9 ft) (invalidated: not yet qualified at this version — the next check run qualifies it)",
+      "reason": "kitchen.triangle_leg : sink-range 6.0, range-fridge 8.1, fridge-sink 12.8; longest: 12.78 ft (limit <= 9 ft)",
       "requirements": [
         "R2"
       ],
@@ -123,7 +123,7 @@
       "owner": "",
       "physical_result": null,
       "rationale": "NKBA Kitchen Planning Guidelines: the three legs sum to 26 ft or less",
-      "reason": "kitchen.triangle_total : the three legs sum to: 26.96 ft (limit <= 26 ft) (invalidated: not yet qualified at this version — the next check run qualifies it)",
+      "reason": "kitchen.triangle_total : the three legs sum to: 26.96 ft (limit <= 26 ft)",
       "requirements": [
         "R2"
       ],
@@ -146,6 +146,80 @@
       ],
       "verdicts": [
         "kitchen.triangle_total"
+      ],
+      "word": "failing"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "microwave height over the small child's reach",
+        "units": "in"
+      },
+      "acceptance_render": "microwave height over the small child's reach <= 0.0 in",
+      "article": "",
+      "authority": "",
+      "board": "family",
+      "cause": "failed",
+      "compared": [
+        "kitchen.microwave_reach"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.microwave_reach"
+      ],
+      "grounded_by": [],
+      "id": "C10",
+      "key": "failing",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.microwave_reach"
+        ],
+        "how": "Microwave bottom height from the model, against 0.80 of the smaller child's assumed stature less 3 in"
+      },
+      "not_compared": [],
+      "note": "Microwave bottom height from the model, against 0.80 of the smaller child's assumed stature less 3 in",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "NKBA: a microwave's bottom is 3 in below the principal user's shoulder. Hot food lifted down from above the shoulder is how children are scalded. The limit gets easier each year they grow",
+      "reason": "kitchen.microwave_reach : microwave bottom at 36 in, child's shoulder at 34.4 in; bottom above shoulder less 3 in by: 4.6 in (limit <= 0 in)",
+      "requirements": [
+        "R4"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "The 5-year-old can use the microwave without reaching up: its bottom is 3 in below their shoulder, or lower",
+      "status": "fail",
+      "superseded": [],
+      "tags": [
+        "microwave-reach"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [
+        {
+          "gate": "kitchen.microwave_reach",
+          "why": "fail: microwave bottom at 36 in, child's shoulder at 34.4 in; bottom above shoulder less 3 in by: 4.6 in (limit <= 0 in)"
+        }
+      ],
+      "verdicts": [
+        "kitchen.microwave_reach"
       ],
       "word": "failing"
     },
@@ -197,7 +271,7 @@
       "owner": "",
       "physical_result": null,
       "rationale": "the person's brief: rich bright lower, lighter upper, both high gloss. A line that cannot do one of them is not the kitchen asked for",
-      "reason": "kitchen.finish_offered : not offered: high gloss: 1 requirements (limit <= 0 requirements) (invalidated: not yet qualified at this version — the next check run qualifies it)",
+      "reason": "kitchen.finish_offered : not offered: high gloss: 1 requirements (limit <= 0 requirements)",
       "requirements": [
         "R5",
         "R9"
@@ -272,7 +346,7 @@
       "owner": "",
       "physical_result": null,
       "rationale": "20 mil is the residential floor for a home with children and a kitchen; 12 mil builder planks scratch through",
-      "reason": "kitchen.floor_wear : stated wear layer: 0 mil (limit >= 20 mil) (invalidated: not yet qualified at this version — the next check run qualifies it)",
+      "reason": "kitchen.floor_wear : stated wear layer: 0 mil (limit >= 20 mil)",
       "requirements": [
         "R8"
       ],
@@ -714,842 +788,6 @@
     },
     {
       "acceptance": {
-        "comparator": "<=",
-        "limit": 60000.0,
-        "limit_hi": null,
-        "quantity": "build cost per unit",
-        "units": "USD/run"
-      },
-      "acceptance_render": "build cost per unit <= 60000.0 USD/run",
-      "article": "",
-      "authority": "",
-      "board": "budget",
-      "cause": "invalidated",
-      "compared": [
-        "bom.cost"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [
-        "<out>/bom_cost.json"
-      ],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "bom.cost"
-      ],
-      "grounded_by": [],
-      "id": "C1",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "60000 USD/run",
-      "mechanism": {
-        "by": "datasheet",
-        "evaluators": [
-          "bom.cost"
-        ],
-        "how": "The bill of materials the model emits for the recorded selections, each line at its web or store-tag price, plus contingency, Edmonds sales tax on labour and materials, and permits, summed against the budget"
-      },
-      "not_compared": [],
-      "note": "The bill of materials the model emits for the recorded selections, each line at its web or store-tag price, plus contingency, Edmonds sales tax on labour and materials, and permits, summed against the budget",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "$60k is the person's number for everything; the model's budget_usd is the same number and check warns if they part",
-      "reason": "invalidated: bom.cost : bom.charges changed, bom.lines changed, bom changed",
-      "requirements": [
-        "R1",
-        "R9"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "The whole job, kitchen and upstairs floors, costs no more than $60,000 with sales tax and contingency",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "budget"
-      ],
-      "terminal": "datasheet",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "bom.cost"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "bill of materials completeness",
-        "units": "lines"
-      },
-      "acceptance_render": "bill of materials completeness <= 0.0 lines",
-      "article": "",
-      "authority": "",
-      "board": "budget",
-      "cause": "invalidated",
-      "compared": [
-        "bom.complete"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [
-        "<out>/bom_complete.json"
-      ],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "bom.complete"
-      ],
-      "grounded_by": [],
-      "id": "C2",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 lines",
-      "mechanism": {
-        "by": "datasheet",
-        "evaluators": [
-          "bom.complete"
-        ],
-        "how": "Each line of the bill is read for a supplier, a quantity and a usable price"
-      },
-      "not_compared": [],
-      "note": "Each line of the bill is read for a supplier, a quantity and a usable price",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "a line with no price is an unknown, not a zero; the total means nothing while one exists",
-      "reason": "invalidated: bom.complete : bom.charges changed, bom.lines changed, bom changed",
-      "requirements": [
-        "R1",
-        "R9"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Every line of the job has a supplier, a quantity and a price",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "bom"
-      ],
-      "terminal": "datasheet",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "bom.complete"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 42.0,
-        "limit_hi": null,
-        "quantity": "work aisle width",
-        "units": "in"
-      },
-      "acceptance_render": "work aisle width >= 42.0 in",
-      "article": "",
-      "authority": "",
-      "board": "weeknight",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.aisle_one_cook"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.aisle_one_cook"
-      ],
-      "grounded_by": [],
-      "id": "C5",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "42 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.aisle_one_cook"
-        ],
-        "how": "Counter edge of the long run to the island top, from the model"
-      },
-      "not_compared": [],
-      "note": "Counter edge of the long run to the island top, from the model",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "NKBA: 42 in is the work aisle for one cook; under it an open oven door blocks the aisle",
-      "reason": "invalidated: kitchen.aisle_one_cook : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R2"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "The aisle between the long run and the island is at least 42 in",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "aisle-one"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.aisle_one_cook"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 48.0,
-        "limit_hi": null,
-        "quantity": "work aisle width",
-        "units": "in"
-      },
-      "acceptance_render": "work aisle width >= 48.0 in",
-      "article": "",
-      "authority": "",
-      "board": "holiday",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.aisle_two_cooks"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.aisle_two_cooks"
-      ],
-      "grounded_by": [],
-      "id": "C6",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "48 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.aisle_two_cooks"
-        ],
-        "how": "The same aisle against the wider limit"
-      },
-      "not_compared": [],
-      "note": "The same aisle against the wider limit",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "NKBA: 48 in is the work aisle where more than one person cooks; on a holiday someone stands at the range while another carries a dish past",
-      "reason": "invalidated: kitchen.aisle_two_cooks : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R3"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Two people can pass in the work aisle: it is at least 48 in",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "aisle-two"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.aisle_two_cooks"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 21.0,
-        "limit_hi": null,
-        "quantity": "dishwasher standing room",
-        "units": "in"
-      },
-      "acceptance_render": "dishwasher standing room >= 21.0 in",
-      "article": "",
-      "authority": "",
-      "board": "weeknight",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.dishwasher_room"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.dishwasher_room"
-      ],
-      "grounded_by": [],
-      "id": "C7",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "21 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.dishwasher_room"
-        ],
-        "how": "Sink-run counter edge to the island's north end, less the 25.5 in an open door takes"
-      },
-      "not_compared": [],
-      "note": "Sink-run counter edge to the island's north end, less the 25.5 in an open door takes",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "NKBA: 21 in between the edge of an open dishwasher door and whatever faces it",
-      "reason": "invalidated: kitchen.dishwasher_room : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R2",
-        "R3"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Someone can stand at the open dishwasher: 21 in clear behind its door",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "dishwasher-room"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.dishwasher_room"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 2.0,
-        "limit_hi": null,
-        "quantity": "island seats",
-        "units": "seats"
-      },
-      "acceptance_render": "island seats >= 2.0 seats",
-      "article": "",
-      "authority": "",
-      "board": "family",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.island_seats"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.island_seats"
-      ],
-      "grounded_by": [],
-      "id": "C8",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "2 seats",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.island_seats"
-        ],
-        "how": "Island length divided by 24 in"
-      },
-      "not_compared": [],
-      "note": "Island length divided by 24 in",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "two children, each a 24 in NKBA seat; the dining table 6 ft away seats the family, so the island need not",
-      "reason": "invalidated: kitchen.island_seats : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R4"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "The island seats both children",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "island-seats"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.island_seats"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 15.0,
-        "limit_hi": null,
-        "quantity": "island knee room",
-        "units": "in"
-      },
-      "acceptance_render": "island knee room >= 15.0 in",
-      "article": "",
-      "authority": "",
-      "board": "family",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.island_knee"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.island_knee"
-      ],
-      "grounded_by": [],
-      "id": "C9",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "15 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.island_knee"
-        ],
-        "how": "Island top depth less the 24 in base and its 1 in front overhang"
-      },
-      "not_compared": [],
-      "note": "Island top depth less the 24 in base and its 1 in front overhang",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "NKBA: 15 in clear at a 36 in counter. Less and an adult sits sideways; the children will be adult size inside this kitchen's life",
-      "reason": "invalidated: kitchen.island_knee : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R4"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Each island seat has 15 in of knee room",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "island-knee"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.island_knee"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "microwave height over the small child's reach",
-        "units": "in"
-      },
-      "acceptance_render": "microwave height over the small child's reach <= 0.0 in",
-      "article": "",
-      "authority": "",
-      "board": "family",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.microwave_reach"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.microwave_reach"
-      ],
-      "grounded_by": [],
-      "id": "C10",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.microwave_reach"
-        ],
-        "how": "Microwave bottom height from the model, against 0.80 of the smaller child's assumed stature less 3 in"
-      },
-      "not_compared": [],
-      "note": "Microwave bottom height from the model, against 0.80 of the smaller child's assumed stature less 3 in",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "NKBA: a microwave's bottom is 3 in below the principal user's shoulder. Hot food lifted down from above the shoulder is how children are scalded. The limit gets easier each year they grow",
-      "reason": "invalidated: kitchen.microwave_reach : microwave_bottom_in 31 -> 36.0, microwave_over_reach_in -0.3999999999999986 -> 4.600000000000001",
-      "requirements": [
-        "R4"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "The 5-year-old can use the microwave without reaching up: its bottom is 3 in below their shoulder, or lower",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "microwave-reach"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.microwave_reach"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.25,
-        "limit_hi": null,
-        "quantity": "run fill error",
-        "units": "in"
-      },
-      "acceptance_render": "run fill error <= 0.25 in",
-      "article": "",
-      "authority": "",
-      "board": "fits",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.run_fill"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.run_fill"
-      ],
-      "grounded_by": [],
-      "id": "C12",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0.25 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.run_fill"
-        ],
-        "how": "The widths of every box, appliance and filler on each wall, summed, against the wall length on the contractor's drawing"
-      },
-      "not_compared": [],
-      "note": "The widths of every box, appliance and filler on each wall, summed, against the wall length on the contractor's drawing",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "a run that sums 2 in short of its wall is a filler nobody ordered; 1/4 in is what scribing takes up",
-      "reason": "invalidated: kitchen.run_fill : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R6"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "The cabinets drawn fill each wall to within 1/4 in of its measured length",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "run-fill"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.run_fill"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 1.0,
-        "limit_hi": null,
-        "quantity": "window to upper gap",
-        "units": "in"
-      },
-      "acceptance_render": "window to upper gap >= 1.0 in",
-      "article": "",
-      "authority": "",
-      "board": "fits",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.window_gap"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.window_gap"
-      ],
-      "grounded_by": [],
-      "id": "C13",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "1 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.window_gap"
-        ],
-        "how": "The 49 in window centred on the sink base against the edges of the uppers on either side"
-      },
-      "not_compared": [],
-      "note": "The 49 in window centred on the sink base against the edges of the uppers on either side",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "window casing needs about an inch; an upper drawn into the window is a return trip",
-      "reason": "invalidated: kitchen.window_gap : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R6"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "The uppers beside the sink window clear it by at least 1 in",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "window-gap"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.window_gap"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "interfering pairs",
-        "units": "pairs"
-      },
-      "acceptance_render": "interfering pairs <= 0.0 pairs",
-      "article": "",
-      "authority": "",
-      "board": "fits",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.collisions"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.collisions"
-      ],
-      "grounded_by": [],
-      "id": "C15",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 pairs",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.collisions"
-        ],
-        "how": "Every solid in the model as a box, each against each other and against the walls and posts; boxes that only touch pass"
-      },
-      "not_compared": [],
-      "note": "Every solid in the model as a box, each against each other and against the walls and posts; boxes that only touch pass",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "two boxes drawn in one place is a cabinet that cannot be installed; found on a drawing it costs nothing",
-      "reason": "invalidated: kitchen.collisions : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R6"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "No cabinet, appliance, counter or shelf occupies the same space as another, or as a wall or post",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "collisions"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.collisions"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "doors that cannot open",
-        "units": "doors"
-      },
-      "acceptance_render": "doors that cannot open <= 0.0 doors",
-      "article": "",
-      "authority": "",
-      "board": "fits",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.doors_open"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.doors_open"
-      ],
-      "grounded_by": [],
-      "id": "C16",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 doors",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.doors_open"
-        ],
-        "how": "Each hinged door swept through a quarter turn, each drawer pulled 20 in, the dishwasher, oven, refrigerator and pantry doors opened, against every solid"
-      },
-      "not_compared": [],
-      "note": "Each hinged door swept through a quarter turn, each drawer pulled 20 in, the dishwasher, oven, refrigerator and pantry doors opened, against every solid",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "a drawer that stops against the island, or a dishwasher door that meets a cabinet, is found on the day the kitchen is used",
-      "reason": "invalidated: kitchen.doors_open : opens changed",
-      "requirements": [
-        "R2",
-        "R6"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Every door, drawer and appliance door opens fully without hitting anything",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "doors-open"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.doors_open"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
         "comparator": ">=",
         "limit": 36.0,
         "limit_hi": null,
@@ -1560,10 +798,8 @@
       "article": "",
       "authority": "",
       "board": "holiday",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.walkways"
-      ],
+      "cause": "unqualified",
+      "compared": [],
       "contradicts": [],
       "critical": true,
       "disagree": false,
@@ -1576,7 +812,7 @@
       ],
       "grounded_by": [],
       "id": "C17",
-      "key": "stale",
+      "key": "gap",
       "kind": "measurable",
       "latency": {
         "article": "",
@@ -1596,7 +832,7 @@
       "owner": "",
       "physical_result": null,
       "rationale": "NKBA Kitchen Planning Guidelines: a walkway is at least 36 in. The island stands between the hallway and the dining table, so people walk round it all day",
-      "reason": "invalidated: kitchen.walkways : walkway_min_in 48.0 -> 24.0, walkways.east 158.0 -> 24.0, gate code changed (+1 more)",
+      "reason": "unqualified: kitchen.walkways : known-good fail",
       "requirements": [
         "R2",
         "R3"
@@ -1605,434 +841,23 @@
       "source": "",
       "standing": "",
       "statement": "There is at least 36 in of passage on each side of the island",
-      "status": "stale",
+      "status": "unclaimed",
       "superseded": [],
       "tags": [
         "walkways"
       ],
       "terminal": "closed_form",
       "terminal_word": "automated",
-      "unproven": [],
+      "unproven": [
+        {
+          "gate": "kitchen.walkways",
+          "why": "unqualified: known-good fail"
+        }
+      ],
       "verdicts": [
         "kitchen.walkways"
       ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "things with no place",
-        "units": "things"
-      },
-      "acceptance_render": "things with no place <= 0.0 things",
-      "article": "",
-      "authority": "",
-      "board": "place",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.stowed"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.stowed"
-      ],
-      "grounded_by": [],
-      "id": "C18",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 things",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.stowed"
-        ],
-        "how": "Each thing in model/inventory.py is stood in a compartment by the placing rules; its footprint and height are checked against the inside of the drawer or shelf; the things left over are counted"
-      },
-      "not_compared": [],
-      "note": "Each thing in model/inventory.py is stood in a compartment by the placing rules; its footprint and height are checked against the inside of the drawer or shelf; the things left over are counted",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "a new kitchen that cannot take what the old one held sends the overflow to the counters on the first day",
-      "reason": "invalidated: kitchen.stowed : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R10"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Every thing kept in the kitchen today has a place in the new one, and fits in it",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "stowed"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.stowed"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "cabinets holding both food and chemicals",
-        "units": "cabinets"
-      },
-      "acceptance_render": "cabinets holding both food and chemicals <= 0.0 cabinets",
-      "article": "",
-      "authority": "",
-      "board": "place",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.chemicals_apart"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.chemicals_apart"
-      ],
-      "grounded_by": [],
-      "id": "C19",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 cabinets",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.chemicals_apart"
-        ],
-        "how": "Every cabinet, pantry and counter spot in the plan is read for what it holds; the ones holding a cleaning chemical and something eaten or drunk are counted"
-      },
-      "not_compared": [],
-      "note": "Every cabinet, pantry and counter spot in the plan is read for what it holds; the ones holding a cleaning chemical and something eaten or drunk are counted",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "the owner's rule. A leaking spray bottle above the flour, or a child who finds the dishwasher tablets beside the snacks, is the harm",
-      "reason": "invalidated: kitchen.chemicals_apart : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R11"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "No cabinet holds both a cleaning chemical and food",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "chemicals-apart"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.chemicals_apart"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "kinds split between places",
-        "units": "kinds"
-      },
-      "acceptance_render": "kinds split between places <= 0.0 kinds",
-      "article": "",
-      "authority": "",
-      "board": "place",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.kinds_together"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.kinds_together"
-      ],
-      "grounded_by": [],
-      "id": "C20",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 kinds",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.kinds_together"
-        ],
-        "how": "The kinds in model/inventory.py (plates and bowls, pots, spices, snacks and so on) are each read for the places their things were put; the kinds in more than one place are counted"
-      },
-      "not_compared": [],
-      "note": "The kinds in model/inventory.py (plates and bowls, pots, spices, snacks and so on) are each read for the places their things were put; the kinds in more than one place are counted",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "one place to remember per kind: all the pots in one cabinet, all the snacks in the pantry. A kind split between two cabinets is the one nobody can find",
-      "reason": "invalidated: kitchen.kinds_together : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R10"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Each kind of thing is kept in one place",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "kinds-together"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.kinds_together"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 5.0,
-        "limit_hi": null,
-        "quantity": "farthest daily thing from its place of use",
-        "units": "ft"
-      },
-      "acceptance_render": "farthest daily thing from its place of use <= 5.0 ft",
-      "article": "",
-      "authority": "",
-      "board": "place",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.near_use"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.near_use"
-      ],
-      "grounded_by": [],
-      "id": "C21",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "5 ft",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.near_use"
-        ],
-        "how": "For each kind used every day, the straight line from where a person stands at its cabinet to the centre front of the range, sink, dishwasher, refrigerator or prep sink it serves; the longest is reported"
-      },
-      "not_compared": [],
-      "note": "For each kind used every day, the straight line from where a person stands at its cabinet to the centre front of the range, sink, dishwasher, refrigerator or prep sink it serves; the longest is reported",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "5 ft is two steps. The cook's triangle allows 9 ft for a walk made a few times a meal; a pan, a plate or a knife is fetched far more often. No guideline gives this number: it is this project's own",
-      "reason": "invalidated: kitchen.near_use : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R10",
-        "R2"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Things used every day are kept within 5 ft of where they are first used",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "near-use"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.near_use"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": "<=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "highest children's shelf over the small child's shoulder",
-        "units": "in"
-      },
-      "acceptance_render": "highest children's shelf over the small child's shoulder <= 0.0 in",
-      "article": "",
-      "authority": "",
-      "board": "place",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.kid_reach"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.kid_reach"
-      ],
-      "grounded_by": [],
-      "id": "C22",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.kid_reach"
-        ],
-        "how": "The floor of each compartment that holds the children's dishes, bottles or snacks, against 0.80 of the smaller child's assumed stature"
-      },
-      "not_compared": [],
-      "note": "The floor of each compartment that holds the children's dishes, bottles or snacks, against 0.80 of the smaller child's assumed stature",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "their plates, cups, water bottles and snacks: a child who can reach them sets a place and gets a snack alone. The same rule as the microwave (C10); it gets easier each year they grow",
-      "reason": "invalidated: kitchen.kid_reach : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R4",
-        "R10"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "What the children fetch for themselves is no higher than the 5-year-old's shoulder",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "kid-reach"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.kid_reach"
-      ],
-      "word": "stale"
-    },
-    {
-      "acceptance": {
-        "comparator": ">=",
-        "limit": 0.0,
-        "limit_hi": null,
-        "quantity": "lowest adults-only shelf over the taller child's reach",
-        "units": "in"
-      },
-      "acceptance_render": "lowest adults-only shelf over the taller child's reach >= 0.0 in",
-      "article": "",
-      "authority": "",
-      "board": "place",
-      "cause": "invalidated",
-      "compared": [
-        "kitchen.adult_only"
-      ],
-      "contradicts": [],
-      "critical": true,
-      "disagree": false,
-      "errored": false,
-      "evidence": [],
-      "expected_latency": {},
-      "fallback": "",
-      "gates": [
-        "kitchen.adult_only"
-      ],
-      "grounded_by": [],
-      "id": "C23",
-      "key": "stale",
-      "kind": "measurable",
-      "latency": {
-        "article": "",
-        "seconds": null,
-        "source": "none"
-      },
-      "limit_text": "0 in",
-      "mechanism": {
-        "by": "closed_form",
-        "evaluators": [
-          "kitchen.adult_only"
-        ],
-        "how": "The floor of each compartment that holds liquor, wine, vitamins or medicine, against 1.25 times the taller child's assumed stature"
-      },
-      "not_compared": [],
-      "note": "The floor of each compartment that holds liquor, wine, vitamins or medicine, against 1.25 times the taller child's assumed stature",
-      "owner": "",
-      "physical_result": null,
-      "rationale": "a standing child reaches about 1.25 times their height: 63 in for the 8-year-old today. It gets harder each year they grow, and a stool defeats it: a shelf is not a lock",
-      "reason": "invalidated: kitchen.adult_only : not yet qualified at this version — the next check run qualifies it",
-      "requirements": [
-        "R4"
-      ],
-      "resolves": [],
-      "source": "",
-      "standing": "",
-      "statement": "Alcohol and medicine are kept above the 8-year-old's reach",
-      "status": "stale",
-      "superseded": [],
-      "tags": [
-        "adult-only"
-      ],
-      "terminal": "closed_form",
-      "terminal_word": "automated",
-      "unproven": [],
-      "verdicts": [
-        "kitchen.adult_only"
-      ],
-      "word": "stale"
+      "word": "gap"
     },
     {
       "acceptance": {
@@ -2329,9 +1154,1226 @@
       "unproven": [],
       "verdicts": [],
       "word": "pending build"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 60000.0,
+        "limit_hi": null,
+        "quantity": "build cost per unit",
+        "units": "USD/run"
+      },
+      "acceptance_render": "build cost per unit <= 60000.0 USD/run",
+      "article": "",
+      "authority": "",
+      "board": "budget",
+      "cause": "checked",
+      "compared": [
+        "bom.cost"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [
+        "<out>/bom_cost.json"
+      ],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "bom.cost"
+      ],
+      "grounded_by": [],
+      "id": "C1",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "60000 USD/run",
+      "mechanism": {
+        "by": "datasheet",
+        "evaluators": [
+          "bom.cost"
+        ],
+        "how": "The bill of materials the model emits for the recorded selections, each line at its web or store-tag price, plus contingency, Edmonds sales tax on labour and materials, and permits, summed against the budget"
+      },
+      "not_compared": [],
+      "note": "The bill of materials the model emits for the recorded selections, each line at its web or store-tag price, plus contingency, Edmonds sales tax on labour and materials, and permits, summed against the budget",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "$60k is the person's number for everything; the model's budget_usd is the same number and check warns if they part",
+      "reason": "—",
+      "requirements": [
+        "R1",
+        "R9"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "The whole job, kitchen and upstairs floors, costs no more than $60,000 with sales tax and contingency",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "budget"
+      ],
+      "terminal": "datasheet",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "bom.cost"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "bill of materials completeness",
+        "units": "lines"
+      },
+      "acceptance_render": "bill of materials completeness <= 0.0 lines",
+      "article": "",
+      "authority": "",
+      "board": "budget",
+      "cause": "checked",
+      "compared": [
+        "bom.complete"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [
+        "<out>/bom_complete.json"
+      ],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "bom.complete"
+      ],
+      "grounded_by": [],
+      "id": "C2",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 lines",
+      "mechanism": {
+        "by": "datasheet",
+        "evaluators": [
+          "bom.complete"
+        ],
+        "how": "Each line of the bill is read for a supplier, a quantity and a usable price"
+      },
+      "not_compared": [],
+      "note": "Each line of the bill is read for a supplier, a quantity and a usable price",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "a line with no price is an unknown, not a zero; the total means nothing while one exists",
+      "reason": "—",
+      "requirements": [
+        "R1",
+        "R9"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Every line of the job has a supplier, a quantity and a price",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "bom"
+      ],
+      "terminal": "datasheet",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "bom.complete"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 42.0,
+        "limit_hi": null,
+        "quantity": "work aisle width",
+        "units": "in"
+      },
+      "acceptance_render": "work aisle width >= 42.0 in",
+      "article": "",
+      "authority": "",
+      "board": "weeknight",
+      "cause": "checked",
+      "compared": [
+        "kitchen.aisle_one_cook"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.aisle_one_cook"
+      ],
+      "grounded_by": [],
+      "id": "C5",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "42 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.aisle_one_cook"
+        ],
+        "how": "Counter edge of the long run to the island top, from the model"
+      },
+      "not_compared": [],
+      "note": "Counter edge of the long run to the island top, from the model",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "NKBA: 42 in is the work aisle for one cook; under it an open oven door blocks the aisle",
+      "reason": "—",
+      "requirements": [
+        "R2"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "The aisle between the long run and the island is at least 42 in",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "aisle-one"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.aisle_one_cook"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 48.0,
+        "limit_hi": null,
+        "quantity": "work aisle width",
+        "units": "in"
+      },
+      "acceptance_render": "work aisle width >= 48.0 in",
+      "article": "",
+      "authority": "",
+      "board": "holiday",
+      "cause": "checked",
+      "compared": [
+        "kitchen.aisle_two_cooks"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.aisle_two_cooks"
+      ],
+      "grounded_by": [],
+      "id": "C6",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "48 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.aisle_two_cooks"
+        ],
+        "how": "The same aisle against the wider limit"
+      },
+      "not_compared": [],
+      "note": "The same aisle against the wider limit",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "NKBA: 48 in is the work aisle where more than one person cooks; on a holiday someone stands at the range while another carries a dish past",
+      "reason": "—",
+      "requirements": [
+        "R3"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Two people can pass in the work aisle: it is at least 48 in",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "aisle-two"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.aisle_two_cooks"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 21.0,
+        "limit_hi": null,
+        "quantity": "dishwasher standing room",
+        "units": "in"
+      },
+      "acceptance_render": "dishwasher standing room >= 21.0 in",
+      "article": "",
+      "authority": "",
+      "board": "weeknight",
+      "cause": "checked",
+      "compared": [
+        "kitchen.dishwasher_room"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.dishwasher_room"
+      ],
+      "grounded_by": [],
+      "id": "C7",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "21 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.dishwasher_room"
+        ],
+        "how": "Sink-run counter edge to the island's north end, less the 25.5 in an open door takes"
+      },
+      "not_compared": [],
+      "note": "Sink-run counter edge to the island's north end, less the 25.5 in an open door takes",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "NKBA: 21 in between the edge of an open dishwasher door and whatever faces it",
+      "reason": "—",
+      "requirements": [
+        "R2",
+        "R3"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Someone can stand at the open dishwasher: 21 in clear behind its door",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "dishwasher-room"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.dishwasher_room"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 2.0,
+        "limit_hi": null,
+        "quantity": "island seats",
+        "units": "seats"
+      },
+      "acceptance_render": "island seats >= 2.0 seats",
+      "article": "",
+      "authority": "",
+      "board": "family",
+      "cause": "checked",
+      "compared": [
+        "kitchen.island_seats"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.island_seats"
+      ],
+      "grounded_by": [],
+      "id": "C8",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "2 seats",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.island_seats"
+        ],
+        "how": "Island length divided by 24 in"
+      },
+      "not_compared": [],
+      "note": "Island length divided by 24 in",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "two children, each a 24 in NKBA seat; the dining table 6 ft away seats the family, so the island need not",
+      "reason": "—",
+      "requirements": [
+        "R4"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "The island seats both children",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "island-seats"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.island_seats"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 15.0,
+        "limit_hi": null,
+        "quantity": "island knee room",
+        "units": "in"
+      },
+      "acceptance_render": "island knee room >= 15.0 in",
+      "article": "",
+      "authority": "",
+      "board": "family",
+      "cause": "checked",
+      "compared": [
+        "kitchen.island_knee"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.island_knee"
+      ],
+      "grounded_by": [],
+      "id": "C9",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "15 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.island_knee"
+        ],
+        "how": "Island top depth less the 24 in base and its 1 in front overhang"
+      },
+      "not_compared": [],
+      "note": "Island top depth less the 24 in base and its 1 in front overhang",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "NKBA: 15 in clear at a 36 in counter. Less and an adult sits sideways; the children will be adult size inside this kitchen's life",
+      "reason": "—",
+      "requirements": [
+        "R4"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Each island seat has 15 in of knee room",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "island-knee"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.island_knee"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.25,
+        "limit_hi": null,
+        "quantity": "run fill error",
+        "units": "in"
+      },
+      "acceptance_render": "run fill error <= 0.25 in",
+      "article": "",
+      "authority": "",
+      "board": "fits",
+      "cause": "checked",
+      "compared": [
+        "kitchen.run_fill"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.run_fill"
+      ],
+      "grounded_by": [],
+      "id": "C12",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0.25 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.run_fill"
+        ],
+        "how": "The widths of every box, appliance and filler on each wall, summed, against the wall length on the contractor's drawing"
+      },
+      "not_compared": [],
+      "note": "The widths of every box, appliance and filler on each wall, summed, against the wall length on the contractor's drawing",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "a run that sums 2 in short of its wall is a filler nobody ordered; 1/4 in is what scribing takes up",
+      "reason": "—",
+      "requirements": [
+        "R6"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "The cabinets drawn fill each wall to within 1/4 in of its measured length",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "run-fill"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.run_fill"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 1.0,
+        "limit_hi": null,
+        "quantity": "window to upper gap",
+        "units": "in"
+      },
+      "acceptance_render": "window to upper gap >= 1.0 in",
+      "article": "",
+      "authority": "",
+      "board": "fits",
+      "cause": "checked",
+      "compared": [
+        "kitchen.window_gap"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.window_gap"
+      ],
+      "grounded_by": [],
+      "id": "C13",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "1 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.window_gap"
+        ],
+        "how": "The 49 in window centred on the sink base against the edges of the uppers on either side"
+      },
+      "not_compared": [],
+      "note": "The 49 in window centred on the sink base against the edges of the uppers on either side",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "window casing needs about an inch; an upper drawn into the window is a return trip",
+      "reason": "—",
+      "requirements": [
+        "R6"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "The uppers beside the sink window clear it by at least 1 in",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "window-gap"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.window_gap"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "interfering pairs",
+        "units": "pairs"
+      },
+      "acceptance_render": "interfering pairs <= 0.0 pairs",
+      "article": "",
+      "authority": "",
+      "board": "fits",
+      "cause": "checked",
+      "compared": [
+        "kitchen.collisions"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.collisions"
+      ],
+      "grounded_by": [],
+      "id": "C15",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 pairs",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.collisions"
+        ],
+        "how": "Every solid in the model as a box, each against each other and against the walls and posts; boxes that only touch pass"
+      },
+      "not_compared": [],
+      "note": "Every solid in the model as a box, each against each other and against the walls and posts; boxes that only touch pass",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "two boxes drawn in one place is a cabinet that cannot be installed; found on a drawing it costs nothing",
+      "reason": "—",
+      "requirements": [
+        "R6"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "No cabinet, appliance, counter or shelf occupies the same space as another, or as a wall or post",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "collisions"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.collisions"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "doors that cannot open",
+        "units": "doors"
+      },
+      "acceptance_render": "doors that cannot open <= 0.0 doors",
+      "article": "",
+      "authority": "",
+      "board": "fits",
+      "cause": "checked",
+      "compared": [
+        "kitchen.doors_open"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.doors_open"
+      ],
+      "grounded_by": [],
+      "id": "C16",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 doors",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.doors_open"
+        ],
+        "how": "Each hinged door swept through a quarter turn, each drawer pulled 20 in, the dishwasher, oven, refrigerator and pantry doors opened, against every solid"
+      },
+      "not_compared": [],
+      "note": "Each hinged door swept through a quarter turn, each drawer pulled 20 in, the dishwasher, oven, refrigerator and pantry doors opened, against every solid",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "a drawer that stops against the island, or a dishwasher door that meets a cabinet, is found on the day the kitchen is used",
+      "reason": "—",
+      "requirements": [
+        "R2",
+        "R6"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Every door, drawer and appliance door opens fully without hitting anything",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "doors-open"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.doors_open"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "things with no place",
+        "units": "things"
+      },
+      "acceptance_render": "things with no place <= 0.0 things",
+      "article": "",
+      "authority": "",
+      "board": "place",
+      "cause": "checked",
+      "compared": [
+        "kitchen.stowed"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.stowed"
+      ],
+      "grounded_by": [],
+      "id": "C18",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 things",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.stowed"
+        ],
+        "how": "Each thing in model/inventory.py is stood in a compartment by the placing rules; its footprint and height are checked against the inside of the drawer or shelf; the things left over are counted"
+      },
+      "not_compared": [],
+      "note": "Each thing in model/inventory.py is stood in a compartment by the placing rules; its footprint and height are checked against the inside of the drawer or shelf; the things left over are counted",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "a new kitchen that cannot take what the old one held sends the overflow to the counters on the first day",
+      "reason": "—",
+      "requirements": [
+        "R10"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Every thing kept in the kitchen today has a place in the new one, and fits in it",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "stowed"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.stowed"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "cabinets holding both food and chemicals",
+        "units": "cabinets"
+      },
+      "acceptance_render": "cabinets holding both food and chemicals <= 0.0 cabinets",
+      "article": "",
+      "authority": "",
+      "board": "place",
+      "cause": "checked",
+      "compared": [
+        "kitchen.chemicals_apart"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.chemicals_apart"
+      ],
+      "grounded_by": [],
+      "id": "C19",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 cabinets",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.chemicals_apart"
+        ],
+        "how": "Every cabinet, pantry and counter spot in the plan is read for what it holds; the ones holding a cleaning chemical and something eaten or drunk are counted"
+      },
+      "not_compared": [],
+      "note": "Every cabinet, pantry and counter spot in the plan is read for what it holds; the ones holding a cleaning chemical and something eaten or drunk are counted",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "the owner's rule. A leaking spray bottle above the flour, or a child who finds the dishwasher tablets beside the snacks, is the harm",
+      "reason": "—",
+      "requirements": [
+        "R11"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "No cabinet holds both a cleaning chemical and food",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "chemicals-apart"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.chemicals_apart"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "kinds split between places",
+        "units": "kinds"
+      },
+      "acceptance_render": "kinds split between places <= 0.0 kinds",
+      "article": "",
+      "authority": "",
+      "board": "place",
+      "cause": "checked",
+      "compared": [
+        "kitchen.kinds_together"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.kinds_together"
+      ],
+      "grounded_by": [],
+      "id": "C20",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 kinds",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.kinds_together"
+        ],
+        "how": "The kinds in model/inventory.py (plates and bowls, pots, spices, snacks and so on) are each read for the places their things were put; the kinds in more than one place are counted"
+      },
+      "not_compared": [],
+      "note": "The kinds in model/inventory.py (plates and bowls, pots, spices, snacks and so on) are each read for the places their things were put; the kinds in more than one place are counted",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "one place to remember per kind: all the pots in one cabinet, all the snacks in the pantry. A kind split between two cabinets is the one nobody can find",
+      "reason": "—",
+      "requirements": [
+        "R10"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Each kind of thing is kept in one place",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "kinds-together"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.kinds_together"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 5.0,
+        "limit_hi": null,
+        "quantity": "farthest daily thing from its place of use",
+        "units": "ft"
+      },
+      "acceptance_render": "farthest daily thing from its place of use <= 5.0 ft",
+      "article": "",
+      "authority": "",
+      "board": "place",
+      "cause": "checked",
+      "compared": [
+        "kitchen.near_use"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.near_use"
+      ],
+      "grounded_by": [],
+      "id": "C21",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "5 ft",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.near_use"
+        ],
+        "how": "For each kind used every day, the straight line from where a person stands at its cabinet to the centre front of the range, sink, dishwasher, refrigerator or prep sink it serves; the longest is reported"
+      },
+      "not_compared": [],
+      "note": "For each kind used every day, the straight line from where a person stands at its cabinet to the centre front of the range, sink, dishwasher, refrigerator or prep sink it serves; the longest is reported",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "5 ft is two steps. The cook's triangle allows 9 ft for a walk made a few times a meal; a pan, a plate or a knife is fetched far more often. No guideline gives this number: it is this project's own",
+      "reason": "—",
+      "requirements": [
+        "R10",
+        "R2"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Things used every day are kept within 5 ft of where they are first used",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "near-use"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.near_use"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": "<=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "highest children's shelf over the small child's shoulder",
+        "units": "in"
+      },
+      "acceptance_render": "highest children's shelf over the small child's shoulder <= 0.0 in",
+      "article": "",
+      "authority": "",
+      "board": "place",
+      "cause": "checked",
+      "compared": [
+        "kitchen.kid_reach"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.kid_reach"
+      ],
+      "grounded_by": [],
+      "id": "C22",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.kid_reach"
+        ],
+        "how": "The floor of each compartment that holds the children's dishes, bottles or snacks, against 0.80 of the smaller child's assumed stature"
+      },
+      "not_compared": [],
+      "note": "The floor of each compartment that holds the children's dishes, bottles or snacks, against 0.80 of the smaller child's assumed stature",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "their plates, cups, water bottles and snacks: a child who can reach them sets a place and gets a snack alone. The same rule as the microwave (C10); it gets easier each year they grow",
+      "reason": "—",
+      "requirements": [
+        "R4",
+        "R10"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "What the children fetch for themselves is no higher than the 5-year-old's shoulder",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "kid-reach"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.kid_reach"
+      ],
+      "word": "checked"
+    },
+    {
+      "acceptance": {
+        "comparator": ">=",
+        "limit": 0.0,
+        "limit_hi": null,
+        "quantity": "lowest adults-only shelf over the taller child's reach",
+        "units": "in"
+      },
+      "acceptance_render": "lowest adults-only shelf over the taller child's reach >= 0.0 in",
+      "article": "",
+      "authority": "",
+      "board": "place",
+      "cause": "checked",
+      "compared": [
+        "kitchen.adult_only"
+      ],
+      "contradicts": [],
+      "critical": true,
+      "disagree": false,
+      "errored": false,
+      "evidence": [],
+      "expected_latency": {},
+      "fallback": "",
+      "gates": [
+        "kitchen.adult_only"
+      ],
+      "grounded_by": [],
+      "id": "C23",
+      "key": "checked",
+      "kind": "measurable",
+      "latency": {
+        "article": "",
+        "seconds": null,
+        "source": "none"
+      },
+      "limit_text": "0 in",
+      "mechanism": {
+        "by": "closed_form",
+        "evaluators": [
+          "kitchen.adult_only"
+        ],
+        "how": "The floor of each compartment that holds liquor, wine, vitamins or medicine, against 1.25 times the taller child's assumed stature"
+      },
+      "not_compared": [],
+      "note": "The floor of each compartment that holds liquor, wine, vitamins or medicine, against 1.25 times the taller child's assumed stature",
+      "owner": "",
+      "physical_result": null,
+      "rationale": "a standing child reaches about 1.25 times their height: 63 in for the 8-year-old today. It gets harder each year they grow, and a stool defeats it: a shelf is not a lock",
+      "reason": "—",
+      "requirements": [
+        "R4"
+      ],
+      "resolves": [],
+      "source": "",
+      "standing": "",
+      "statement": "Alcohol and medicine are kept above the 8-year-old's reach",
+      "status": "pass",
+      "superseded": [],
+      "tags": [
+        "adult-only"
+      ],
+      "terminal": "closed_form",
+      "terminal_word": "automated",
+      "unproven": [],
+      "verdicts": [
+        "kitchen.adult_only"
+      ],
+      "word": "checked"
     }
   ],
   "decisions": [
+    {
+      "body": "",
+      "claims_changed": [],
+      "evidence": [
+        "https://www.piuskb.com/product-page/rounded-ceramic-farmhouse-sink"
+      ],
+      "id": "pius-30-in-farmhouse-sink-in-an-sb33-cut-for-its",
+      "params_changed": [
+        "sink"
+      ],
+      "rejected": [
+        {
+          "evidence": "",
+          "returns_if": {
+            "text": "when the sink base becomes an FSB36"
+          },
+          "type": "infeasible",
+          "value": "Pius 33 in double basin",
+          "why": "its minimum cabinet is 36 in; the sink base is 33"
+        },
+        {
+          "evidence": "",
+          "returns_if": {
+            "text": "when Pius cannot make an FSB33 or cut an SB33 for the apron in Slim Shaker"
+          },
+          "type": "dominated",
+          "value": "the 30 in sink in a Pius FSB36, with a B21 in place of the B24",
+          "why": "the sink would sit 1-1/2 in off the window's centre and the sink run loses 3 in of drawer, for the same sink"
+        }
+      ],
+      "summary": "The sink is Pius's Rounded Ceramic Farmhouse Sink, 30 in single basin (30-1/8 W x 19-7/8 front to back, bowl 28-1/2 x 18-1/2 x 8-1/2, minimum cabinet 33 W). It goes in the existing SB33, cut so its doors stop under the apron, which keeps the sink centred under the window and the 138 in sink run as it is. Pius's guide has no 33 in farmhouse base, so Pius is to be asked for an FSB33 or a cut-down SB33 in Slim Shaker. Pius publishes no price; 450 USD is an estimate. The sink needs a support frame and a 3 cm top.",
+      "title": "Pius 30 in farmhouse sink in an SB33 cut for its apron",
+      "when": "2026-12-01T07:54:38Z"
+    },
     {
       "body": "",
       "claims_changed": [
@@ -3646,13 +3688,13 @@
     "packs": [
       "sourcing"
     ],
-    "records_digest": "594a6e7919ff5118624c4b2bceb6fe5899765e372b0918bcc116fc9768a8d348",
-    "resolution_digest": "b499fe50fb4db0db1a07946a2d33c385613e649465d908fc81c10821d70e79c4",
+    "records_digest": "86bea7d537b360425c766637d14f7eb32b6e05ade8cde41544534c1c9d6ca681",
+    "resolution_digest": "de3c2c19da9da8c49224dfc1788853d63947787144f70b78171f007f53c67377",
     "revision": "v0.1",
     "spine_version": "0.1.0",
-    "stale": true,
-    "stale_check": "nopekit check",
-    "stale_reason": "bom.complete: bom.charges changed, bom.lines changed, bom changed; bom.cost: bom.charges changed, bom.lines changed, bom changed; bom.availability: bom.charges changed, bom.lines changed, bom changed (+24 more)",
+    "stale": false,
+    "stale_check": "",
+    "stale_reason": "",
     "stale_unseen": false,
     "summary": "Kitchen, living room and upstairs floors: gloss two-tone cabinets, refrigerator to the hall end, island with a prep sink, inside $60k"
   },
@@ -4019,7 +4061,7 @@
       "home": "model/kitchen.py Config.island_len",
       "model_error": "",
       "name": "island_len",
-      "rationale": "in, the island top along the long wall; 0 is no island. 64 is the contractor's: two 30 in bases and a 2 in overhang each end. 76 seats three.",
+      "rationale": "in, the island top along the long wall; 0 is no island. 64 is the contractor's: two 30 in bases and a 2 in overhang each end (now a 30, an 18 and a 9, island_bases, and 3.5 in each end). 76 seats three.",
       "read_by": [],
       "record": "",
       "rejected": [],
@@ -4333,7 +4375,7 @@
       "value": "quartz_concrete_light"
     },
     {
-      "changed_in": "",
+      "changed_in": "pius-30-in-farmhouse-sink-in-an-sb33-cut-for-its",
       "defended": false,
       "derived": false,
       "derived_from": [],
@@ -4354,7 +4396,7 @@
       ],
       "tags": [],
       "units": "",
-      "value": "havsen"
+      "value": "pius_farmhouse_30"
     },
     {
       "changed_in": "",
@@ -4717,49 +4759,32 @@
       "A5",
       "A6",
       "A7",
-      "C1",
-      "C2",
       "C3",
       "C4",
-      "C5",
-      "C6",
-      "C7",
-      "C8",
-      "C9",
       "C10",
       "C11",
-      "C12",
-      "C13",
       "C14",
-      "C15",
-      "C16",
-      "C17",
-      "C18",
-      "C19",
-      "C20",
-      "C21",
-      "C22",
-      "C23"
+      "C17"
     ],
     "by_key": {
       "assumed": 0,
-      "checked": 0,
-      "failing": 4,
-      "gap": 7,
+      "checked": 17,
+      "failing": 5,
+      "gap": 8,
       "open": 0,
       "pending_build": 5,
       "skipped": 0,
-      "stale": 19
+      "stale": 0
     },
     "counts": {
       "asserted": 0,
       "blocked": 0,
-      "fail": 4,
-      "pass": 0,
+      "fail": 5,
+      "pass": 17,
       "pending": 0,
       "refuted": 0,
-      "stale": 19,
-      "unclaimed": 7,
+      "stale": 0,
+      "unclaimed": 8,
       "unverified": 5,
       "verified": 0
     },
@@ -4778,24 +4803,24 @@
     "tally": [
       {
         "errored": 0,
+        "key": "checked",
+        "label": "17 checked",
+        "n": 17,
+        "status": "pass"
+      },
+      {
+        "errored": 0,
         "key": "failing",
-        "label": "4 failing",
-        "n": 4,
+        "label": "5 failing",
+        "n": 5,
         "status": "fail"
       },
       {
         "errored": 0,
         "key": "gap",
-        "label": "7 gaps",
-        "n": 7,
+        "label": "8 gaps",
+        "n": 8,
         "status": "unclaimed"
-      },
-      {
-        "errored": 0,
-        "key": "stale",
-        "label": "19 stale",
-        "n": 19,
-        "status": "stale"
       },
       {
         "errored": 0,
@@ -4813,39 +4838,64 @@
       "A5",
       "A6",
       "A7",
-      "C1",
-      "C2",
       "C3",
       "C4",
-      "C5",
-      "C6",
-      "C7",
-      "C8",
-      "C9",
       "C10",
       "C11",
-      "C12",
-      "C13",
       "C14",
-      "C15",
-      "C16",
       "C17",
-      "C18",
-      "C19",
-      "C20",
-      "C21",
-      "C22",
-      "C23",
       "P1",
       "P2",
       "P3",
       "P4",
       "P5"
     ],
-    "verdict": "v0.1 is NOT ready: 35 of 35 required claims are unresolved — 4 failing (C3, C4, C11, C14); 7 gaps (A1, A2, A3, A4, +3 more); 19 stale (C1, C2, C5, C6, +15 more); 5 pending build (P1, P2, P3, P4, +1 more). 0 of 35 claims are checked against the current inputs. Pending build: 5 claims need an article (P1, P2, P3, P4, +1 more). No claim is checked on any article."
+    "verdict": "v0.1 is NOT ready: 18 of 35 required claims are unresolved — 5 failing (C3, C4, C10, C11, +1 more); 8 gaps (A1, A2, A3, A4, +4 more); 5 pending build (P1, P2, P3, P4, +1 more). 17 of 35 claims are checked against the current inputs. Pending build: 5 claims need an article (P1, P2, P3, P4, +1 more). No claim is checked on any article."
   },
   "rebuild": [],
   "rejections": [
+    {
+      "by": null,
+      "decision": "pius-30-in-farmhouse-sink-in-an-sb33-cut-for-its",
+      "index": 0,
+      "input": null,
+      "preference": null,
+      "returns": {
+        "claim": "",
+        "detail": "",
+        "gate": "",
+        "observed": null,
+        "state": "not-machine-checkable",
+        "status": "",
+        "why": ""
+      },
+      "returns_if": {
+        "text": "when the sink base becomes an FSB36"
+      },
+      "type": "infeasible",
+      "value": "Pius 33 in double basin"
+    },
+    {
+      "by": null,
+      "decision": "pius-30-in-farmhouse-sink-in-an-sb33-cut-for-its",
+      "index": 1,
+      "input": null,
+      "preference": null,
+      "returns": {
+        "claim": "",
+        "detail": "",
+        "gate": "",
+        "observed": null,
+        "state": "not-machine-checkable",
+        "status": "",
+        "why": ""
+      },
+      "returns_if": {
+        "text": "when Pius cannot make an FSB33 or cut an SB33 for the apron in Slim Shaker"
+      },
+      "type": "dominated",
+      "value": "the 30 in sink in a Pius FSB36, with a B21 in place of the B24"
+    },
     {
       "by": null,
       "decision": "everything-is-kept-by-kind-nearest-to-where-it-i",
@@ -4935,11 +4985,11 @@
       "returns": {
         "claim": "C1",
         "detail": "",
-        "gate": "",
-        "observed": null,
-        "state": "cannot-evaluate",
-        "status": "stale",
-        "why": "status"
+        "gate": "bom.cost",
+        "observed": 0.022213333333333384,
+        "state": "does-not-hold",
+        "status": "",
+        "why": ""
       },
       "returns_if": {
         "claim": "C1",
@@ -4959,11 +5009,11 @@
       "returns": {
         "claim": "C1",
         "detail": "",
-        "gate": "",
-        "observed": null,
-        "state": "cannot-evaluate",
-        "status": "stale",
-        "why": "status"
+        "gate": "bom.cost",
+        "observed": 0.022213333333333384,
+        "state": "does-not-hold",
+        "status": "",
+        "why": ""
       },
       "returns_if": {
         "claim": "C1",
@@ -5105,11 +5155,11 @@
       "returns": {
         "claim": "C1",
         "detail": "",
-        "gate": "",
-        "observed": null,
-        "state": "cannot-evaluate",
-        "status": "stale",
-        "why": "status"
+        "gate": "bom.cost",
+        "observed": 0.022213333333333384,
+        "state": "does-not-hold",
+        "status": "",
+        "why": ""
       },
       "returns_if": {
         "claim": "C1",
@@ -5275,7 +5325,7 @@
         "gate": "",
         "observed": null,
         "state": "cannot-evaluate",
-        "status": "stale",
+        "status": "failing",
         "why": "status"
       },
       "returns_if": {
@@ -5360,14 +5410,12 @@
       "disagree": [],
       "errored": false,
       "id": "R3",
-      "key": "stale",
+      "key": "gap",
       "source": "interview",
       "statement": "Movement through the space works for several people cooking at a time on a holiday",
-      "status": "stale",
-      "word": "stale",
+      "status": "unclaimed",
+      "word": "gap",
       "worst": [
-        "C6",
-        "C7",
         "C17"
       ]
     },
@@ -5384,13 +5432,13 @@
       "disagree": [],
       "errored": false,
       "id": "R4",
-      "key": "gap",
+      "key": "failing",
       "source": "interview",
       "statement": "Usable by me, my wife and our 8 and 5 year old, who will grow with the space",
-      "status": "unclaimed",
-      "word": "gap",
+      "status": "fail",
+      "word": "failing",
       "worst": [
-        "A6"
+        "C10"
       ]
     },
     {
@@ -5512,13 +5560,13 @@
       "disagree": [],
       "errored": false,
       "id": "R11",
-      "key": "stale",
+      "key": "pending_build",
       "source": "owner, 13 November 2026",
       "statement": "Cleaning chemicals are kept apart from food",
-      "status": "stale",
-      "word": "stale",
+      "status": "unverified",
+      "word": "pending build",
       "worst": [
-        "C19"
+        "P5"
       ]
     }
   ],
@@ -5543,16 +5591,16 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "0 of 23 lines not orderable (limit 0) — every line has a part number, a quantity and a usable price",
+      "detail": "0 of 27 lines not orderable (limit 0) — every line has a part number, a quantity and a usable price",
       "duration_s": 0.0,
       "error": "",
       "evidence": [
         "<out>/bom_complete.json"
       ],
       "evidence_assets": [
-        "assets/evidence/bom.complete/a0f8831eef353de8-024b1ea8/bom_complete.json"
+        "assets/evidence/bom.complete/8b4872b5c960c7ca-024b1ea8/bom_complete.json"
       ],
-      "fresh": false,
+      "fresh": true,
       "gate": "bom.complete",
       "limit": 0.0,
       "locators": [],
@@ -5560,14 +5608,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 7,
+      "order": 9,
       "pack": "sourcing",
       "passed": true,
-      "rho": "a0f8831eef353de8b3e3660ba22590a540438617d911152bb6f7d7e06e751e3a",
+      "rho": "8b4872b5c960c7ca3d1872552f0894a4d128a909dce2be7456d3fcbba55dc08a",
       "settles": "bill of materials completeness",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "bom.charges changed, bom.lines changed, bom changed",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "lines",
@@ -5588,31 +5636,31 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "57,045.04 USD for the run of 1 vs 60,000.00 USD budget; parts 45,848.69 USD + minimums 0.00 USD + one-time 11,196.35 USD (11,196.35 USD/unit amortised) = 57,045.04 USD run",
+      "detail": "58,667.20 USD for the run of 1 vs 60,000.00 USD budget; parts 47,157.05 USD + minimums 0.00 USD + one-time 11,510.15 USD (11,510.15 USD/unit amortised) = 58,667.20 USD run",
       "duration_s": 0.0,
       "error": "",
       "evidence": [
         "<out>/bom_cost.json"
       ],
       "evidence_assets": [
-        "assets/evidence/bom.cost/d8c9a0fb25bf994a-9ac150bd/bom_cost.json"
+        "assets/evidence/bom.cost/e3350240f88aaa9b-93555ee2/bom_cost.json"
       ],
-      "fresh": false,
+      "fresh": true,
       "gate": "bom.cost",
       "limit": 60000.0,
       "locators": [],
-      "margin": 0.0492493,
+      "margin": 0.0222133,
       "margin_why": "",
-      "measured": 57045.04,
+      "measured": 58667.2,
       "ok": true,
-      "order": 8,
+      "order": 10,
       "pack": "sourcing",
       "passed": true,
-      "rho": "d8c9a0fb25bf994a0983134b07448ac929723ffc382253593e303f0bb389f397",
+      "rho": "e3350240f88aaa9ba35756d2e629a89b1ef488d470356832270af9a3245c7183",
       "settles": "build cost per unit",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "bom.charges changed, bom.lines changed, bom changed",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "USD/run",
@@ -5633,16 +5681,16 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "longest lead unknown wk (-); no lead-time budget set (nothing to compare against); 23 unknown, 0 EOL, 0 flagged; no ship date: cabinets(no lead_time_weeks), cab_install(no lead_time_weeks), handles(no lead_time_weeks), counter(no lead_time_weeks)",
+      "detail": "longest lead unknown wk (-); no lead-time budget set (nothing to compare against); 27 unknown, 0 EOL, 0 flagged; no ship date: cabinets(no lead_time_weeks), cab_install(no lead_time_weeks), handles(no lead_time_weeks), counter(no lead_time_weeks)",
       "duration_s": 0.0,
       "error": "",
       "evidence": [
         "<out>/bom_availability.json"
       ],
       "evidence_assets": [
-        "assets/evidence/bom.availability/c462de6d4606e55e-999dcf7f/bom_availability.json"
+        "assets/evidence/bom.availability/e75a217cf7bfbd1e-999dcf7f/bom_availability.json"
       ],
-      "fresh": false,
+      "fresh": true,
       "gate": "bom.availability",
       "limit": null,
       "locators": [
@@ -5714,6 +5762,15 @@
           "label": "no ship date: no lead_time_weeks",
           "position": null,
           "severity": "",
+          "target": "hood",
+          "value": null,
+          "view": "bom"
+        },
+        {
+          "kind": "row",
+          "label": "no ship date: no lead_time_weeks",
+          "position": null,
+          "severity": "",
           "target": "knife_strip",
           "value": null,
           "view": "bom"
@@ -5744,15 +5801,6 @@
           "target": "undercab_labor",
           "value": null,
           "view": "bom"
-        },
-        {
-          "kind": "row",
-          "label": "no ship date: no lead_time_weeks",
-          "position": null,
-          "severity": "",
-          "target": "undercab_lights",
-          "value": null,
-          "view": "bom"
         }
       ],
       "margin": null,
@@ -5762,11 +5810,11 @@
       "order": 0,
       "pack": "sourcing",
       "passed": false,
-      "rho": "c462de6d4606e55e664a8b024bc0cc9ac06cd2f00ab6e34271807197ecc8a3a6",
+      "rho": "e75a217cf7bfbd1e7d524b8ba9aeff6e3840836c49dcf54b5f54fd87930e7150",
       "settles": "longest lead time",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "bom.charges changed, bom.lines changed, bom changed",
+      "stale_reason": "",
       "status": "fail",
       "tier": 0,
       "units": "weeks",
@@ -5789,31 +5837,31 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "idle capital 0.00 USD vs 4,584.87 USD (10% of the 45,848.69 parts spend); no line buys more than the build consumes; 0 line(s) past 3x",
+      "detail": "idle capital 0.00 USD vs 4,715.70 USD (10% of the 47,157.05 parts spend); no line buys more than the build consumes; 0 line(s) past 3x",
       "duration_s": 0.0,
       "error": "",
       "evidence": [
         "<out>/bom_moq.json"
       ],
       "evidence_assets": [
-        "assets/evidence/bom.moq/74c1f138c94541e3-5619ec72/bom_moq.json"
+        "assets/evidence/bom.moq/d4ad427af53079eb-b82d21ed/bom_moq.json"
       ],
-      "fresh": false,
+      "fresh": true,
       "gate": "bom.moq",
-      "limit": 4584.87,
+      "limit": 4715.7,
       "locators": [],
       "margin": 1.0,
       "margin_why": "",
       "measured": 0.0,
       "ok": true,
-      "order": 10,
+      "order": 12,
       "pack": "sourcing",
       "passed": true,
-      "rho": "74c1f138c94541e3538a8133bea91b23d75b0b6ba2743cb93500c260d9422741",
+      "rho": "d4ad427af53079eb6a4ce322490705b06794f53e8e73163647890954c3623574",
       "settles": "minimum order quantity overbuy",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "bom.charges changed, bom.lines changed, bom changed",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "USD",
@@ -5833,9 +5881,9 @@
         "dfm"
       ],
       "comparator": "",
-      "cpu_s": 0.0,
+      "cpu_s": 0.01,
       "detail": "",
-      "duration_s": 0.001954,
+      "duration_s": 0.001552,
       "error": "",
       "evidence": [],
       "evidence_assets": [],
@@ -5847,10 +5895,10 @@
       "margin_why": "no-verdict",
       "measured": null,
       "ok": false,
-      "order": 6,
+      "order": 8,
       "pack": "sourcing",
       "passed": false,
-      "rho": "9817a9d9c051a052af2a34570a7067f38d22ff86498c7831e8848398f2f0f125",
+      "rho": "da4306475240b9b8a64a68f1d1dfec1d74535050e9b70293c05caf1160dd1988",
       "settles": "vendor process capability",
       "skip_reason": "no 'process_rules' in the BOM document — the vendor's capability set is project data (ask for it in writing with the quote); nothing to check the design against",
       "skipped": true,
@@ -5876,16 +5924,16 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "23 unrecorded single-source line(s) vs limit 0 (23 behind one source in total, 0 with a qualified alternate, 0 accepted in writing): cabinets (supplier Pius Kitchen and Bath, 2462 1st Ave S, Seattle), cab_install (supplier IKEA-kitchen installer), handles (supplier LynnsGraceland on Amazon), counter (supplier a Lynnwood fabricator); 23 line(s) record no manufacturer, so their sources are counted by supplier — two distributors of one factory's part would read as two there",
+      "detail": "27 unrecorded single-source line(s) vs limit 0 (27 behind one source in total, 0 with a qualified alternate, 0 accepted in writing): cabinets (supplier Pius Kitchen and Bath, 2462 1st Ave S, Seattle), cab_install (supplier IKEA-kitchen installer), handles (supplier LynnsGraceland on Amazon), counter (supplier a Lynnwood fabricator); 27 line(s) record no manufacturer, so their sources are counted by supplier — two distributors of one factory's part would read as two there",
       "duration_s": 0.0,
       "error": "",
       "evidence": [
         "<out>/bom_single_source.json"
       ],
       "evidence_assets": [
-        "assets/evidence/bom.single_source/40809227ab7ead48-7f0503a5/bom_single_source.json"
+        "assets/evidence/bom.single_source/4848e350fcb803e3-e5ec1c72/bom_single_source.json"
       ],
-      "fresh": false,
+      "fresh": true,
       "gate": "bom.single_source",
       "limit": 0.0,
       "locators": [
@@ -5936,7 +5984,7 @@
         },
         {
           "kind": "row",
-          "label": "single source (supplier The Sink Boutique (online)) — no qualified alternate and no written acceptance",
+          "label": "single source (supplier Pius Kitchen and Bath, 2462 1st Ave S, Seattle) — no qualified alternate and no written acceptance",
           "position": null,
           "severity": "",
           "target": "sink",
@@ -5945,10 +5993,19 @@
         },
         {
           "kind": "row",
-          "label": "single source (supplier IKEA Renton) — no qualified alternate and no written acceptance",
+          "label": "single source (supplier Kraus (online); Home Depot sells it for less) — no qualified alternate and no written acceptance",
           "position": null,
           "severity": "",
           "target": "faucet",
+          "value": null,
+          "view": "bom"
+        },
+        {
+          "kind": "row",
+          "label": "single source (supplier Home Depot (online)) — no qualified alternate and no written acceptance",
+          "position": null,
+          "severity": "",
+          "target": "hood",
           "value": null,
           "view": "bom"
         },
@@ -5987,29 +6044,20 @@
           "target": "undercab_labor",
           "value": null,
           "view": "bom"
-        },
-        {
-          "kind": "row",
-          "label": "single source (supplier IKEA Renton) — no qualified alternate and no written acceptance",
-          "position": null,
-          "severity": "",
-          "target": "undercab_lights",
-          "value": null,
-          "view": "bom"
         }
       ],
       "margin": null,
       "margin_why": "zero-limit",
-      "measured": 23.0,
+      "measured": 27.0,
       "ok": false,
       "order": 1,
       "pack": "sourcing",
       "passed": false,
-      "rho": "40809227ab7ead486549a7d47aaca1bb0091dc8bfcadee4e092adce3b2c46efc",
+      "rho": "4848e350fcb803e30a38307a8ca50106f912cf62ed4330c9b9345c5f362a8497",
       "settles": "single source count",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "bom.charges changed, bom.lines changed, bom changed",
+      "stale_reason": "",
       "status": "fail",
       "tier": 0,
       "units": "lines",
@@ -6032,16 +6080,16 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "0 of 23 line(s) priced in a currency this document cannot convert (limit 0) — base USD (the document's 'currency'), every line quoted in the base currency",
+      "detail": "0 of 27 line(s) priced in a currency this document cannot convert (limit 0) — base USD (the document's 'currency'), every line quoted in the base currency",
       "duration_s": 0.0,
       "error": "",
       "evidence": [
         "<out>/bom_currency.json"
       ],
       "evidence_assets": [
-        "assets/evidence/bom.currency/2a71b8014e8523cb-024b1ea8/bom_currency.json"
+        "assets/evidence/bom.currency/893ec160e125fc40-024b1ea8/bom_currency.json"
       ],
-      "fresh": false,
+      "fresh": true,
       "gate": "bom.currency",
       "limit": 0.0,
       "locators": [],
@@ -6049,14 +6097,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 9,
+      "order": 11,
       "pack": "sourcing",
       "passed": true,
-      "rho": "2a71b8014e8523cb52c7e8b9dffa94e217990d5d1706b6ba51fe4807d83ce69b",
+      "rho": "893ec160e125fc40fe8484ffbcc6391ded45caab7eef40bf932d7cbcd614167f",
       "settles": "price currency coherence",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "bom.charges changed, bom.lines changed, bom changed",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "lines",
@@ -6079,7 +6127,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.triangle_leg",
       "limit": 9.0,
       "locators": [],
@@ -6087,14 +6135,14 @@
       "margin_why": "",
       "measured": 12.78,
       "ok": false,
-      "order": 4,
+      "order": 5,
       "pack": "",
       "passed": false,
       "rho": "f9163e53f833b639ca8000fc6e878fc61ae24b1b9d9ad697eac305756ca40abd",
       "settles": "longest triangle leg",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "fail",
       "tier": 0,
       "unanchored": true,
@@ -6118,7 +6166,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.triangle_total",
       "limit": 26.0,
       "locators": [],
@@ -6126,14 +6174,14 @@
       "margin_why": "",
       "measured": 26.96,
       "ok": false,
-      "order": 5,
+      "order": 6,
       "pack": "",
       "passed": false,
       "rho": "f15acc58d123ccd8b06c4db33a831ba3c10a20b877c35286808f0c32c5fab5e6",
       "settles": "triangle perimeter",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "fail",
       "tier": 0,
       "unanchored": true,
@@ -6157,7 +6205,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.aisle_one_cook",
       "limit": 42.0,
       "locators": [],
@@ -6165,14 +6213,14 @@
       "margin_why": "",
       "measured": 48.0,
       "ok": true,
-      "order": 12,
+      "order": 14,
       "pack": "",
       "passed": true,
       "rho": "95a76a626d79fafa56eac77e69a490d091a1ee685dd59b583d85f6c77118f635",
       "settles": "work aisle width",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6195,7 +6243,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.aisle_two_cooks",
       "limit": 48.0,
       "locators": [],
@@ -6203,14 +6251,14 @@
       "margin_why": "",
       "measured": 48.0,
       "ok": true,
-      "order": 13,
+      "order": 15,
       "pack": "",
       "passed": true,
       "rho": "047c3ff0a9ad5b25820d2cf53571a806a091bec00d5a7c15682671b8a3e75b2b",
       "settles": "work aisle width",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6233,7 +6281,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.dishwasher_room",
       "limit": 21.0,
       "locators": [],
@@ -6241,14 +6289,14 @@
       "margin_why": "",
       "measured": 22.5,
       "ok": true,
-      "order": 16,
+      "order": 18,
       "pack": "",
       "passed": true,
       "rho": "03f62d69b69771647d0d8f671f11d69806ad554d383d32708670dbb01cd288e5",
       "settles": "dishwasher standing room",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6271,7 +6319,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.island_seats",
       "limit": 2.0,
       "locators": [],
@@ -6279,14 +6327,14 @@
       "margin_why": "",
       "measured": 2.0,
       "ok": true,
-      "order": 19,
+      "order": 21,
       "pack": "",
       "passed": true,
       "rho": "f219ce9a99c6ed0d9f9ceeb9617b2d15e0888cfbf71cde70e143bb71c51d19db",
       "settles": "island seats",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "seats",
@@ -6309,7 +6357,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.island_knee",
       "limit": 15.0,
       "locators": [],
@@ -6317,14 +6365,14 @@
       "margin_why": "",
       "measured": 15.0,
       "ok": true,
-      "order": 18,
+      "order": 20,
       "pack": "",
       "passed": true,
       "rho": "5c2e1340b2239b431cfaf0ed88dcc65776888660121dc1cbc5d8f85fe11dcd44",
       "settles": "island knee room",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6342,29 +6390,30 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "microwave bottom at 31 in, child's shoulder at 34.4 in; bottom above shoulder less 3 in by: -0.4 in (limit <= 0 in)",
+      "detail": "microwave bottom at 36 in, child's shoulder at 34.4 in; bottom above shoulder less 3 in by: 4.6 in (limit <= 0 in)",
       "duration_s": 0.0,
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.microwave_reach",
       "limit": 0.0,
       "locators": [],
       "margin": null,
       "margin_why": "zero-limit",
-      "measured": -0.4,
-      "ok": true,
-      "order": 22,
+      "measured": 4.6,
+      "ok": false,
+      "order": 4,
       "pack": "",
-      "passed": true,
-      "rho": "4e23f4397405a955edca8ca3ff116793ff304d2cac178227e85f1742f2d929db",
+      "passed": false,
+      "rho": "56b803836203f3f08dc8666844b258595d6b7cf3aa072cdd9377eacee477e310",
       "settles": "microwave height over the small child's reach",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "microwave_bottom_in 31 -> 36.0, microwave_over_reach_in -0.3999999999999986 -> 4.600000000000001",
-      "status": "pass",
+      "stale_reason": "",
+      "status": "fail",
       "tier": 0,
+      "unanchored": true,
       "units": "in",
       "unqualified": "",
       "unseen": false,
@@ -6385,7 +6434,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.finish_offered",
       "limit": 0.0,
       "locators": [],
@@ -6400,7 +6449,7 @@
       "settles": "finish requirements not offered",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "fail",
       "tier": 0,
       "unanchored": true,
@@ -6424,7 +6473,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.run_fill",
       "limit": 0.25,
       "locators": [],
@@ -6432,14 +6481,14 @@
       "margin_why": "",
       "measured": 0.0,
       "ok": true,
-      "order": 24,
+      "order": 25,
       "pack": "",
       "passed": true,
       "rho": "52954fc123131962c1fd4587061255e6b7c4bea4e5f991177b1603eb741caff5",
       "settles": "run fill error",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6462,7 +6511,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.window_gap",
       "limit": 1.0,
       "locators": [],
@@ -6477,7 +6526,7 @@
       "settles": "window to upper gap",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6500,7 +6549,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.floor_wear",
       "limit": 20.0,
       "locators": [],
@@ -6515,7 +6564,7 @@
       "settles": "floor wear layer",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "fail",
       "tier": 0,
       "unanchored": true,
@@ -6539,7 +6588,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.collisions",
       "limit": 0.0,
       "locators": [],
@@ -6547,14 +6596,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 15,
+      "order": 17,
       "pack": "",
       "passed": true,
       "rho": "6d220f1cc9af76cbba3cbcef2b58ac40ce12e3e953007b83faa5f737d9de9c53",
       "settles": "interfering pairs",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "pairs",
@@ -6572,12 +6621,12 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "42 doors and drawers swept; blocked: 0 doors (limit <= 0 doors)",
+      "detail": "39 doors and drawers swept; blocked: 0 doors (limit <= 0 doors)",
       "duration_s": 0.0,
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.doors_open",
       "limit": 0.0,
       "locators": [],
@@ -6585,14 +6634,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 17,
+      "order": 19,
       "pack": "",
       "passed": true,
-      "rho": "2d7cce66e1331590dc1abd2847726f76ab5517e4b165a2c999ea4a7e28e63b11",
+      "rho": "f2ddd08e67651e2e97b6013cd857537072f0c3d36229cd2c64d7a91b16996bca",
       "settles": "doors that cannot open",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "opens changed",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "doors",
@@ -6604,37 +6653,43 @@
       "basis": "sourced",
       "blocked_by": [],
       "blocked_kind": "",
-      "cached": true,
+      "cached": false,
       "claims": [
         "walkways"
       ],
-      "comparator": ">=",
+      "comparator": "",
       "cpu_s": 0.0,
-      "detail": "west 48, north 48, south 160.5, east 158; narrowest: 48 in (limit >= 36 in)",
+      "detail": "",
       "duration_s": 0.0,
-      "error": "",
+      "error": "unqualified: known-good:fail",
       "evidence": [],
       "evidence_assets": [],
       "fresh": false,
       "gate": "kitchen.walkways",
-      "limit": 36.0,
+      "limit": null,
       "locators": [],
-      "margin": 0.333333,
-      "margin_why": "",
-      "measured": 48.0,
-      "ok": true,
-      "order": 26,
+      "margin": null,
+      "margin_why": "no-verdict",
+      "measured": null,
+      "ok": false,
+      "order": 7,
       "pack": "",
-      "passed": true,
+      "passed": false,
+      "qualification": {
+        "reason": "known-good fail",
+        "text": "unqualified: known-good fail",
+        "token": "known-good:fail"
+      },
       "rho": "22265f23181b8e9f26a81c8c16768152eb07a5710839db62cfca57d7a184ef0c",
       "settles": "narrowest passage",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "walkway_min_in 48.0 -> 24.0, walkways.east 158.0 -> 24.0, gate code changed (+1 more)",
-      "status": "pass",
+      "stale_reason": "",
+      "status": "unqualified",
       "tier": 0,
-      "units": "in",
-      "unqualified": "",
+      "unanchored": true,
+      "units": "",
+      "unqualified": "known-good:fail",
       "unseen": false,
       "views": []
     },
@@ -6653,7 +6708,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.stowed",
       "limit": 0.0,
       "locators": [],
@@ -6661,14 +6716,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 25,
+      "order": 26,
       "pack": "",
       "passed": true,
       "rho": "f20eff87dfaa55ea35159b91ee99b5c0c065202d236d725a9a3daf0fb366f482",
       "settles": "things with no place",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "things",
@@ -6691,7 +6746,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.chemicals_apart",
       "limit": 0.0,
       "locators": [],
@@ -6699,14 +6754,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 14,
+      "order": 16,
       "pack": "",
       "passed": true,
       "rho": "d58f2f28885fba0781242b75831eb5bb34be23d74e09c3f0064a42365f616d23",
       "settles": "cabinets holding both food and chemicals",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "cabinets",
@@ -6729,7 +6784,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.kinds_together",
       "limit": 0.0,
       "locators": [],
@@ -6737,14 +6792,14 @@
       "margin_why": "zero-limit",
       "measured": 0.0,
       "ok": true,
-      "order": 21,
+      "order": 23,
       "pack": "",
       "passed": true,
       "rho": "583a975db34b80631ea276b20c300683dd49f1e77b5544a6d78524545efe2ec2",
       "settles": "kinds split between places",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "kinds",
@@ -6762,27 +6817,27 @@
       ],
       "comparator": "<=",
       "cpu_s": 0.0,
-      "detail": "farthest: Mixing bowls, strainers and the grater, in island, south base, from the prep: 4.2 ft (limit <= 5 ft)",
+      "detail": "farthest: Cutting boards and the brisket knife, in island, north base, from the prep: 4.4 ft (limit <= 5 ft)",
       "duration_s": 0.0,
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.near_use",
       "limit": 5.0,
       "locators": [],
-      "margin": 0.16,
+      "margin": 0.12,
       "margin_why": "",
-      "measured": 4.2,
+      "measured": 4.4,
       "ok": true,
-      "order": 23,
+      "order": 24,
       "pack": "",
       "passed": true,
-      "rho": "b9e1a0cdb361cdb9aa6df1608b59c8985bf96a96d645b034374814fac1bea422",
+      "rho": "4277c22da1341374fc0515ceb4f87071d0bc9e9f0207e5b526ad2030b921ada1",
       "settles": "farthest daily thing from its place of use",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "ft",
@@ -6805,7 +6860,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.kid_reach",
       "limit": 0.0,
       "locators": [],
@@ -6813,14 +6868,14 @@
       "margin_why": "zero-limit",
       "measured": -3.4,
       "ok": true,
-      "order": 20,
+      "order": 22,
       "pack": "",
       "passed": true,
       "rho": "1c979165584a8b0ef5abe1624e6a91864403a71694da12d24fe35a29a799c55e",
       "settles": "highest children's shelf over the small child's shoulder",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6843,7 +6898,7 @@
       "error": "",
       "evidence": [],
       "evidence_assets": [],
-      "fresh": false,
+      "fresh": true,
       "gate": "kitchen.adult_only",
       "limit": 0.0,
       "locators": [],
@@ -6851,14 +6906,14 @@
       "margin_why": "zero-limit",
       "measured": 1.6,
       "ok": true,
-      "order": 11,
+      "order": 13,
       "pack": "",
       "passed": true,
       "rho": "6922966814e2854442cdd7c797fe1222c36dd12a985532a9125b026c51e31636",
       "settles": "lowest adults-only shelf over the taller child's reach",
       "skip_reason": "",
       "skipped": false,
-      "stale_reason": "not yet qualified at this version — the next check run qualifies it",
+      "stale_reason": "",
       "status": "pass",
       "tier": 0,
       "units": "in",
@@ -6904,7 +6959,7 @@
           ],
           "Lower cabinets": [
             "w1_corner",
-            "w1_b24",
+            "w1_b3d24",
             "w1_b3d30",
             "w1_b33",
             "w1_panel",
@@ -6916,7 +6971,8 @@
             "w2_b3d18",
             "w2_fill_r",
             "isl_b0",
-            "isl_b1",
+            "isl_trash",
+            "isl_spice",
             "isl_back"
           ],
           "Upper cabinets": [
@@ -6981,12 +7037,12 @@
         "row_id": "the BOM line's `ref` — the string a buyer types on a purchase order, and what every locator in this pack targets",
         "source": "params['bom']",
         "totals": {
-          "charge_total": 11475.49,
-          "nre_per_unit": 11475.49,
+          "charge_total": 11510.15,
+          "nre_per_unit": 11510.15,
           "order_minimum_total": 0,
-          "parts_total": 47012.55,
-          "per_unit": 58488.0395,
-          "run_total": 58488.04,
+          "parts_total": 47157.05,
+          "per_unit": 58667.1995,
+          "run_total": 58667.2,
           "unpriced_lines": []
         },
         "totals_note": "run_total is parts + per-order minimum shortfalls + one-time charges, so it is larger than the Extended column adds to. per_unit amortises the charges over the run, which is why a per-unit price quoted from one build quantity is fiction at another"

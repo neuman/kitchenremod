@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "gate": "kitchen.near_use",
+  "rho": "4277c22da1341374fc0515ceb4f87071d0bc9e9f0207e5b526ad2030b921ada1",
+  "code": {
+    "digest": "2b10e9986c92c2c49cf4973cc8d5e8d87c590305a7c553879922466fada8d40a",
+    "files": [
+      "gates/kitchen.py"
+    ],
+    "fallback": ""
+  },
+  "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_far_ft"
+        ],
+        "87937923adec0cc3caff449643f90bfb2a604290096c5fc47c503d849abba969",
+        4.43353696274205
+      ],
+      [
+        [
+          "stow_far_what"
+        ],
+        "8c940ef59db5fd48e211a4cb330e64bf998adecf5a9df021d04f3bfe9a9c276f",
+        "Cutting boards and the brisket knife, in island, north base, from the prep"
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C21": "67b4d96b944b2713d75d0ab4ced653afcb45b26026ff3a7a59b48a8347b98c46",
+      "acceptance:C21": "994138d3b5478b200de8327b070887b558f9b98285573bce7ea3ebc83c5cd46f"
+    },
+    "model": null,
+    "opaque": []
+  },
+  "instruments": {},
+  "verdict": {
+    "passed": true,
+    "measured": 4.4,
+    "limit": 5.0,
+    "units": "ft",
+    "comparator": "<=",
+    "settles": "farthest daily thing from its place of use",
+    "detail": "farthest: Cutting boards and the brisket knife, in island, north base, from the prep: 4.4 ft (limit <= 5 ft)",
+    "evidence": [],
+    "locators": [],
+    "claims": [
+      "near-use"
+    ],
+    "tier": 0,
+    "pack": ""
+  },
+  "digest": "65ef4af52d3cb5388fba3ec3dbde6091e7c07c30e5bd0e7acba332e5ace79d86"
+}

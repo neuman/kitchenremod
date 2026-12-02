@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.microwave_reach",
+  "rho": "af1127794c198dbbe2cb21fc0274a623255111ffeff5fdebb3a9e2656819e7da",
+  "static": "e877d8fc846755e65b1f1bd5ec206badba165a913ee1138f473fe1577ae30997",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "d2e6f3f76849e2abce8680ef4d4014968350080530491661f0c52304a58baa6a",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:microwave_on_counter",
+      "expect": "fail",
+      "note": "the microwave back on the 36 in counter",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "kid_small_shoulder_in"
+        ],
+        "79f81904284648ba1b427e828852e5fc5652e8f5819aebc4ecb777adf4009f0d",
+        34.4
+      ],
+      [
+        [
+          "microwave_bottom_in"
+        ],
+        "e1eb701b19836be49edd8c775a9e2b9f7b22605d316157f1bf921da257049803",
+        36.0
+      ],
+      [
+        [
+          "microwave_over_reach_in"
+        ],
+        "c4c6480dd578f4326ce4adbf740524d27959938239c6b5888c58d931e436f975",
+        4.600000000000001
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C10": "7bc45a9d08b9618f717f6890197de60d4425e9242932b7fed413bc975b3c2e9f",
+      "acceptance:C10": "ef051523b8991d603995106d8de800aa921bf9a75a1a5f0c5fff47b7a0a69341"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "kid_small_shoulder_in"
+          ],
+          "79f81904284648ba1b427e828852e5fc5652e8f5819aebc4ecb777adf4009f0d",
+          34.4
+        ],
+        [
+          [
+            "microwave_bottom_in"
+          ],
+          "e51de7ee83bc6a42a56a26c8a2c37ee771ea112eba456de79d853f6e93944057",
+          31
+        ],
+        [
+          [
+            "microwave_over_reach_in"
+          ],
+          "0077927acee0df9e8d5e268637b6b4f5cc2001ec0a770dfedb6096b55aad9477",
+          -0.3999999999999986
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C10": "7bc45a9d08b9618f717f6890197de60d4425e9242932b7fed413bc975b3c2e9f",
+        "acceptance:C10": "ef051523b8991d603995106d8de800aa921bf9a75a1a5f0c5fff47b7a0a69341"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": -0.4,
+    "limit": 0.0,
+    "units": "in",
+    "detail": "microwave bottom at 31 in, child's shoulder at 34.4 in; bottom above shoulder less 3 in by: -0.4 in (limit <= 0 in)",
+    "goalpost": [
+      {
+        "key": "C10",
+        "measured": -0.4,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "fail",
+            "measured": -0.4,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "fail",
+            "measured": -0.4,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": -0.4,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": -0.4,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 53,
+    "boundary": "",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": [
+      {
+        "key": [
+          "kid_small_shoulder_in"
+        ],
+        "why": "never-lands"
+      },
+      {
+        "key": [
+          "microwave_bottom_in"
+        ],
+        "why": "never-lands"
+      },
+      {
+        "key": [
+          "microwave_over_reach_in"
+        ],
+        "why": "never-lands"
+      }
+    ]
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:microwave_on_counter (the microwave back on the 36 in counter): microwave bottom at 36 in, child's shoulder at 34.4 in; bottom above shoulder less 3 in by: 4.6 in (limit <= 0 in)",
+  "measured": 4.6,
+  "limit": 0.0,
+  "units": "in",
+  "digest": "4d259d80c9a3a6ae7af40d8a80a7440c7f4aca28cae206fca2bbcc32fb86be18"
+}

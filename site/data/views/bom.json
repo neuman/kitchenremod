@@ -108,12 +108,12 @@
     },
     {
       "description": "Matte black cup pull, 3.5 in",
-      "extended": 240.5,
+      "extended": 234.0,
       "id": "handles",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
-      "needed": 37.0,
-      "purchased": 37.0,
+      "needed": 36.0,
+      "purchased": 36.0,
       "quoted_lead_weeks": null,
       "ref": "handles",
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
@@ -170,8 +170,8 @@
       "vendor_pn": "backsplash"
     },
     {
-      "description": "IKEA HAVSEN apron-front, white",
-      "extended": 299.0,
+      "description": "Pius Rounded Ceramic Farmhouse Sink, 30 in single basin",
+      "extended": 450.0,
       "id": "sink",
       "lead_time_weeks": null,
       "lifecycle": "unknown",
@@ -182,12 +182,12 @@
       "risk": "single source (counted by supplier — no manufacturer recorded); no ship date",
       "source_basis": "supplier",
       "source_names": [
-        "IKEA Renton"
+        "Pius Kitchen and Bath, 2462 1st Ave S, Seattle"
       ],
       "sources": 1,
       "stock": null,
-      "unit_price": 299.0,
-      "vendor": "IKEA Renton",
+      "unit_price": 450.0,
+      "vendor": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
       "vendor_pn": "sink"
     },
     {

@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.island_knee",
+  "rho": "2bd7f245a292e03b3f58773120397ea11ceed4dfa73472d16349561243d31735",
+  "static": "28c11026daadc1ba80cd13ea670341622ce0b651d1affbd25726d557a3dcf863",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "f34dc4ddfc019a5aef762818661157f8f260097c5f87815bf100a54930b1020e",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:shallow_island",
+      "expect": "fail",
+      "note": "the island top at 36 in, as the contractor's plan suggests",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "island_knee_in"
+        ],
+        "3e95130d6b30a8e8dde07c16066004bb88e7cb30ba08262a39fad98c24bbeb5b",
+        11.0
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C9": "d50a64d921c7feb2a4ae2ca0327e4b0ea391bf36202a824698c6256ae83d0f1e",
+      "acceptance:C9": "c9e9cbd9022bbff2f57d5aebe895bc1e538e719cdee938cae5426a6163903bee"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "island_knee_in"
+          ],
+          "b34f99646d287db0e67fa4f3d5b7715260045d9c6226d860a653be73642ea84f",
+          15.0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C9": "d50a64d921c7feb2a4ae2ca0327e4b0ea391bf36202a824698c6256ae83d0f1e",
+        "acceptance:C9": "c9e9cbd9022bbff2f57d5aebe895bc1e538e719cdee938cae5426a6163903bee"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 15.0,
+    "limit": 15.0,
+    "units": "in",
+    "detail": "overhang past the island bases: 15 in (limit >= 15 in)",
+    "goalpost": [
+      {
+        "key": "C9",
+        "measured": 15.0,
+        "units": "in",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 1.5,
+            "outcome": "pass",
+            "measured": 15.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 7.5,
+            "outcome": "pass",
+            "measured": 15.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 30.0,
+            "outcome": "fail",
+            "measured": 15.0,
+            "units": "in"
+          },
+          {
+            "end": "limit",
+            "limit": 150.0,
+            "outcome": "fail",
+            "measured": 15.0,
+            "units": "in"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:shallow_island (the island top at 36 in, as the contractor's plan suggests): overhang past the island bases: 11 in (limit >= 15 in)",
+  "measured": 11.0,
+  "limit": 15.0,
+  "units": "in",
+  "digest": "6612123c912757d480ae48ec410e805bab4b2247de18bc4d4f2b16c6b6d163f5"
+}

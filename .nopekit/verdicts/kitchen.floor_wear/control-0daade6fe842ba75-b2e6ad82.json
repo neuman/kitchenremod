@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.floor_wear",
+  "rho": "0daade6fe842ba75db09c850f98483c3f2d3532b95a8b79dae91f4920152fc20",
+  "static": "099f7ccc0196e7a10a05e089f80cb9a69cb0da0f5e5c2206c36a6ae8591f542a",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "1bc7dc2c0aebf6720f3b3e800bd97da672494da57e6b21ae148446a303404027",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:thin_wear_layer",
+      "expect": "fail",
+      "note": "a 12 mil builder-grade plank",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "floor_wear_mil"
+        ],
+        "6c94e9ac58912c80e87504c8c48069b79153bc91b2b850af26229e516d9f996c",
+        12
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C14": "a5e49976ef2da5d87a789b0b2c8be0d8ea9aee1b78ce9fc6c6a49538df185042",
+      "acceptance:C14": "a1ba292772ce6fc8417c2c3b688f8ed01c9aa745e2abc718dbf802b215a3a4e7"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "floor_wear_mil"
+          ],
+          "7bf4b34af2d4dc12ba874040cf9f3be4ab0b3ac63d997285de71f95d4a1501d7",
+          22
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C14": "a5e49976ef2da5d87a789b0b2c8be0d8ea9aee1b78ce9fc6c6a49538df185042",
+        "acceptance:C14": "a1ba292772ce6fc8417c2c3b688f8ed01c9aa745e2abc718dbf802b215a3a4e7"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 22.0,
+    "limit": 20.0,
+    "units": "mil",
+    "detail": "stated wear layer: 22 mil (limit >= 20 mil)",
+    "goalpost": [
+      {
+        "key": "C14",
+        "measured": 22.0,
+        "units": "mil",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 2.0,
+            "outcome": "pass",
+            "measured": 22.0,
+            "units": "mil"
+          },
+          {
+            "end": "limit",
+            "limit": 10.0,
+            "outcome": "pass",
+            "measured": 22.0,
+            "units": "mil"
+          },
+          {
+            "end": "limit",
+            "limit": 40.0,
+            "outcome": "fail",
+            "measured": 22.0,
+            "units": "mil"
+          },
+          {
+            "end": "limit",
+            "limit": 200.0,
+            "outcome": "fail",
+            "measured": 22.0,
+            "units": "mil"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 6,
+    "boundary": "",
+    "results": [
+      {
+        "key": [
+          "floor_wear_mil"
+        ],
+        "before": 22,
+        "after": 17,
+        "outcome": "fail",
+        "measured": 17.0,
+        "limit": 20.0
+      }
+    ],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:thin_wear_layer (a 12 mil builder-grade plank): stated wear layer: 12 mil (limit >= 20 mil)",
+  "measured": 12.0,
+  "limit": 20.0,
+  "units": "mil",
+  "digest": "b6402c03c39c9c538de7665c029ac80499dcdd4c3e7bf26a913612b15cadf6b7"
+}

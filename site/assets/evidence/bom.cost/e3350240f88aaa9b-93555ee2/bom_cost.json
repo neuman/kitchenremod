@@ -26,11 +26,11 @@
       "ref": "handles",
       "vendor": "LynnsGraceland on Amazon",
       "vendor_pn": "handles",
-      "qty_per_unit": 41,
-      "needed": 41.0,
-      "purchased": 41.0,
+      "qty_per_unit": 36,
+      "needed": 36.0,
+      "purchased": 36.0,
       "unit_price": 6.5,
-      "extended": 266.5
+      "extended": 234.0
     },
     {
       "ref": "counter",
@@ -54,23 +54,33 @@
     },
     {
       "ref": "sink",
-      "vendor": "The Sink Boutique (online)",
+      "vendor": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
       "vendor_pn": "sink",
       "qty_per_unit": 1,
       "needed": 1.0,
       "purchased": 1.0,
-      "unit_price": 430.0,
-      "extended": 430.0
+      "unit_price": 450.0,
+      "extended": 450.0
     },
     {
       "ref": "faucet",
-      "vendor": "IKEA Renton",
+      "vendor": "Kraus (online); Home Depot sells it for less",
       "vendor_pn": "faucet",
       "qty_per_unit": 1,
       "needed": 1.0,
       "purchased": 1.0,
-      "unit_price": 199.0,
-      "extended": 199.0
+      "unit_price": 215.0,
+      "extended": 215.0
+    },
+    {
+      "ref": "hood",
+      "vendor": "Home Depot (online)",
+      "vendor_pn": "hood",
+      "qty_per_unit": 1,
+      "needed": 1.0,
+      "purchased": 1.0,
+      "unit_price": 214.86,
+      "extended": 214.86
     },
     {
       "ref": "knife_strip",
@@ -133,6 +143,46 @@
       "extended": 1500.0
     },
     {
+      "ref": "hood_install",
+      "vendor": "an appliance installer",
+      "vendor_pn": "hood_install",
+      "qty_per_unit": 1,
+      "needed": 1.0,
+      "purchased": 1.0,
+      "unit_price": 750.0,
+      "extended": 750.0
+    },
+    {
+      "ref": "glass_doors",
+      "vendor": "the cabinet supplier",
+      "vendor_pn": "glass_doors",
+      "qty_per_unit": 1,
+      "needed": 1.0,
+      "purchased": 1.0,
+      "unit_price": 300.0,
+      "extended": 300.0
+    },
+    {
+      "ref": "wine_lattice",
+      "vendor": "a cabinet shop or online insert maker",
+      "vendor_pn": "wine_lattice",
+      "qty_per_unit": 1,
+      "needed": 1.0,
+      "purchased": 1.0,
+      "unit_price": 150.0,
+      "extended": 150.0
+    },
+    {
+      "ref": "open_shelves",
+      "vendor": "a cabinet shop",
+      "vendor_pn": "open_shelves",
+      "qty_per_unit": 1,
+      "needed": 1.0,
+      "purchased": 1.0,
+      "unit_price": 240.0,
+      "extended": 240.0
+    },
+    {
       "ref": "fridge_circuit",
       "vendor": "an electrician",
       "vendor_pn": "fridge_circuit",
@@ -161,16 +211,6 @@
       "purchased": 1.0,
       "unit_price": 300.0,
       "extended": 300.0
-    },
-    {
-      "ref": "mw_outlet",
-      "vendor": "an electrician",
-      "vendor_pn": "mw_outlet",
-      "qty_per_unit": 1,
-      "needed": 1.0,
-      "purchased": 1.0,
-      "unit_price": 350.0,
-      "extended": 350.0
     },
     {
       "ref": "floor",
@@ -234,21 +274,26 @@
     }
   ],
   "unpriced": [],
-  "parts_total": 45848.69,
+  "parts_total": 47157.05,
   "vendor_subtotals": {
     "Floor & Decor, 13200 Aurora Ave N, Seattle": 7068.74,
-    "IKEA Renton": 749.0,
+    "Home Depot (online)": 214.86,
+    "IKEA Renton": 550.0,
     "IKEA Renton (KUNGSFORS magnetic knife rack)": 20.0,
     "IKEA-kitchen installer": 3292.0,
-    "LynnsGraceland on Amazon": 266.5,
-    "Pius Kitchen and Bath, 2462 1st Ave S, Seattle": 6584.0,
-    "The Sink Boutique (online)": 430.0,
+    "Kraus (online); Home Depot sells it for less": 215.0,
+    "LynnsGraceland on Amazon": 234.0,
+    "Pius Kitchen and Bath, 2462 1st Ave S, Seattle": 7034.0,
     "a Lynnwood fabricator": 5948.0,
+    "a cabinet shop": 240.0,
+    "a cabinet shop or online insert maker": 150.0,
     "a demolition crew": 1800.0,
     "a painter": 1500.0,
     "a plumber": 1200.0,
     "a tile setter; tile from a Talavera importer (online)": 1048.95,
-    "an electrician": 1550.0,
+    "an appliance installer": 750.0,
+    "an electrician": 1200.0,
+    "the cabinet supplier": 300.0,
     "the flooring installer": 14391.5
   },
   "order_minimum_shortfalls": [],
@@ -264,13 +309,13 @@
     {
       "id": "contingency",
       "vendor": "",
-      "amount": 5501.84,
+      "amount": 5658.85,
       "description": "contingency, 12% of the subtotal"
     },
     {
       "id": "sales-tax",
       "vendor": "",
-      "amount": 5494.51,
+      "amount": 5651.3,
       "description": "Edmonds sales tax, 10.7%, on labour and materials"
     },
     {
@@ -280,8 +325,8 @@
       "description": "electrical and plumbing permits"
     }
   ],
-  "charge_total": 11196.35,
-  "nre_per_unit": 11196.35,
-  "run_total": 57045.04,
-  "per_unit": 57045.0395
+  "charge_total": 11510.15,
+  "nre_per_unit": 11510.15,
+  "run_total": 58667.2,
+  "per_unit": 58667.1995
 }

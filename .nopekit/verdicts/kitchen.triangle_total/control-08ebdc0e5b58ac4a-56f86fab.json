@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.triangle_total",
+  "rho": "08ebdc0e5b58ac4ae5e10db259698c7725934c9db3b918f81367872d2e8e943c",
+  "static": "13fe3095d13804933d235007d28df4be1f2c62bd01274ec32a31ad651d9b8aa6",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "b35a5475b571154d3c901b789c69315c4e9366fa221213e8d95b18dbc912fff2",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:no_prep_sink",
+      "expect": "fail",
+      "note": "the island sink removed: the three legs sum to 27 ft",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "triangle_total_ft"
+        ],
+        "125332223042cc5c1bebb0c3c2341f3ad548610b45427ab582a16f1ef04f9cb9",
+        26.957509036454084
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C4": "ac7d79ecf0b8d1403fd121d7ad1ca90f39e7c9652729768e32e3396f9f96dff8",
+      "acceptance:C4": "fbe6a3b44eb76dd7f6d7e2bade4cdd6bc7bef32872afd91e413d7c72677eab0e"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "triangle_total_ft"
+          ],
+          "a21db2045584c11afff5a9e8f5f175af1fa4f5da82d23f69a526466361fa3cc6",
+          19.127461475539118
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C4": "ac7d79ecf0b8d1403fd121d7ad1ca90f39e7c9652729768e32e3396f9f96dff8",
+        "acceptance:C4": "fbe6a3b44eb76dd7f6d7e2bade4cdd6bc7bef32872afd91e413d7c72677eab0e"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 19.13,
+    "limit": 26.0,
+    "units": "ft",
+    "detail": "the three legs sum to: 19.13 ft (limit <= 26 ft)",
+    "goalpost": [
+      {
+        "key": "C4",
+        "measured": 19.13,
+        "units": "ft",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": 2.6,
+            "outcome": "fail",
+            "measured": 19.13,
+            "units": "ft"
+          },
+          {
+            "end": "limit",
+            "limit": 13.0,
+            "outcome": "fail",
+            "measured": 19.13,
+            "units": "ft"
+          },
+          {
+            "end": "limit",
+            "limit": 52.0,
+            "outcome": "pass",
+            "measured": 19.13,
+            "units": "ft"
+          },
+          {
+            "end": "limit",
+            "limit": 260.0,
+            "outcome": "pass",
+            "measured": 19.13,
+            "units": "ft"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 22,
+    "boundary": "",
+    "results": [
+      {
+        "key": [
+          "triangle_total_ft"
+        ],
+        "before": 19.127461475539118,
+        "after": 29.9,
+        "outcome": "fail",
+        "measured": 29.9,
+        "limit": 26.0
+      }
+    ],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:no_prep_sink (the island sink removed: the three legs sum to 27 ft): the three legs sum to: 26.96 ft (limit <= 26 ft)",
+  "measured": 26.96,
+  "limit": 26.0,
+  "units": "ft",
+  "digest": "99840dd847cdef451e2aeaf02a7c9d474da8d2d7495d41ac5f70115a53340d57"
+}

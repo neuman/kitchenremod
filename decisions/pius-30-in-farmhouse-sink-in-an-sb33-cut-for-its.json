@@ -1,0 +1,29 @@
+{
+  "title": "Pius 30 in farmhouse sink in an SB33 cut for its apron",
+  "when": "2026-12-01T07:54:38Z",
+  "summary": "The sink is Pius's Rounded Ceramic Farmhouse Sink, 30 in single basin (30-1/8 W x 19-7/8 front to back, bowl 28-1/2 x 18-1/2 x 8-1/2, minimum cabinet 33 W). It goes in the existing SB33, cut so its doors stop under the apron, which keeps the sink centred under the window and the 138 in sink run as it is. Pius's guide has no 33 in farmhouse base, so Pius is to be asked for an FSB33 or a cut-down SB33 in Slim Shaker. Pius publishes no price; 450 USD is an estimate. The sink needs a support frame and a 3 cm top.",
+  "rejected": [
+    {
+      "value": "Pius 33 in double basin",
+      "why": "its minimum cabinet is 36 in; the sink base is 33",
+      "type": "infeasible",
+      "returns_if": {
+        "text": "when the sink base becomes an FSB36"
+      }
+    },
+    {
+      "value": "the 30 in sink in a Pius FSB36, with a B21 in place of the B24",
+      "why": "the sink would sit 1-1/2 in off the window's centre and the sink run loses 3 in of drawer, for the same sink",
+      "type": "dominated",
+      "returns_if": {
+        "text": "when Pius cannot make an FSB33 or cut an SB33 for the apron in Slim Shaker"
+      }
+    }
+  ],
+  "params_changed": [
+    "sink"
+  ],
+  "evidence": [
+    "https://www.piuskb.com/product-page/rounded-ceramic-farmhouse-sink"
+  ]
+}

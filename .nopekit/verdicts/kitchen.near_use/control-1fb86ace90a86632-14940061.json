@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.near_use",
+  "rho": "1fb86ace90a8663224d6527ddaa45f117f1b03c702ea17f398132f8ea8a7e699",
+  "static": "96d9282e1db8da811a8d91db3ebdb65d1cfccebd715d00c6cbc686a9d391574c",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "2b10e9986c92c2c49cf4973cc8d5e8d87c590305a7c553879922466fada8d40a",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:plates_by_the_refrigerator",
+      "expect": "fail",
+      "note": "the dinner plates pinned to the wall cabinet beside the refrigerator, 12 ft from the dishwasher",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "82924d62be23950a09ee12df734d8bc9d500ffef8c925aea62e292672c29abbc",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "1cb48b2397624b5b18bb8433cb479c93a3cfabcd9d3cdb30311ec386916a5ddd",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "stow_far_ft"
+        ],
+        "bb9038002adca382e6a45455e0ad46303f5560f331bc987a7453cb39e9c0169a",
+        12.604631534127094
+      ],
+      [
+        [
+          "stow_far_what"
+        ],
+        "0cef7a9d2b9b965012f8d68821c7fd6a83d1339c768254907c600dd58b3e0ebf"
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C21": "67b4d96b944b2713d75d0ab4ced653afcb45b26026ff3a7a59b48a8347b98c46",
+      "acceptance:C21": "994138d3b5478b200de8327b070887b558f9b98285573bce7ea3ebc83c5cd46f"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "fail",
+    "reads": {
+      "params": [
+        [
+          [
+            "stow_far_ft"
+          ],
+          "30828ca673c5a1869a4ee0c729667e45230385c70bb89512005aa5e75585a31d",
+          6.009252125773315
+        ],
+        [
+          [
+            "stow_far_what"
+          ],
+          "b1f1224de15fd456b982236abe2d400f5ac933434353e3ef4df94f0a8d5e0afc",
+          "Cutting boards and the brisket knife, in base left of the sink, from the prep"
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C21": "67b4d96b944b2713d75d0ab4ced653afcb45b26026ff3a7a59b48a8347b98c46",
+        "acceptance:C21": "994138d3b5478b200de8327b070887b558f9b98285573bce7ea3ebc83c5cd46f"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 6.0,
+    "limit": 5.0,
+    "units": "ft",
+    "detail": "farthest: Cutting boards and the brisket knife, in base left of the sink, from the prep: 6 ft (limit <= 5 ft)",
+    "goalpost": []
+  },
+  "mutation": null,
+  "admitted": "no",
+  "detail": "correctly failed on selftest/bad_configs.py:plates_by_the_refrigerator (the dinner plates pinned to the wall cabinet beside the refrigerator, 12 ft from the dishwasher): farthest: Everyday plates and bowls, in wall cabinet beside the refrigerator, from the dishwasher: 12.6 ft (limit <= 5 ft)",
+  "measured": 12.6,
+  "limit": 5.0,
+  "units": "ft",
+  "digest": "7216ddb0e19406cc2fbe01314bbced2a6f4d140ef01954ef19e0e4a6b5dddca5"
+}

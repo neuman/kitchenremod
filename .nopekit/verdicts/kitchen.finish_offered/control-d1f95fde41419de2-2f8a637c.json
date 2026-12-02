@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "control",
+  "gate": "kitchen.finish_offered",
+  "rho": "d1f95fde41419de2eef343e7c66520b8fe89fd0e676a35b5ec117fd12400cd89",
+  "static": "8cb5ebbe129eb057811fba25a4fe33d30b2c1d89ba29fac7cebeac1df2b477fe",
+  "static_parts": {
+    "spine": "9814dfd748adb421d69563472f0fca5604e466f16217c82a7c4d9ea058c00b7a",
+    "code": {
+      "digest": "2697ab3f590a1d0e782e5ee83b20c205d41ebaf82f444eb28f465a7c6d3e3e80",
+      "files": [
+        "gates/kitchen.py"
+      ]
+    },
+    "selftest": {
+      "digest": "890a9a9a5ce3d3ba2aa3ac7c72bb538817633d06d9e2563b3f21ec170e354f47",
+      "files": {
+        "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+        "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+      }
+    },
+    "nc": {
+      "fixture": "selftest/bad_configs.py:shaker_line",
+      "expect": "fail",
+      "note": "the contractor's painted shaker line: no gloss",
+      "good": "",
+      "mutation": true
+    }
+  },
+  "host": "known-good",
+  "fixture": {
+    "digest": "ffb517c11440ed49664c74c8f79ee32df207d9b5014738ad096ec0944780bcac",
+    "files": {
+      "model/inventory.py": "7a6163db1075736740fb16dbdb4e7f49e038b672581c71864632b8a379504881",
+      "model/kitchen.py": "0703457afdd977b375c69a43c21bccdf943b105e81fa48da66c3d15760d8892b",
+      "model/ral.py": "6f6b54bcff520b0e42fef43775346186279ec23f0344abb05756073709a0ac2c",
+      "selftest/bad_configs.py": "8d57223eb50057ed91ed40bf4ef3d03c16e4fb8caf6846f8d251d01f0645fcc6",
+      "selftest/known_good.py": "2b2b4eb906255a698c54e2dfeeae07285b0a54721ea3849d80dbd9a46ad46037"
+    }
+  },
+  "reads": {
+    "params": [
+      [
+        [
+          "finish_unmet"
+        ],
+        "dff104ff348b8eb713c5ac54edc1489dcc32fa438612cf50700afe4757e072db"
+      ],
+      [
+        [
+          "finish_unmet_count"
+        ],
+        "4bcd3657d0c29f255a305bffd762d00dbc16c2b6e76f8a3a3a4e9b476a1cdfac",
+        1
+      ]
+    ],
+    "files": {},
+    "dirs": {},
+    "ledger": {
+      "acceptance-shape:C11": "d50629b1c913653ae5c1b7366c5ae1ff576e711514fb7f887a683aa1e5978196",
+      "acceptance:C11": "d7a8a7c94e519d075fb275974f77579951443a3321d3229bcf3b330d07063039"
+    },
+    "host": [],
+    "opaque": []
+  },
+  "bad": "fail",
+  "bad_extra": [],
+  "good": {
+    "outcome": "pass",
+    "reads": {
+      "params": [
+        [
+          [
+            "finish_unmet"
+          ],
+          "7acc585478bbe701b58a6ba5d89ed5e4055fce21d238f1bb4e7b6d3733fd1778"
+        ],
+        [
+          [
+            "finish_unmet_count"
+          ],
+          "cb33559e51d9336cdbf86ce55c499c1b74750d592d1cb8b6ac3317b6b814a8e4",
+          0
+        ]
+      ],
+      "files": {},
+      "dirs": {},
+      "ledger": {
+        "acceptance-shape:C11": "d50629b1c913653ae5c1b7366c5ae1ff576e711514fb7f887a683aa1e5978196",
+        "acceptance:C11": "d7a8a7c94e519d075fb275974f77579951443a3321d3229bcf3b330d07063039"
+      },
+      "host": [],
+      "opaque": []
+    },
+    "extra": [],
+    "measured": 0.0,
+    "limit": 0.0,
+    "units": "requirements",
+    "detail": "gloss, both colours and two tones are offered; unmet: 0 requirements (limit <= 0 requirements)",
+    "goalpost": [
+      {
+        "key": "C11",
+        "measured": 0.0,
+        "units": "requirements",
+        "runs": [
+          {
+            "end": "limit",
+            "limit": -0.9,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "requirements"
+          },
+          {
+            "end": "limit",
+            "limit": -0.5,
+            "outcome": "fail",
+            "measured": 0.0,
+            "units": "requirements"
+          },
+          {
+            "end": "limit",
+            "limit": 1.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "requirements"
+          },
+          {
+            "end": "limit",
+            "limit": 9.0,
+            "outcome": "pass",
+            "measured": 0.0,
+            "units": "requirements"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation": {
+    "runs": 0,
+    "boundary": "at-limit",
+    "results": [],
+    "inconclusive": [],
+    "not_mutated": []
+  },
+  "admitted": "paired",
+  "detail": "correctly failed on selftest/bad_configs.py:shaker_line (the contractor's painted shaker line: no gloss): not offered: high gloss: 1 requirements (limit <= 0 requirements)",
+  "measured": 1.0,
+  "limit": 0.0,
+  "units": "requirements",
+  "digest": "f62bb1fadb0ab9c9478a4066cd7ef832761bd95763846e46c46bb863f3ddc21e"
+}

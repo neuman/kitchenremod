@@ -42,18 +42,26 @@
     },
     {
       "ref": "sink",
-      "source": "The Sink Boutique (online)",
+      "source": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
       "basis": "supplier",
       "suppliers": [
-        "The Sink Boutique (online)"
+        "Pius Kitchen and Bath, 2462 1st Ave S, Seattle"
       ]
     },
     {
       "ref": "faucet",
-      "source": "IKEA Renton",
+      "source": "Kraus (online); Home Depot sells it for less",
       "basis": "supplier",
       "suppliers": [
-        "IKEA Renton"
+        "Kraus (online); Home Depot sells it for less"
+      ]
+    },
+    {
+      "ref": "hood",
+      "source": "Home Depot (online)",
+      "basis": "supplier",
+      "suppliers": [
+        "Home Depot (online)"
       ]
     },
     {
@@ -105,6 +113,38 @@
       ]
     },
     {
+      "ref": "hood_install",
+      "source": "an appliance installer",
+      "basis": "supplier",
+      "suppliers": [
+        "an appliance installer"
+      ]
+    },
+    {
+      "ref": "glass_doors",
+      "source": "the cabinet supplier",
+      "basis": "supplier",
+      "suppliers": [
+        "the cabinet supplier"
+      ]
+    },
+    {
+      "ref": "wine_lattice",
+      "source": "a cabinet shop or online insert maker",
+      "basis": "supplier",
+      "suppliers": [
+        "a cabinet shop or online insert maker"
+      ]
+    },
+    {
+      "ref": "open_shelves",
+      "source": "a cabinet shop",
+      "basis": "supplier",
+      "suppliers": [
+        "a cabinet shop"
+      ]
+    },
+    {
       "ref": "fridge_circuit",
       "source": "an electrician",
       "basis": "supplier",
@@ -126,14 +166,6 @@
       "basis": "supplier",
       "suppliers": [
         "IKEA Renton"
-      ]
-    },
-    {
-      "ref": "mw_outlet",
-      "source": "an electrician",
-      "basis": "supplier",
-      "suppliers": [
-        "an electrician"
       ]
     },
     {
@@ -235,19 +267,28 @@
     },
     {
       "ref": "sink",
-      "source": "The Sink Boutique (online)",
+      "source": "Pius Kitchen and Bath, 2462 1st Ave S, Seattle",
       "basis": "supplier",
       "suppliers": [
-        "The Sink Boutique (online)"
+        "Pius Kitchen and Bath, 2462 1st Ave S, Seattle"
       ],
       "why": "no qualified alternate and no written acceptance"
     },
     {
       "ref": "faucet",
-      "source": "IKEA Renton",
+      "source": "Kraus (online); Home Depot sells it for less",
       "basis": "supplier",
       "suppliers": [
-        "IKEA Renton"
+        "Kraus (online); Home Depot sells it for less"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "hood",
+      "source": "Home Depot (online)",
+      "basis": "supplier",
+      "suppliers": [
+        "Home Depot (online)"
       ],
       "why": "no qualified alternate and no written acceptance"
     },
@@ -306,6 +347,42 @@
       "why": "no qualified alternate and no written acceptance"
     },
     {
+      "ref": "hood_install",
+      "source": "an appliance installer",
+      "basis": "supplier",
+      "suppliers": [
+        "an appliance installer"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "glass_doors",
+      "source": "the cabinet supplier",
+      "basis": "supplier",
+      "suppliers": [
+        "the cabinet supplier"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "wine_lattice",
+      "source": "a cabinet shop or online insert maker",
+      "basis": "supplier",
+      "suppliers": [
+        "a cabinet shop or online insert maker"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
+      "ref": "open_shelves",
+      "source": "a cabinet shop",
+      "basis": "supplier",
+      "suppliers": [
+        "a cabinet shop"
+      ],
+      "why": "no qualified alternate and no written acceptance"
+    },
+    {
       "ref": "fridge_circuit",
       "source": "an electrician",
       "basis": "supplier",
@@ -329,15 +406,6 @@
       "basis": "supplier",
       "suppliers": [
         "IKEA Renton"
-      ],
-      "why": "no qualified alternate and no written acceptance"
-    },
-    {
-      "ref": "mw_outlet",
-      "source": "an electrician",
-      "basis": "supplier",
-      "suppliers": [
-        "an electrician"
       ],
       "why": "no qualified alternate and no written acceptance"
     },
@@ -396,6 +464,6 @@
       "why": "no qualified alternate and no written acceptance"
     }
   ],
-  "lines_with_no_manufacturer_recorded": 23,
+  "lines_with_no_manufacturer_recorded": 27,
   "limit": 0.0
 }
