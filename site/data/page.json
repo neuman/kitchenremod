@@ -300,8 +300,8 @@
    "amber": null,
    "binding_text": "",
    "board": "budget",
-   "cause": "checked",
-   "cause_text": "Every evaluator showed that it can fail, and each one passed on the current design.",
+   "cause": "invalidated",
+   "cause_text": "The design changed after the result.",
    "claim_kind": "measurable",
    "critical": true,
    "errored": false,
@@ -309,7 +309,7 @@
     {
      "basis": "model-only",
      "basis_word": "A model wrote the logic. It has no outside source.",
-     "current": true,
+     "current": false,
      "detail": "58,667.20 USD for the run of 1 vs 60,000.00 USD budget; parts 47,157.05 USD + minimums 0.00 USD + one-time 11,510.15 USD (11,510.15 USD/unit amortised) = 58,667.20 USD run",
      "evidence": [
       {
@@ -320,14 +320,14 @@
       }
      ],
      "id": "bom.cost",
-     "order": 10,
+     "order": 11,
      "outcome": "pass",
      "outcome_word": "pass",
-     "stale_reason": ""
+     "stale_reason": "bom.charges changed, bom.lines changed, bom changed"
     }
    ],
    "figures": [],
-   "hint": "Every evaluator showed that it can fail, and each one passed on the current design.",
+   "hint": "The design changed after the result, or nopekit cannot see if the result is current.",
    "id": "C1",
    "kind_word": "Automated",
    "limit_text": "60000 USD/run",
@@ -350,11 +350,13 @@
    "resolves": [],
    "rests_on": [],
    "settle": {
-    "commands": [],
-    "text": ""
+    "commands": [
+     "nopekit check"
+    ],
+    "text": "Run the check. It runs the evaluators and shows that each one can fail."
    },
    "statement": "The whole job, kitchen and upstairs floors, costs no more than $60,000 with sales tax and contingency",
-   "token": "checked",
+   "token": "stale",
    "values": [
     {
      "binding": true,
@@ -370,7 +372,7 @@
      "value_text": "58667 USD/run against a limit of 60000 USD/run, 2% inside the limit"
     }
    ],
-   "word": "checked"
+   "word": "stale"
   },
   "C10": {
    "acceptance": "microwave height over the small child's reach <= 0.0 in",
@@ -745,7 +747,7 @@
      "detail": "no box overlaps another; interfering: 0 pairs (limit <= 0 pairs)",
      "evidence": [],
      "id": "kitchen.collisions",
-     "order": 17,
+     "order": 18,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -814,7 +816,7 @@
      "detail": "39 doors and drawers swept; blocked: 0 doors (limit <= 0 doors)",
      "evidence": [],
      "id": "kitchen.doors_open",
-     "order": 19,
+     "order": 20,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -884,7 +886,7 @@
      "detail": "",
      "evidence": [],
      "id": "kitchen.walkways",
-     "order": 7,
+     "order": 8,
      "outcome": "unqualified",
      "outcome_word": "does not count",
      "stale_reason": ""
@@ -1011,7 +1013,7 @@
      "detail": "no cabinet holds food and a chemical; holding both: 0 cabinets (limit <= 0 cabinets)",
      "evidence": [],
      "id": "kitchen.chemicals_apart",
-     "order": 16,
+     "order": 17,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1067,8 +1069,8 @@
    "amber": null,
    "binding_text": "",
    "board": "budget",
-   "cause": "checked",
-   "cause_text": "Every evaluator showed that it can fail, and each one passed on the current design.",
+   "cause": "invalidated",
+   "cause_text": "The design changed after the result.",
    "claim_kind": "measurable",
    "critical": true,
    "errored": false,
@@ -1076,7 +1078,7 @@
     {
      "basis": "model-only",
      "basis_word": "A model wrote the logic. It has no outside source.",
-     "current": true,
+     "current": false,
      "detail": "0 of 27 lines not orderable (limit 0) \u2014 every line has a part number, a quantity and a usable price",
      "evidence": [
       {
@@ -1087,14 +1089,14 @@
       }
      ],
      "id": "bom.complete",
-     "order": 9,
+     "order": 10,
      "outcome": "pass",
      "outcome_word": "pass",
-     "stale_reason": ""
+     "stale_reason": "bom.charges changed, bom.lines changed, bom changed"
     }
    ],
    "figures": [],
-   "hint": "Every evaluator showed that it can fail, and each one passed on the current design.",
+   "hint": "The design changed after the result, or nopekit cannot see if the result is current.",
    "id": "C2",
    "kind_word": "Automated",
    "limit_text": "0 lines",
@@ -1117,11 +1119,13 @@
    "resolves": [],
    "rests_on": [],
    "settle": {
-    "commands": [],
-    "text": ""
+    "commands": [
+     "nopekit check"
+    ],
+    "text": "Run the check. It runs the evaluators and shows that each one can fail."
    },
    "statement": "Every line of the job has a supplier, a quantity and a price",
-   "token": "checked",
+   "token": "stale",
    "values": [
     {
      "binding": true,
@@ -1137,7 +1141,7 @@
      "value_text": "0 lines against a limit of 0 lines"
     }
    ],
-   "word": "checked"
+   "word": "stale"
   },
   "C20": {
    "acceptance": "kinds split between places <= 0.0 kinds",
@@ -1157,7 +1161,7 @@
      "detail": "every kind is in one place; split: 0 kinds (limit <= 0 kinds)",
      "evidence": [],
      "id": "kitchen.kinds_together",
-     "order": 23,
+     "order": 24,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1213,8 +1217,8 @@
    "amber": null,
    "binding_text": "",
    "board": "place",
-   "cause": "checked",
-   "cause_text": "Every evaluator showed that it can fail, and each one passed on the current design.",
+   "cause": "unqualified",
+   "cause_text": "An evaluator did not show that it can fail, so its result does not count.",
    "claim_kind": "measurable",
    "critical": true,
    "errored": false,
@@ -1222,18 +1226,18 @@
     {
      "basis": "model-only",
      "basis_word": "A model wrote the logic. It has no outside source.",
-     "current": true,
-     "detail": "farthest: Cutting boards and the brisket knife, in island, north base, from the prep: 4.4 ft (limit <= 5 ft)",
+     "current": false,
+     "detail": "",
      "evidence": [],
      "id": "kitchen.near_use",
-     "order": 24,
-     "outcome": "pass",
-     "outcome_word": "pass",
+     "order": 7,
+     "outcome": "unqualified",
+     "outcome_word": "does not count",
      "stale_reason": ""
     }
    ],
    "figures": [],
-   "hint": "Every evaluator showed that it can fail, and each one passed on the current design.",
+   "hint": "Nothing can settle this claim yet.",
    "id": "C21",
    "kind_word": "Automated",
    "limit_text": "5 ft",
@@ -1256,27 +1260,15 @@
    "resolves": [],
    "rests_on": [],
    "settle": {
-    "commands": [],
-    "text": ""
+    "commands": [
+     "nopekit check"
+    ],
+    "text": "Run the check. It runs the evaluators and shows that each one can fail."
    },
    "statement": "Things used every day are kept within 5 ft of where they are first used",
-   "token": "checked",
-   "values": [
-    {
-     "binding": true,
-     "comparator": "<=",
-     "compared": true,
-     "gate": "kitchen.near_use",
-     "limit": 5.0,
-     "limit_hi": null,
-     "margin": 0.12,
-     "margin_text": "12% inside the limit",
-     "measured": 4.4,
-     "units": "ft",
-     "value_text": "4.4 ft against a limit of 5 ft, 12% inside the limit"
-    }
-   ],
-   "word": "checked"
+   "token": "gap",
+   "values": [],
+   "word": "gap"
   },
   "C22": {
    "acceptance": "highest children's shelf over the small child's shoulder <= 0.0 in",
@@ -1296,7 +1288,7 @@
      "detail": "child's shoulder at 34.4 in; highest shelf of theirs above it by: -3.4 in (limit <= 0 in)",
      "evidence": [],
      "id": "kitchen.kid_reach",
-     "order": 22,
+     "order": 23,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1366,7 +1358,7 @@
      "detail": "taller child reaches 63.1 in; lowest adults-only shelf above that by: 1.6 in (limit >= 0 in)",
      "evidence": [],
      "id": "kitchen.adult_only",
-     "order": 13,
+     "order": 14,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1579,7 +1571,7 @@
      "detail": "long run to island: 48 in (limit >= 42 in)",
      "evidence": [],
      "id": "kitchen.aisle_one_cook",
-     "order": 14,
+     "order": 15,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1648,7 +1640,7 @@
      "detail": "long run to island: 48 in (limit >= 48 in)",
      "evidence": [],
      "id": "kitchen.aisle_two_cooks",
-     "order": 15,
+     "order": 16,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1717,7 +1709,7 @@
      "detail": "open dishwasher door to the island: 22.5 in (limit >= 21 in)",
      "evidence": [],
      "id": "kitchen.dishwasher_room",
-     "order": 18,
+     "order": 19,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1787,7 +1779,7 @@
      "detail": "24 in seats along the island: 2 seats (limit >= 2 seats)",
      "evidence": [],
      "id": "kitchen.island_seats",
-     "order": 21,
+     "order": 22,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -1856,7 +1848,7 @@
      "detail": "overhang past the island bases: 15 in (limit >= 15 in)",
      "evidence": [],
      "id": "kitchen.island_knee",
-     "order": 20,
+     "order": 21,
      "outcome": "pass",
      "outcome_word": "pass",
      "stale_reason": ""
@@ -2192,8 +2184,8 @@
      "claim": "C21",
      "errored": false,
      "marks": [],
-     "token": "checked",
-     "word": "checked"
+     "token": "gap",
+     "word": "gap"
     },
     {
      "claim": "C22",
@@ -2281,8 +2273,8 @@
      "claim": "C1",
      "errored": false,
      "marks": [],
-     "token": "checked",
-     "word": "checked"
+     "token": "stale",
+     "word": "stale"
     },
     {
      "claim": "C14",
@@ -2307,9 +2299,9 @@
      "input": null,
      "preference": null,
      "reason": "the better plank, but 2,160 USD more: the job is then 60,183 USD",
-     "returns": "does-not-hold",
+     "returns": "cannot-evaluate",
      "returns_text": "C1 margin > 0.04",
-     "returns_word": "The return condition does not hold: C1 margin > 0.04, now 0.0222133.",
+     "returns_word": "The return condition cannot be evaluated: C1 is stale.",
      "type": "infeasible",
      "type_word": "Not possible",
      "value": "Flooret Modin Signature Soho, 40 mil"
@@ -2318,9 +2310,9 @@
      "input": null,
      "preference": null,
      "reason": "3,265 USD more: the job is then 61,288 USD",
-     "returns": "does-not-hold",
+     "returns": "cannot-evaluate",
      "returns_text": "C1 margin > 0.06",
-     "returns_word": "The return condition does not hold: C1 margin > 0.06, now 0.0222133.",
+     "returns_word": "The return condition cannot be evaluated: C1 is stale.",
      "type": "infeasible",
      "type_word": "Not possible",
      "value": "installer assembles the cabinets"
@@ -2475,8 +2467,8 @@
      "claim": "C1",
      "errored": false,
      "marks": [],
-     "token": "checked",
-     "word": "checked"
+     "token": "stale",
+     "word": "stale"
     }
    ],
    "featured": true,
@@ -2514,9 +2506,9 @@
      "input": null,
      "preference": null,
      "reason": "kitchens from about 25,000 USD: the job passes 80,000 USD",
-     "returns": "does-not-hold",
+     "returns": "cannot-evaluate",
      "returns_text": "C1 margin > 0.3",
-     "returns_word": "The return condition does not hold: C1 margin > 0.3, now 0.0222133.",
+     "returns_word": "The return condition cannot be evaluated: C1 is stale.",
      "type": "infeasible",
      "type_word": "Not possible",
      "value": "Bauformat Seattle handleless gloss lacquer"
@@ -2805,7 +2797,7 @@
     "type": "p"
    }
   ],
-  "current_as_of": "92a91d6d739354ac",
+  "current_as_of": "0b72920badcbba26",
   "file": "content/intro.md",
   "notice": "This text was written before the latest results. The data below shows the results now.",
   "problems": [],
@@ -2819,11 +2811,11 @@
   "content_digest": "3e035825b96248c93ddff43a33da7aba212ec59844dc280f72db72cab38f21f9",
   "name": "Edmonds kitchen",
   "records_digest": "86bea7d537b360425c766637d14f7eb32b6e05ade8cde41544534c1c9d6ca681",
-  "resolution_digest": "de3c2c19da9da8c49224dfc1788853d63947787144f70b78171f007f53c67377",
+  "resolution_digest": "df2c6315f5d85bc4baffca39fee0cbb835324349813b6c130bb40f694bdf5f95",
   "revision": "v0.1",
   "summary": "Kitchen, living room and upstairs floors: gloss two-tone cabinets, refrigerator to the hall end, island with a prep sink, inside $60k",
   "views": {
-   "bom": "794ab39ecf5da5bdc9f473509d3a23fa1572a45df10d0800963ee5009fce981a",
+   "bom": "3c8a235a7f79d12ac6235e61691af27cdb34aad569cb60ec67bdc8962545078e",
    "twin": "fb3d3f116aef954d44df03530fcf710427335cf74a9252b323117050f7b7f7f7"
   }
  },
@@ -2836,7 +2828,7 @@
    "missing": [],
    "next": true,
    "ready": false,
-   "sentence": "v0.1 is NOT ready. 18 of 35 required claims are unresolved: 5 failing (C3, C4, C10, C11, +1 more); 8 gaps (A1, A2, A3, A4, +4 more); 5 pending build (P1, P2, P3, P4, +1 more). 17 of 35 claims are checked on the current design. Pending build: 5 claims need a test on a built part (P1, P2, P3, P4, +1 more). No claim is checked on any built part.",
+   "sentence": "v0.1 is NOT ready. 21 of 35 required claims are unresolved: 5 failing (C3, C4, C10, C11, +1 more); 9 gaps (A1, A2, A3, A4, +5 more); 2 stale (C1, C2); 5 pending build (P1, P2, P3, P4, +1 more). 14 of 35 claims are checked on the current design. Pending build: 5 claims need a test on a built part (P1, P2, P3, P4, +1 more). No claim is checked on any built part.",
    "steps": [
     {
      "claim": "C3",
@@ -3013,6 +3005,45 @@
      "word": "gap"
     },
     {
+     "claim": "C21",
+     "commands": [
+      "nopekit check"
+     ],
+     "errored": false,
+     "how": "For each kind used every day, the straight line from where a person stands at its cabinet to the centre front of the range, sink, dishwasher, refrigerator or prep sink it serves; the longest is reported",
+     "marks": [],
+     "statement": "Things used every day are kept within 5 ft of where they are first used",
+     "text": "Run the check. It runs the evaluators and shows that each one can fail.",
+     "token": "gap",
+     "word": "gap"
+    },
+    {
+     "claim": "C1",
+     "commands": [
+      "nopekit check"
+     ],
+     "errored": false,
+     "how": "The bill of materials the model emits for the recorded selections, each line at its web or store-tag price, plus contingency, Edmonds sales tax on labour and materials, and permits, summed against the budget",
+     "marks": [],
+     "statement": "The whole job, kitchen and upstairs floors, costs no more than $60,000 with sales tax and contingency",
+     "text": "Run the check. It runs the evaluators and shows that each one can fail.",
+     "token": "stale",
+     "word": "stale"
+    },
+    {
+     "claim": "C2",
+     "commands": [
+      "nopekit check"
+     ],
+     "errored": false,
+     "how": "Each line of the bill is read for a supplier, a quantity and a usable price",
+     "marks": [],
+     "statement": "Every line of the job has a supplier, a quantity and a price",
+     "text": "Run the check. It runs the evaluators and shows that each one can fail.",
+     "token": "stale",
+     "word": "stale"
+    },
+    {
      "claim": "P1",
      "commands": [
       "nopekit claim physical P1 pass --evidence <file>"
@@ -3131,7 +3162,7 @@
      "type": "p"
     }
    ],
-   "current_as_of": "32c3753733fccb6a",
+   "current_as_of": "b969e0a0f635e0fb",
    "file": "content/next.md",
    "notice": "This text was written before the latest results. The data below shows the results now.",
    "problems": [],
@@ -3349,29 +3380,29 @@
       "type": "p"
      }
     ],
-    "current_as_of": "181d19fd22998529",
+    "current_as_of": "da94dc3f3bcfe09b",
     "file": "content/budget.md",
-    "notice": "",
+    "notice": "This text was written before the latest results. The data below shows the results now.",
     "problems": [],
     "register": [],
-    "stamp": "current",
+    "stamp": "stale",
     "subject": "budget",
     "unmatched": []
    },
    "tally": [
     {
      "errored": 0,
-     "key": "checked",
-     "label": "2 checked",
-     "n": 2,
-     "status": "pass"
-    },
-    {
-     "errored": 0,
      "key": "gap",
      "label": "1 gap",
      "n": 1,
      "status": "unclaimed"
+    },
+    {
+     "errored": 0,
+     "key": "stale",
+     "label": "2 stale",
+     "n": 2,
+     "status": "stale"
     }
    ],
    "title": "Fits $60k",
@@ -3833,12 +3864,12 @@
       "type": "p"
      }
     ],
-    "current_as_of": "bda811070c359893",
+    "current_as_of": "167b6a0ab5cce15d",
     "file": "content/place.md",
-    "notice": "",
+    "notice": "This text was written before the latest results. The data below shows the results now.",
     "problems": [],
     "register": [],
-    "stamp": "current",
+    "stamp": "stale",
     "subject": "place",
     "unmatched": []
    },
@@ -3846,15 +3877,15 @@
     {
      "errored": 0,
      "key": "checked",
-     "label": "6 checked",
-     "n": 6,
+     "label": "5 checked",
+     "n": 5,
      "status": "pass"
     },
     {
      "errored": 0,
      "key": "gap",
-     "label": "1 gap",
-     "n": 1,
+     "label": "2 gaps",
+     "n": 2,
      "status": "unclaimed"
     },
     {
@@ -3870,7 +3901,7 @@
    "word": "gap"
   }
  ],
- "self": "9eae684d4d1b2f0578a640beafe2f0d991dadaf8409af6a63aa8df0a27d4e692",
+ "self": "bc89eaadb418aea033a637df448b21224a2c259aff81e907819e400c88af9efd",
  "story": {
   "as_of": "482db1e2df5f7c0c",
   "blocks": [
@@ -3950,7 +3981,7 @@
     "type": "p"
    }
   ],
-  "current_as_of": "dd44a602bee19cbb",
+  "current_as_of": "bc080b24f7043f8c",
   "file": "content/story.md",
   "notice": "This text was written before the latest results. The data below shows the results now.",
   "problems": [],
@@ -3962,17 +3993,17 @@
  "verdict": {
   "headline": "v0.1 is NOT ready.",
   "limits": "Checked does not mean true. Its evaluators have shown that they can fail. They have not shown that they are correct or sufficient. Nothing outside the 35 claims on this page is evaluated.",
-  "notice": "",
-  "notice_public": "",
+  "notice": "Some results are older than the design. Run nopekit check, then build the site again.",
+  "notice_public": "Some results are older than the design.",
   "ready": false,
-  "sentence": "v0.1 is NOT ready. 18 of 35 required claims are unresolved: 5 failing (C3, C4, C10, C11, +1 more); 8 gaps (A1, A2, A3, A4, +4 more); 5 pending build (P1, P2, P3, P4, +1 more). 17 of 35 claims are checked on the current design. Pending build: 5 claims need a test on a built part (P1, P2, P3, P4, +1 more). No claim is checked on any built part.",
-  "stale": false,
+  "sentence": "v0.1 is NOT ready. 21 of 35 required claims are unresolved: 5 failing (C3, C4, C10, C11, +1 more); 9 gaps (A1, A2, A3, A4, +5 more); 2 stale (C1, C2); 5 pending build (P1, P2, P3, P4, +1 more). 14 of 35 claims are checked on the current design. Pending build: 5 claims need a test on a built part (P1, P2, P3, P4, +1 more). No claim is checked on any built part.",
+  "stale": true,
   "tally": [
    {
     "errored": 0,
     "key": "checked",
-    "label": "17 checked",
-    "n": 17,
+    "label": "14 checked",
+    "n": 14,
     "status": "pass"
    },
    {
@@ -3985,9 +4016,16 @@
    {
     "errored": 0,
     "key": "gap",
-    "label": "8 gaps",
-    "n": 8,
+    "label": "9 gaps",
+    "n": 9,
     "status": "unclaimed"
+   },
+   {
+    "errored": 0,
+    "key": "stale",
+    "label": "2 stale",
+    "n": 2,
+    "status": "stale"
    },
    {
     "errored": 0,

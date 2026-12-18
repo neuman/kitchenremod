@@ -57,6 +57,27 @@
   background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.75) 0 9%, transparent 30%), var(--sw); }
 .cfg-swatch.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+/* the groups fold: closed, a group is one line, its title and what is chosen in it */
+#cfg-controls.cfg-controls { gap: 8px; }
+.cfg-foldbar { display: flex; justify-content: flex-end; gap: 14px; font-size: 0.8rem; color: var(--ink-2); }
+details.cfg-group { padding: 0 12px; }
+.mk details.cfg-group > summary { display: grid; grid-template-columns: 18px auto 1fr; align-items: center; gap: 10px; padding: 11px 0;
+  font-family: var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 1rem; }
+details.cfg-group > summary h3 { margin: 0; }
+.cfg-group-now { font-size: 0.8rem; font-weight: 400; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+details.cfg-group[open] .cfg-group-now { visibility: hidden; }
+.cfg-group-body { padding: 0 0 14px; }
+
+/* the Kiln wedge's glazes, numbered in the order picked; the Vita blends with a picture of each */
+.cfg-swatch[data-n] { position: relative; }
+.cfg-swatch[data-n]::after { content: attr(data-n); position: absolute; right: -5px; top: -5px; min-width: 15px; height: 15px; border-radius: 8px; background: var(--ink); color: var(--page);
+  font-size: 10px; font-weight: 700; line-height: 15px; text-align: center; }
+.cfg-swatch:disabled { opacity: 0.35; cursor: not-allowed; }
+.cfg-blends { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.cfg-choice.cfg-blend { grid-template-columns: 40px 1fr; }
+.cfg-blend-img { width: 40px; height: 40px; border-radius: 6px; grid-row: span 2; image-rendering: pixelated; border: 1px solid var(--ring); }
+.cfg-choice.cfg-blend .cfg-choice-sub { grid-column: 2; }
+
 .cfg-below { display: grid; gap: 14px; }
 .cfg-fold { border: 1px solid var(--grid); border-radius: 12px; background: var(--surface); padding: 4px 14px; }
 .cfg-fold summary { cursor: pointer; padding: 10px 0; }

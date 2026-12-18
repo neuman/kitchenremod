@@ -327,6 +327,7 @@ def configurator(ctx, k) -> dict:
             "boxes": [ref(b) for b in d["boxes"]],
             "checks": checks,
             "qty": {g: round(d[q], 2) for g, q in QTY.items()},
+            "splash_hood": d["splash_hood"],      # the tile over the range: [y0, y1, z0, z1] on the long wall
             "fixed": fixed,
             "flow": {n: d[n] for n in ("pt_sink", "pt_range", "pt_fridge", "pt_prep", "island_rect")},
             "legs": [round(d["leg_wet_range_ft"], 1), round(d["leg_range_fridge_ft"], 1), round(d["leg_fridge_wet_ft"], 1)],

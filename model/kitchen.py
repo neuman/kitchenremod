@@ -158,6 +158,15 @@ class Config:
     leg of the triangle; 'fridge_panel' on the side of the new refrigerator housing,
     facing that same counter; 'none' leaves the knives in a drawer."""
     backsplash: str = ""
+    splash_kiln: str = "bone,mustard,macy_gray"
+    """The Kiln wedge backsplash's glazes, 1 to 4 keys of KILN_GLAZES separated by
+    commas, laid in equal parts at random. Only read when backsplash is 'kiln_wedge'."""
+    splash_vita: str = "mcm"
+    """The blend of the Vita mosaic backsplash, and of its 4 in Element variant, a key
+    of VITA_BLENDS. Only read when backsplash is 'vita_mosaic' or 'element_4in'."""
+    splash_grout: str = ""
+    """The grout of a Vita backsplash, a key of GROUTS; empty is the tile's own
+    (white for the 1 in mosaic, charcoal for the 4 in)."""
     floor: str = ""
     handles: str = "integrated"
     managed_by: str = "self"
@@ -908,6 +917,108 @@ _RAL_LOW = ["ultramarine", "gentian", "sky", "emerald", "mint", "terracotta", "r
 _RAL_UP = ["signalwhite", "purewhite", "oyster", "ivory", "lightgrey", "pastelgreen"]
 _BM = _RAL_LOW + _RAL_UP        # Bofronts matches any Benjamin Moore colour
 
+# Modwalls' Kiln handmade ceramic, the glossy glazes on its colour-chip pages (the person's screenshots of
+# modwalls.com, 11 December 2026: 70 glossy, 39 matte; the matte page was not seen). Hex colours are read by
+# eye off the chip photographs, for the drawing only: the maker says a hand-mixed glaze cannot be matched on a
+# screen, so order the 4 USD chips before choosing.
+KILN_GLAZES = {k: {"name": n, "hex": h} for k, n, h in [
+    ("snow", "Snow", "#E4EAE6"), ("milk_gloss", "Milk Gloss", "#F3F4F0"), ("eggshell", "Eggshell", "#E7E9DF"),
+    ("bone", "Bone", "#EAE9DE"), ("magnolia", "Magnolia", "#F1ECE9"), ("vellum", "Vellum", "#E1E3D6"),
+    ("corn_silk", "Corn Silk", "#EDEBC6"), ("citrus", "Citrus", "#EFF3D0"), ("malt", "Malt", "#C8BC9E"),
+    ("cookie", "Cookie", "#CDD1B2"), ("glow", "Glow", "#C29174"), ("peony", "Peony", "#F4AE9C"),
+    ("sunflower", "Sunflower", "#F5EA78"), ("limoncello", "Limoncello", "#E4E489"), ("mustard", "Mustard", "#E2C44E"),
+    ("saffron", "Saffron", "#E2C25A"), ("goldfish", "Goldfish", "#ECB52E"), ("zest", "Zest", "#EFA832"),
+    ("sherbet", "Sherbet", "#EA9F42"), ("pumpkin", "Pumpkin", "#EC7A20"), ("ember", "Ember", "#B4522A"),
+    ("terra_cotta", "Terra Cotta", "#995A31"), ("siren", "Siren", "#8C2B2F"), ("henna", "Henna", "#793327"),
+    ("wine", "Wine", "#4A2529"), ("sepia", "Sepia", "#3A3428"),
+    ("silver_fox", "Silver Fox", "#D7E3D1"), ("celadon", "Celadon", "#D6EDD6"), ("mint", "Mint", "#B7DFCB"),
+    ("honeydew", "Honeydew", "#C7E1A5"), ("sweet_pea", "Sweet Pea", "#CEE2A8"), ("shadow_green", "Shadow Green", "#C8CDAE"),
+    ("smoke", "Smoke", "#ADB7A1"), ("jade", "Jade", "#A8C3A3"), ("pear", "Pear", "#C8D489"),
+    ("succulent", "Succulent", "#8EC37D"), ("chartreuse", "Chartreuse", "#D5DB3A"), ("wheatgrass", "Wheatgrass", "#B4C33A"),
+    ("matcha", "Matcha", "#A6B55A"), ("caper", "Caper", "#94A75A"), ("green_apple", "Green Apple", "#8BB432"),
+    ("fern", "Fern", "#698E3A"), ("dill", "Dill", "#5D892E"), ("olive", "Olive", "#6A6A48"),
+    ("gypsum", "Gypsum", "#727E73"), ("hunter_green", "Hunter Green", "#2E4E23"), ("oz_green", "Oz Green", "#2D594B"),
+    ("opaline", "Opaline", "#8ECFBB"), ("splash", "Splash", "#A8D7DF"), ("water", "Water", "#A7D1DB"),
+    ("brine", "Brine", "#C7D7D7"), ("mineral", "Mineral", "#B5CFD1"), ("mystical", "Mystical", "#B7CDD5"),
+    ("macy_gray", "Macy Gray", "#AEBABE"), ("dusk", "Dusk", "#7C8D97"), ("summer_sky", "Summer Sky", "#5B92C3"),
+    ("teal_agate", "Teal Agate", "#3E7E89"), ("lake_como", "Lake Como", "#2E545F"), ("jeans", "Jeans", "#5E6D7F"),
+    ("chambray", "Chambray", "#3D597D"), ("french_blue", "French Blue", "#2C5989"), ("caspian_blue", "Caspian Blue", "#1E344F"),
+    ("navy", "Navy", "#1B223F"), ("heather", "Heather", "#5B5985"), ("carbon", "Carbon", "#2D2F2D"),
+    ("licorice", "Licorice", "#141414"),
+]}
+
+# Modwalls' Vita, a glossy 1 in porcelain mosaic (15/16 in tiles) on mesh-backed sheets, stocked and shipped in
+# 1 to 3 business days. The blends of the person's screenshot of the Vita page (11 December 2026), each a white
+# field with coloured tiles among it: `share` is the part of the tiles that are coloured and `mix` the colours,
+# in equal parts. MCM's recipe is the maker's (its product page, the person's screenshot of 11 December 2026:
+# 70% Rice, 6% each of Maui Blue, Teal, Marigold, Honey Bee and Sunset); the others' are read by eye off the
+# sheet photographs, their own pages not seen. `field` is the white the blend is laid in, if not Vita White.
+# The solids' hex colours (Maui Blue, Cruise, Lanai, Honey Bee, Marigold, Canyon Sun, Sunset) are sampled
+# off the solid sheets in the person's screenshot of the Vita page; Teal has no sheet there and is by eye.
+# `custom`: not one of Modwalls' stocked blends, so at 1 in it is ordered as a Vita Custom Color Mix.
+VITA_WHITE = "#F3F4F1"
+VITA_BLENDS = {k: {"name": n, "share": s, "mix": m, **x} for k, n, s, m, x in [
+    ("mcm", "MCM", 0.30, ["#5BB6C5", "#1E7C84", "#E3CA3B", "#D3B367", "#CA6048"],
+     {"field": "#E7E7E2", "recipe": "70% Rice; 6% each Maui Blue, Teal, Marigold, Honey Bee, Sunset",
+      "url": "https://modwalls.com/collections/vita-porcelain-mosaic-tile/products/vita-mosaic-porcelain-tile-mcm-blend-gloss"}),
+    # Two of our own, made to sit with the Pius sage (saturation 0.13) where MCM's brightest colours (Marigold
+    # 0.87, Teal 0.63) do not (13 December 2026). Not Modwalls blends: at 1 in they are a Vita Custom Color Mix.
+    # Mellowed: MCM without Marigold and Teal, with Cruise, a greyed aqua, and Canyon Sun, a dustier terracotta.
+    ("mcm_mellow", "MCM mellowed", 0.30, ["#5BB6C5", "#A4C4C5", "#D3B367", "#B8705D"],
+     {"field": "#E7E7E2", "custom": True, "recipe": "70% Rice; 7.5% each Maui Blue, Cruise, Honey Bee, Canyon Sun"}),
+    # MCM with Lanai, the line's soft green, for Marigold: the green ties to the lower cabinets.
+    ("mcm_lanai", "MCM + Lanai", 0.30, ["#5BB6C5", "#1E7C84", "#8BB68E", "#D3B367", "#CA6048"],
+     {"field": "#E7E7E2", "custom": True, "recipe": "70% Rice; 6% each Maui Blue, Teal, Lanai, Honey Bee, Sunset"}),
+    ("atrium", "Atrium", 0.05, ["#7B3F45", "#8C5E3C", "#A9805C"], {}),
+    # Tango at 4 in: more of its colours than the rule below gives (4%), as the person asked on 13 December 2026
+    ("tango", "Tango", 0.08, ["#1A1A1A", "#C0392B", "#9A9A9A", "#B8925E", "#4FC9CF", "#A8D5B0"], {"share_4in": 0.09}),
+    ("primary", "Primary", 0.15, ["#D2232A", "#F7C925", "#1B3A9A", "#2E9B4F", "#5B2F86", "#F28C28"], {}),
+    ("cosmo", "Cosmo", 0.15, ["#F3CF3A", "#F39A3A", "#7E5BA6", "#A9C64A", "#6AD0D0", "#C9B8E6", "#8E9A4E"], {}),
+    ("springtime", "Springtime", 0.25, ["#B8D93B", "#F6D43A", "#3FD0E0", "#F6A23A"], {}),
+    ("sunrise", "Sunrise", 0.35, ["#2A4FA0", "#5FA6E0", "#9ED8E8", "#F08A3C"], {}),
+    ("harvest", "Harvest", 0.35, ["#A9C79A", "#6F8A4A", "#3E5A3A", "#C8B48A", "#E9D46A", "#9AA08F"], {}),
+    ("southwest", "Southwest", 0.45, ["#D8382E", "#F07D2C", "#A0A0A0", "#5CCFD6", "#F2C53A"], {}),
+    ("fruit_punch", "Fruit Punch", 0.55, ["#E2302E", "#F7D02C", "#3B6FD6", "#F28C28", "#7FD6D2", "#79B856"], {}),
+]}
+
+
+# Grout for the Vita mosaic and its 4 in variant (`splash_grout`); each tile names the one it has by default.
+GROUTS = {k: {"name": n, "hex": h} for k, n, h in [
+    ("charcoal", "Charcoal", "#3B3B3D"), ("warm_grey", "Warm grey", "#8E8A82"),
+    ("pale_grey", "Pale grey", "#C9C6BF"), ("white", "White", "#E6E4DE"),
+]}
+
+
+def kiln_glazes(c) -> list[str]:
+    """The Kiln wedge's glazes as chosen: 1 to 4 keys of KILN_GLAZES, in the order picked."""
+    return [g for g in (s.strip() for s in c.splash_kiln.split(",")) if g]
+
+
+def splash_label(c) -> str:
+    """The backsplash as the bill names it: the catalog's label, and for the Kiln wedge its glazes
+    and for the Vita mosaic its blend. configurator.js, splashLabel(), says the same."""
+    s = CATALOG["backsplash"][c.backsplash]
+    if c.backsplash == "kiln_wedge":
+        names = [KILN_GLAZES[g]["name"] for g in kiln_glazes(c)]
+        return s["label"] + ": " + (names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1])
+    if "blends" in s:
+        return s["label"] + ": " + VITA_BLENDS[c.splash_vita]["name"] + " blend, " + GROUTS[splash_grout(c)]["name"].lower() + " grout"
+    return s["label"]
+
+
+def splash_grout(c) -> str:
+    """The grout of a Vita backsplash: the one chosen, or the tile's own."""
+    return c.splash_grout or CATALOG["backsplash"][c.backsplash].get("grout_default", "white")
+
+
+def splash_price(c) -> float:
+    """USD per sq ft installed: the catalog's, or for a blend of our own at 1 in, the Vita custom mix's."""
+    s = CATALOG["backsplash"][c.backsplash]
+    if s.get("custom_usd_sqft") and VITA_BLENDS[c.splash_vita].get("custom"):
+        return s["custom_usd_sqft"]
+    return s["usd_sqft"]
+
+
 CATALOG = {
     "cab_line": {
         # usd_lf: USD per linear foot of run, counted as IKEA counts its "$/lin.ft"
@@ -1192,8 +1303,69 @@ CATALOG = {
                           "vendor": "a tile setter; tile from a Talavera importer (online)", "url": "https://dgfloors.com/talavera-tile-backsplash/"},
         "white_talavera": {"label": "White 4 in tile with Spanish tiles scattered through it", "usd_sqft": 45.0, "v": "estimate", "hex": "#F2F0EA", "look": "talavera_sparse",
                            "vendor": "a tile setter; tile from a Talavera importer (online)", "url": "https://dgfloors.com/mexican-tile-backsplash/"},
+        # Edward Martin's Merrick 8x8 matte porcelain: Color Mix is nine geometric designs, one to a tile (stripes,
+        # colour blocks and chevrons in charcoal, olive, sky blue, ochre and brick on cream), laid among the same
+        # line's plain Ambient White as the Talavera tile is laid among white 4 in above. Merrick's solid colours
+        # were 12.62 USD per sq ft (86.94 a box of 16, 6.89 sq ft) in search results of 3 December 2026; the Color
+        # Mix and Ambient White pages could not be read, so their price is taken to be the same. Installed: the
+        # tile, 15% over for cuts and for choosing which design goes where, and a setter at about 18 USD per sq ft
+        # (8 in tile sets faster than 4 in).
+        "merrick_mix": {"label": "Modern geometric 8 in tile (Merrick Color Mix), all patterned", "usd_sqft": 33.0, "v": "estimate", "new": True,
+                        "hex": "#B9A98E", "look": "merrick", "vendor": "a tile setter; Merrick 8x8 matte porcelain from Edward Martin (online)",
+                        "url": "https://www.edwardmartin.com/products/merrick-8x8-matte-porcelain-tile-in-color-mix"},
+        "merrick_half": {"label": "Modern geometric 8 in tiles alternating with white 8 in tile", "usd_sqft": 33.0, "v": "estimate", "new": True,
+                         "hex": "#D4CBBA", "look": "merrick_half", "vendor": "a tile setter; Merrick 8x8 matte porcelain, Color Mix and Ambient White, from Edward Martin (online)",
+                         "url": "https://www.edwardmartin.com/products/merrick-8x8-matte-porcelain-tile-in-color-mix"},
+        "merrick_white": {"label": "White 8 in tile with modern geometric tiles scattered through it", "usd_sqft": 33.0, "v": "estimate", "new": True,
+                          "hex": "#EEEAE0", "look": "merrick_sparse", "vendor": "a tile setter; Merrick 8x8 matte porcelain, Ambient White with Color Mix, from Edward Martin (online)",
+                          "url": "https://www.edwardmartin.com/products/merrick-8x8-matte-porcelain-tile-in-color-mix"},
+        # the same, with Merrick's plain Acoustic Amber, New-Age Terracotta, Ska Blue and Folk Green among the
+        # Color Mix tiles (two in five of the coloured tiles), and a few more coloured tiles in the white: 3 in 10
+        "merrick_white_solids": {"label": "White 8 in tile with modern geometric and solid amber, terracotta, blue and green tiles scattered through it",
+                                 "usd_sqft": 33.0, "v": "estimate", "new": True, "hex": "#E9E1D2", "look": "merrick_sparse_solids",
+                                 "vendor": "a tile setter; Merrick 8x8 matte porcelain, Ambient White with Color Mix, Acoustic Amber, New-Age Terracotta, Ska Blue and Folk Green, from Edward Martin (online)",
+                                 "url": "https://www.edwardmartin.com/collections/merrick"},
+        # White 8 in tile with one course of accents at mid-height: white, white, white, a Color Mix tile, along
+        # both walls. The course's bottom is level with the top of the tile under the window (its sill 44 less
+        # 2.5 in), so under the window runs one plain course and the band continues each side of it: one accent every 32 in.
+        "merrick_stripe": {"label": "White 8 in tile with a band of modern geometric tiles: white, white, white, accent",
+                           "usd_sqft": 33.0, "v": "estimate", "new": True, "hex": "#ECE7DC", "look": "merrick_stripe", "stripe_z0": 41.5,
+                           "vendor": "a tile setter; Merrick 8x8 matte porcelain, Ambient White with Color Mix, from Edward Martin (online)",
+                           "url": "https://www.edwardmartin.com/products/merrick-8x8-matte-porcelain-tile-in-color-mix"},
         "quartz_slab": {"label": "Full-height quartz slab, matching the counter", "usd_sqft": 100.0, "v": "seen", "hex": "#F1EEE8",
                         "vendor": "the counter fabricator", "url": "https://slabwise.com/guides/how-to-price-a-full-height-stone-backsplash-vs-a-tile-backsplash"},
+        # Modwalls' Kiln ceramic wedge: 4 x 6 in, about 8 mm thick, a 3/16 in grout joint, 44.95 USD per sq ft in
+        # any of the glazes (product page, the person's screenshot of 11 December 2026). Laid point up and point
+        # down by turns in level rows, every row the same, as the maker's photographs show; up to four glazes
+        # (`splash_kiln`), each wedge one of them at random. Made to order: 11 to 12 weeks for 20 to 100 sq ft,
+        # 20 sq ft the least order and 5 sq ft the least of a colour, custom orders not returnable. Installed:
+        # the tile, 15% over for the cut wedges at every end and edge, and a setter at about 25 USD per sq ft
+        # (a shaped tile with a joint to keep even on both slopes sets slowly). Shipping is not in it.
+        "kiln_wedge": {"label": "Handmade ceramic wedges, 4 x 6 in, point up and point down (Modwalls Kiln)", "usd_sqft": 77.0, "v": "estimate", "new": True,
+                       "hex": "#E2C44E", "look": "kiln_wedge", "glazes": KILN_GLAZES, "max_glazes": 4, "lead": "11 to 12 weeks",
+                       "vendor": "a tile setter; Kiln ceramic wedge from Modwalls (online)",
+                       "url": "https://modwalls.com/collections/kiln-handmade-ceramic-tile/products/kiln-ceramic-tile-wedge"},
+        # Modwalls' Vita 1 in glossy porcelain mosaic: each stocked blend is 17.95 USD per sq ft (the MCM blend's
+        # product page, the person's screenshot of 11 December 2026). Installed: 10% over, and a setter at about
+        # 22 USD per sq ft for sheet mosaic. A blend of our own is a Vita Custom Color Mix, 24.95 USD per sq ft
+        # (the Vita page, same screenshot): installed, about 50; its lead time varies with the quantity.
+        "vita_mosaic": {"label": "Glossy 1 in porcelain mosaic, white with a blend of colours (Modwalls Vita)", "usd_sqft": 42.0, "v": "estimate", "new": True,
+                        "hex": "#E8E6E0", "look": "vita", "blends": VITA_BLENDS, "white": VITA_WHITE, "grouts": GROUTS, "grout_default": "white",
+                        "custom_usd_sqft": 50.0, "lead": "ships in 1 to 3 business days",
+                        "vendor": "a tile setter; Vita porcelain mosaic from Modwalls (online)",
+                        "url": "https://modwalls.com/collections/vita-porcelain-mosaic-tile"},
+        # The same blends at 4 in: Modwalls' Element glossy porcelain 4 x 4, which its Vita pages say coordinates with
+        # Vita and sell in the same colours (the MCM page names Element Rice, Marigold and Honey Bee; whether Element
+        # has every colour of every blend, Teal and Sunset among them, was not read). There is no premixed 4 in
+        # sheet: the setter lays the colours out, spread evenly, with fewer coloured tiles than the 1 in blend
+        # (`density_drop`, in parts of the whole: 10 points fewer, never under half the blend's own share; a blend's
+        # `share_4in` overrides it), as the person asked on 13 December 2026. Element was 17.95 USD a tile listing on the same pages, taken to be per sq
+        # ft like Vita. Installed: 10% over, and a setter at about 20 USD per sq ft (4 in sets faster than mosaic).
+        "element_4in": {"label": "Glossy 4 in porcelain tile, white with a blend of colours (Modwalls Element)", "usd_sqft": 40.0, "v": "estimate", "new": True,
+                        "hex": "#E8E6E0", "look": "vita", "blends": VITA_BLENDS, "white": VITA_WHITE, "inches": 4, "grouts": GROUTS, "grout_default": "charcoal", "density_drop": 0.10,
+                        "lead": "ships in 1 to 3 business days if each colour is stocked",
+                        "vendor": "a tile setter; Element porcelain 4x4 gloss from Modwalls (online)",
+                        "url": "https://modwalls.com/collections/vita-porcelain-mosaic-tile/products/vita-mosaic-porcelain-tile-mcm-blend-gloss"},
         "paint": {"label": "Painted wall for now", "usd_sqft": 0.0, "v": "estimate", "hex": "#F3F0E8", "vendor": "none", "url": ""},
     },
     "floor": {
@@ -1364,12 +1536,28 @@ def _line(ref, desc, qty, unit, price, vendor, url, v, group):
             "extended": round(qty * price, 2)}
 
 
+def splash_over_range(c: Config, boxes: list[dict]) -> list[float]:
+    """The tile over the range: across the gap between the wall cabinets either side of the hood, from the
+    top of the backsplash up to the hood's underside, as the person asked on 18 December 2026.
+    [y0, y1, z0, z1] in inches on the long wall; empty if there is no hood."""
+    hood = next((b for b in boxes if b["id"] == "hood"), None)
+    if hood is None:
+        return []
+    z0 = c.base_h + c.counter_t + c.upper_gap
+    ups = [b for b in boxes if b["kind"] == "upper" and b["face"] == "E" and b["z"] <= z0 + 0.5]
+    y0 = max([b["y"] + b["dy"] for b in ups if b["y"] + b["dy"] <= hood["y"] + 0.5], default=hood["y"])
+    y1 = min([b["y"] for b in ups if b["y"] >= hood["y"] + hood["dy"] - 0.5], default=hood["y"] + hood["dy"])
+    return [y0, y1, z0, hood["z"]] if hood["z"] > z0 else []
+
+
 def quantities(c: Config, boxes: list[dict]) -> dict:
     tops = [b for b in boxes if b["kind"] == "counter"]
     counter_sqft = sum(b["dx"] * b["dy"] for b in tops) / 144.0
     range_y = CORNER + 24
     w1_run = (range_y) + ((CORNER + 24 + RANGE_W + 63) if c.fridge_at == "hall" else c.wall1_len - 4) - range_y - RANGE_W
     splash_in = w1_run + (c.wall2_len - c.counter_d) - c.window_w
+    over = splash_over_range(c, boxes)
+    over_sqft = (over[1] - over[0]) * (over[3] - over[2]) / 144.0 if over else 0.0
     fronts = 0
     for b in boxes:
         f = b["fronts"]
@@ -1381,7 +1569,7 @@ def quantities(c: Config, boxes: list[dict]) -> dict:
     frontage = sum((b["dy"] if b["dx"] <= c.counter_d + 0.01 and b["id"].startswith("top_w1") else b["dx"] if b["id"] == "top_w2" else b["dy"] if b["id"] == "isl_top" else 0) for b in tops)
     falls = [b for b in boxes if b["kind"] == "waterfall"]
     return {"waterfall_ends": len(falls), "waterfall_sqft": sum(b["dx"] * b["dz"] for b in falls) / 144.0,
-            "counter_sqft": counter_sqft, "backsplash_sqft": splash_in * c.upper_gap / 144.0,
+            "counter_sqft": counter_sqft, "backsplash_sqft": splash_in * c.upper_gap / 144.0 + over_sqft, "splash_hood": over,
             "fronts": fronts, "cab_run_lf": run_lf, "counter_frontage_in": frontage,
             "floor_order_sqft": c.floor_area_sqft * (1 + CATALOG["floor"][c.floor].get("waste", FLOOR_WASTE))}
 
@@ -1405,7 +1593,7 @@ def bom_lines(c: Config, q: dict) -> list[dict]:
         L.append(_line("waterfall_mitre", "Waterfall mitre and fabrication, per end", q["waterfall_ends"], "each", wf["usd_end"], wf["vendor"], wf["url"], wf["v"], "island_waterfall"))
     s = cat["backsplash"][c.backsplash]
     if s["usd_sqft"] > 0:
-        L.append(_line("backsplash", "Backsplash, installed: " + s["label"], q["backsplash_sqft"], "sq ft", s["usd_sqft"], s["vendor"], s["url"], s["v"], "backsplash"))
+        L.append(_line("backsplash", "Backsplash, installed: " + splash_label(c), q["backsplash_sqft"], "sq ft", splash_price(c), s["vendor"], s["url"], s["v"], "backsplash"))
     k = cat["sink"][c.sink]
     L.append(_line("sink", k["label"], 1, "each", k["usd"], k["vendor"], k["url"], k["v"], "sink"))
     f = cat["faucet"][c.faucet]
@@ -1451,8 +1639,8 @@ def quoted(c: Config, L: list[dict], q: dict) -> list[dict]:
             continue
         if l["ref"] == "backsplash" and c.backsplash in q["splash_tile"]:
             s = CATALOG["backsplash"][c.backsplash]
-            l = _line("backsplash", "Backsplash tile, set by the quote's tiler: " + s["label"], l["qty_per_unit"], "sq ft",
-                      max(0.0, s["usd_sqft"] - q["splash_labour_usd_sqft"]), s["vendor"].split(";")[-1].strip() if ";" in s["vendor"] else "a tile shop",
+            l = _line("backsplash", "Backsplash tile, set by the quote's tiler: " + splash_label(c), l["qty_per_unit"], "sq ft",
+                      max(0.0, splash_price(c) - q["splash_labour_usd_sqft"]), s["vendor"].split(";")[-1].strip() if ";" in s["vendor"] else "a tile shop",
                       s["url"], "estimate", "backsplash")
         out.append(l)
     return out
@@ -1968,6 +2156,13 @@ def build(config: Config | None = None) -> dict:
               "cab_install", "floor_removal", "managed_by", "pantry", "microwave_at", "fridge_at", "island_waterfall"):
         if getattr(c, g) not in CATALOG[g]:
             raise ValueError(f"{g}={getattr(c, g)!r} is not in CATALOG[{g!r}]: {sorted(CATALOG[g])}")
+    glazes = kiln_glazes(c)
+    if not 1 <= len(glazes) <= 4 or any(g not in KILN_GLAZES for g in glazes) or len(set(glazes)) < len(glazes):
+        raise ValueError(f"splash_kiln={c.splash_kiln!r}: 1 to 4 different keys of KILN_GLAZES")
+    if c.splash_grout and c.splash_grout not in GROUTS:
+        raise ValueError(f"splash_grout={c.splash_grout!r} is not in GROUTS: {sorted(GROUTS)}")
+    if c.splash_vita not in VITA_BLENDS:
+        raise ValueError(f"splash_vita={c.splash_vita!r} is not in VITA_BLENDS: {sorted(VITA_BLENDS)}")
     if c.knife_strip == "fridge_panel" and c.fridge_at != "hall":
         raise ValueError("knife_strip='fridge_panel' needs the refrigerator housing at the hall end")
     if c.microwave_at == "island" and c.island_len <= 0:

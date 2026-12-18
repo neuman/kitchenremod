@@ -50,8 +50,28 @@ function recorded() {
   return { fridge_at: r.fridge_at, pantry: r.pantry, island_len: r.island_len, island_top_d: r.island_top_d,
     island_aisle: r.island_aisle, prep_sink: r.prep_sink, island_waterfall: r.island_waterfall, microwave_at: r.microwave_at,
     cab_line: r.cab_line, lower_color: r.lower_color, upper_color: r.upper_color, handles: r.handles,
-    cab_install: r.cab_install, counter: r.counter, backsplash: r.backsplash, sink: r.sink, faucet: r.faucet, hood: r.hood, knife_strip: r.knife_strip,
+    cab_install: r.cab_install, counter: r.counter, backsplash: r.backsplash, splash_kiln: r.splash_kiln, splash_vita: r.splash_vita, splash_grout: r.splash_grout,
+    sink: r.sink, faucet: r.faucet, hood: r.hood, knife_strip: r.knife_strip,
     floor: r.floor, floor_removal: r.floor_removal, managed_by: r.managed_by };
+}
+// the Kiln wedge's glazes and the Vita blend matter only when that backsplash is the one chosen
+const SPLASH_OF = { splash_kiln: ["kiln_wedge"], splash_vita: ["vita_mosaic", "element_4in"], splash_grout: ["vita_mosaic", "element_4in"] };
+// a Vita backsplash's grout: the one chosen, or the tile's own; and its price, a blend of our own at 1 in being a custom mix (model: splash_grout(), splash_price())
+const splashGrout = (s) => s.splash_grout || T.catalog.backsplash[s.backsplash].grout_default || "white";
+function splashPrice(s) {
+  const o = T.catalog.backsplash[s.backsplash];
+  return o.custom_usd_sqft && o.blends[s.splash_vita].custom ? o.custom_usd_sqft : o.usd_sqft;
+}
+const kilnGlazes = (s) => (s.splash_kiln || "").split(",").map((g) => g.trim()).filter(Boolean);
+// the backsplash as the bill names it (model/kitchen.py, splash_label())
+function splashLabel(s) {
+  const o = T.catalog.backsplash[s.backsplash];
+  if (s.backsplash === "kiln_wedge") {
+    const n = kilnGlazes(s).map((g) => o.glazes[g].name);
+    return o.label + ": " + (n.length === 1 ? n[0] : n.slice(0, -1).join(", ") + " and " + n.at(-1));
+  }
+  if (o.blends) return o.label + ": " + o.blends[s.splash_vita].name + " blend, " + o.grouts[splashGrout(s)].name.toLowerCase() + " grout";
+  return o.label;
 }
 function normalise(s) {
   // keep a selection inside what the model offers
@@ -59,6 +79,10 @@ function normalise(s) {
   // a choice saved in this browser whose option the catalog no longer offers goes back to the recorded one
   for (const k of ["cab_install", "counter", "backsplash", "sink", "faucet", "hood", "knife_strip", "floor", "floor_removal", "managed_by", "island_waterfall"])
     if (!T.catalog[k][s[k]]) s[k] = T.recorded[k];
+  { const k = T.catalog.backsplash.kiln_wedge, g = [...new Set(kilnGlazes(s).filter((x) => k && k.glazes[x]))].slice(0, k ? k.max_glazes : 4);
+    s.splash_kiln = g.length ? g.join(",") : T.recorded.splash_kiln; }
+  if (!(T.catalog.backsplash.vita_mosaic && T.catalog.backsplash.vita_mosaic.blends[s.splash_vita])) s.splash_vita = T.recorded.splash_vita;
+  if (s.splash_grout && !(T.catalog.backsplash.vita_mosaic && T.catalog.backsplash.vita_mosaic.grouts[s.splash_grout])) s.splash_grout = "";
   if (s.fridge_at === "alcove" && s.knife_strip === "fridge_panel") s.knife_strip = "backsplash";     // no housing to hang it on
   if (s.fridge_at === "alcove") { s.pantry = "open"; if (s.microwave_at === "pantry") s.microwave_at = "counter"; }
   const line = T.catalog.cab_line[s.cab_line];
@@ -71,14 +95,14 @@ function normalise(s) {
 const waterfallEnds = (s) => (s.island_len ? { none: [], south: ["south"], both: ["north", "south"] }[s.island_waterfall] || [] : []);
 const keyOf = (s) => [s.fridge_at, s.pantry, s.island_len, s.island_top_d, s.island_aisle, s.prep_sink ? 1 : 0, s.microwave_at].join("|");
 const layoutOf = (s) => T.layouts[keyOf(s)];
-const isRecorded = (s) => Object.entries(recorded()).every(([k, v]) => s[k] === v);
+const isRecorded = (s) => Object.entries(recorded()).every(([k, v]) => s[k] === v || (SPLASH_OF[k] && !SPLASH_OF[k].includes(s.backsplash)));
 
 // ---------------------------------------------------------------- money
 function bill(s) {
   const L = layoutOf(s), cat = T.catalog, m = T.money;
   let lines = [];
-  const add = (group, qty, label) => {
-    const o = cat[group][s[group]], price = o[PRICE_KEY[group]];
+  const add = (group, qty, label, price0) => {
+    const o = cat[group][s[group]], price = price0 ?? o[PRICE_KEY[group]];
     const ext = Math.round(qty * price * 100) / 100;
     if (ext > 0) lines.push({ group, ref: group === "cab_line" ? "cabinets" : group, label: label || o.label, qty, unit: UNIT[group], price, ext, vendor: o.vendor, url: o.url, basis: o.v });
   };
@@ -93,7 +117,7 @@ function bill(s) {
     lines.push({ group: "island_waterfall", ref: "waterfall_slab", label: "Island waterfall ends, installed: " + t.label, qty, unit: "sq ft", price: t.usd_sqft, ext: Math.round(qty * t.usd_sqft * 100) / 100, vendor: t.vendor, url: t.url, basis: t.v });
     lines.push({ group: "island_waterfall", ref: "waterfall_mitre", label: "Waterfall mitre and fabrication, per end", qty: ends, unit: "each", price: wf.usd_end, ext: ends * wf.usd_end, vendor: wf.vendor, url: wf.url, basis: wf.v });
   }
-  add("backsplash", L.qty.backsplash, "Backsplash, installed: " + cat.backsplash[s.backsplash].label);
+  add("backsplash", L.qty.backsplash, "Backsplash, installed: " + splashLabel(s), splashPrice(s));
   add("sink", 1); add("faucet", 1); add("hood", 1, "Vent hood: " + cat.hood[s.hood].label); add("knife_strip", 1, "Magnetic knife strip: " + cat.knife_strip[s.knife_strip].label.toLowerCase());
   for (const [ref, label, ext, vendor, url, basis] of L.fixed) if (!ref.startsWith("floor") && ref !== "baseboard") lines.push({ group: "work", ref, label, ext, vendor, url, basis });
   const fl = cat.floor[s.floor];
@@ -122,8 +146,8 @@ function quoted(s, lines, q) {
   for (const l of lines) {
     if (q.covers.includes(l.ref) || (l.ref === "counter" && q.covers_counter.includes(s.counter))) continue;
     if (l.ref === "backsplash" && q.splash_tile.includes(s.backsplash)) {
-      const o = T.catalog.backsplash[s.backsplash], price = Math.max(0, o.usd_sqft - q.splash_labour_usd_sqft);
-      out.push({ ...l, label: "Backsplash tile, set by the quote's tiler: " + o.label, price, ext: Math.round(l.qty * price * 100) / 100,
+      const o = T.catalog.backsplash[s.backsplash], price = Math.max(0, splashPrice(s) - q.splash_labour_usd_sqft);
+      out.push({ ...l, label: "Backsplash tile, set by the quote's tiler: " + splashLabel(s), price, ext: Math.round(l.qty * price * 100) / 100,
         vendor: o.vendor.includes(";") ? o.vendor.split(";").at(-1).trim() : "a tile shop", url: o.url, basis: "estimate" });
       continue;
     }
@@ -412,28 +436,261 @@ function talaveraTile(g, x, y, s, r) {
   g.fillStyle = gl; g.fillRect(-u, -u, s, s);                // the glaze pools toward one edge
   g.restore();
 }
-function talaveraMat(sparse) {
-  // every tile painted, every other tile painted ("half": a checkerboard with white), or a white field with a painted tile here and there, never two side by side
-  const m = cached("talavera:" + sparse, () => {
-    const n = sparse ? 12 : 10, px = 2040 / n, r = rng(sparse ? 31 : 17), cells = [];
+// A field of square tiles, `inches` on a side, some of them patterned: every tile ("full"), every other tile
+// ("half": a checkerboard with the plain field), one here and there ("sparse"), never two side by side, or
+// every fourth tile of one course ("stripe": the course whose bottom is `z0` in above the floor, all else plain).
+// `paint(g, x, y, s, r, i, j)` draws one patterned tile; `plain` is the field's colour; a matte tile has no glaze.
+function patternMat(name, sparse, { paint, inches, plain, grout, matte, seeds, density = 0.2, z0 = 0 }) {
+  const m = cached(name + ":" + sparse + ":" + z0, () => {
+    const n = sparse === true || sparse === "stripe" ? 12 : 10, px = 2040 / n, r = rng(seeds[sparse === true ? 0 : 1]), cells = [];
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const near = [[i - 1, j], [i, j - 1], [i - 1, j - 1], [i + 1, j - 1]].some(([a, b]) => cells[((b + n) % n) * n + ((a + n) % n)] === true);
-      cells.push(!sparse || (sparse === "half" ? (i + j) % 2 === 0 : r() < 0.2 && !near && !(j === n - 1 && cells[i]) && !(i === n - 1 && cells[j * n])));
+      cells.push(!sparse || (sparse === "stripe" ? j === n - 1 && i % 4 === 3 : sparse === "half" ? (i + j) % 2 === 0 : r() < density && !near && !(j === n - 1 && cells[i]) && !(i === n - 1 && cells[j * n])));
     }
     const color = canvasTex(2040, 2040, (g) => {
-      g.fillStyle = "#e9e5db"; g.fillRect(0, 0, 2040, 2040);
+      g.fillStyle = grout; g.fillRect(0, 0, 2040, 2040);
       cells.forEach((painted, k) => {
-        const x = (k % n) * px + 2.5, y = Math.floor(k / n) * px + 2.5, s = px - 5;
-        if (painted) talaveraTile(g, x, y, s, r);
-        else { g.fillStyle = shade("#F4F2EC", 0.965 + r() * 0.04); g.beginPath(); g.roundRect(x, y, s, s, s * 0.035); g.fill(); }
+        const i = k % n, j = Math.floor(k / n), x = i * px + 2.5, y = j * px + 2.5, sz = px - 5;
+        if (painted) paint(g, x, y, sz, r, i, j);
+        else { g.fillStyle = shade(plain, 0.965 + r() * 0.04); g.beginPath(); g.roundRect(x, y, sz, sz, sz * 0.035); g.fill(); }
       });
     });
     const bump = canvasTex(1020, 1020, (g) => { g.fillStyle = "#404040"; g.fillRect(0, 0, 1020, 1020); g.fillStyle = "#d0d0d0"; for (let k = 0; k < n * n; k++) { g.beginPath(); g.roundRect((k % n) * px / 2 + 1.5, Math.floor(k / n) * px / 2 + 1.5, px / 2 - 3, px / 2 - 3, 3); g.fill(); } }, { srgb: false });
-    for (const t of [color, bump]) t.repeat.set(1 / (n * 4), 1 / (n * 4));
+    // v is height in inches; the canvas's bottom row (the texture is flipped) starts at z0
+    for (const t of [color, bump]) { t.repeat.set(1 / (n * inches), 1 / (n * inches)); t.offset.set(0, -z0 / (n * inches)); }
     return { color, bump };
   });
-  const mm = new THREE.MeshPhysicalMaterial({ map: m.color, bumpMap: m.bump, bumpScale: 0.5, roughness: 0.16, clearcoat: 0.6, clearcoatRoughness: 0.06 });
+  const mm = matte ? new THREE.MeshPhysicalMaterial({ map: m.color, bumpMap: m.bump, bumpScale: 0.5, roughness: 0.62 })
+    : new THREE.MeshPhysicalMaterial({ map: m.color, bumpMap: m.bump, bumpScale: 0.5, roughness: 0.16, clearcoat: 0.6, clearcoatRoughness: 0.06 });
   mm.userData.world = true; return mm;
+}
+function talaveraMat(sparse) {
+  return patternMat("talavera", sparse, { paint: talaveraTile, inches: 4, plain: "#F4F2EC", grout: "#e9e5db", seeds: [31, 17] });
+}
+// Edward Martin's Merrick 8x8 matte porcelain in Color Mix: nine designs, one to a tile (stripes, colour blocks
+// and chevrons in charcoal, olive, sky blue, ochre and brick on cream), drawn from the maker's photograph of
+// the nine side by side. Each is laid out on a 640 unit square, the photograph's tile, top-left origin.
+const MER = { cream: "#DCD5C4", char: "#545350", olive: "#8D8E6F", oliveDk: "#737757", sky: "#9DC0C7", teal: "#7A9DA6",
+  ochre: "#E5B26A", brick: "#C35F4B", orange: "#CD6B4E", salmon: "#E08066", red: "#A6463A" };
+const MERRICK = [
+  // 1: vertical stripes, charcoal, olive and sky blue
+  { rects: [[0, 0, 38, 640, "char"], [80, 0, 243, 640, "char"], [243, 0, 345, 640, "olive"], [435, 0, 484, 640, "char"], [484, 0, 640, 640, "sky"]] },
+  // 2: an ochre block over a charcoal band, a brick bar under it
+  { rects: [[250, 0, 640, 218, "ochre"], [0, 218, 640, 395, "char"], [0, 395, 392, 507, "brick"]] },
+  // 3: brick and orange blocks over charcoal chevrons
+  { rects: [[133, 0, 313, 218, "brick"], [477, 0, 640, 218, "orange"]], clip: [0, 218, 640, 640],
+    vees: [["v", 224, 370], ["v", 224, 547], ["vl", 224, 728], ["vr", 224, 906]] },
+  // 4: salmon, brick and olive blocks stepping down to charcoal ones
+  { rects: [[0, 0, 110, 296, "salmon"], [211, 0, 331, 296, "brick"], [428, 0, 640, 296, "olive"], [211, 296, 428, 467, "char"], [0, 467, 211, 640, "char"]] },
+  // 5: a charcoal square over an ochre field
+  { rects: [[0, 0, 259, 276, "char"], [0, 276, 640, 640, "ochre"]] },
+  // 6: orange and charcoal bands, an olive block
+  { rects: [[0, 0, 155, 640, "orange"], [192, 0, 321, 640, "char"], [321, 0, 640, 320, "oliveDk"]] },
+  // 7: an ochre band beside diagonal charcoal stripes
+  { rects: [[0, 0, 147, 640, "ochre"]], clip: [147, 0, 640, 640], diag: { x0: 278, step: 177 } },
+  // 8: chevrons beside a teal and a brick band
+  { rects: [[445, 0, 551, 640, "teal"], [604, 0, 640, 640, "brick"]], clip: [0, 0, 445, 640],
+    vees: [["v", 358, 65], ["v", 358, 240], ["v", 358, 415], ["v", 358, 590], ["v", 358, 765]] },
+  // 9: chevrons pointing left, two red blocks
+  { rects: [[419, 133, 640, 313, "red"], [419, 477, 640, 640, "brick"]], clip: [0, 0, 419, 640],
+    vees: [["<", -83, 247], ["<", 94, 247], ["<", 271, 247]] },
+];
+// Merrick's plain colours that go with the Color Mix: Acoustic Amber, New-Age Terracotta, Ska Blue and Folk Green.
+// Their pages could not be read; these are the Color Mix's own ochre, terracotta, blue and green, taken to be the same glazes.
+const MERRICK_SOLIDS = [{ solid: "#E2AE62" }, { solid: "#C8654A" }, { solid: "#8FB6C4" }, { solid: "#86896A" }];
+function merrickTile(g, x, y, s, r, i, j) {
+  // a design unlike the tiles left of and above it, turned a quarter turn at random as a setter would lay them;
+  // with merrickTile.solids set, two in five are one of the plain colours instead
+  const picks = merrickTile.picks || (merrickTile.picks = new Map()), solids = merrickTile.solids || [];
+  const pick = () => solids.length && r() < 0.4 ? MERRICK.length + Math.floor(r() * solids.length) : Math.floor(r() * MERRICK.length);
+  let d; do d = pick(); while (d === picks.get((i - 1) + "," + j) || d === picks.get(i + "," + (j - 1)) || d === picks.get((i - 4) + "," + j));
+  picks.set(i + "," + j, d);
+  if (d >= MERRICK.length) {
+    g.save(); g.fillStyle = shade(solids[d - MERRICK.length].solid, 0.97 + r() * 0.05); g.beginPath(); g.roundRect(x, y, s, s, s * 0.02); g.fill(); g.restore(); return;
+  }
+  const t = MERRICK[d], k = s / 640, BIG = 2000;
+  g.save(); g.beginPath(); g.roundRect(x, y, s, s, s * 0.02); g.clip();
+  g.translate(x + s / 2, y + s / 2); g.rotate(Math.floor(r() * 4) * Math.PI / 2); g.translate(-s / 2, -s / 2); g.scale(k, k);
+  g.fillStyle = MER.cream; g.fillRect(0, 0, 640, 640);
+  for (const [x0, y0, x1, y1, c] of t.rects) { g.fillStyle = MER[c]; g.fillRect(x0, y0, x1 - x0, y1 - y0); }
+  if (t.vees || t.diag) {
+    g.save(); const [cx0, cy0, cx1, cy1] = t.clip; g.beginPath(); g.rect(cx0, cy0, cx1 - cx0, cy1 - cy0); g.clip();
+    g.strokeStyle = MER.char; g.lineWidth = 37; g.lineCap = "butt"; g.lineJoin = "miter";
+    for (const [kind, c, a] of t.vees || []) {
+      g.beginPath();
+      if (kind === "<") { g.moveTo(c + BIG, a - BIG); g.lineTo(c, a); g.lineTo(c + BIG, a + BIG); }
+      else { if (kind !== "vr") g.moveTo(c - BIG, a - BIG); if (kind === "vr") g.moveTo(c, a); g.lineTo(c, a); if (kind !== "vl") g.lineTo(c + BIG, a - BIG); }
+      g.stroke();
+    }
+    if (t.diag) for (let x0 = t.diag.x0 - 6 * t.diag.step; x0 < 640; x0 += t.diag.step) { g.beginPath(); g.moveTo(x0, 0); g.lineTo(x0 + BIG, BIG); g.stroke(); }
+    g.restore();
+  }
+  const gl = g.createLinearGradient(0, 0, 640, 640); gl.addColorStop(0, "rgba(255,255,255,0.05)"); gl.addColorStop(1, "rgba(0,0,20,0.05)");
+  g.fillStyle = gl; g.fillRect(0, 0, 640, 640);
+  g.restore();
+}
+function merrickMat(sparse, withSolids = false, z0 = 0) {
+  // with the plain colours mixed in, a few more tiles in the white field carry colour: about 3 in 10, not 2
+  merrickTile.picks = new Map(); merrickTile.solids = withSolids ? MERRICK_SOLIDS : [];
+  return patternMat(withSolids ? "merrick+solids" : "merrick", sparse, { paint: merrickTile, inches: 8, plain: "#EEEAE0", grout: "#e4e0d6", matte: true,
+    seeds: withSolids ? [47, 29] : [43, 29], density: withSolids ? 0.3 : 0.2, z0 });
+}
+// A rounded polygon: pts [[x, y], ...], rad the corner radius at each point.
+function roundPoly(g, pts, rad) {
+  const n = pts.length, a = pts[n - 1], b = pts[0];
+  g.beginPath(); g.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; g.arcTo(p[0], p[1], q[0], q[1], rad[i]); }
+  g.closePath();
+}
+// Modwalls' Kiln ceramic wedge, 4 in across the wide end and 6 in tall, with a 3/16 in joint: laid point up and
+// point down by turns in level rows, every row the same, so the round tip of one wedge sits on the wide end of the
+// one below and the grout opens into a small diamond where four corners meet (the maker's photographs). Each wedge
+// is one of the chosen glazes at random, never the glaze of the wedge beside it if there is another to take, nor
+// with three or more glazes the one under it. The pattern repeats every 24 wedges and 6 rows; rows start at z0.
+function kilnWedgeMat(hexes, z0 = 36) {
+  const m = cached("kiln:" + hexes.join(",") + ":" + z0, () => {
+    const J = 3 / 16, ROW = 6 + J, STEP = 2 + J / Math.cos(Math.atan2(2, 6)), NX = 24, NY = 6, PX = 32;
+    const W = NX * STEP, H = NY * ROW, r = rng(53 + 7 * hexes.length), picks = [];
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const left = i ? picks[j * NX + i - 1] : null, under = j ? picks[(j - 1) * NX + i] : null;
+      let k, tries = 0;
+      do k = Math.floor(r() * hexes.length); while (hexes.length > 1 && tries++ < 30 && (k === left || (hexes.length > 2 && k === under) || (i === NX - 1 && k === picks[j * NX])));
+      picks.push(k);
+    }
+    const tiles = picks.map((k, n) => {
+      const i = n % NX, j = Math.floor(n / NX), cx = i * STEP + 1, y0 = j * ROW + J / 2, y1 = y0 + 6, up = i % 2 === 0;
+      // up: the narrow end at the top of the canvas, which is up on the wall
+      const pts = up ? [[cx, y0], [cx + 2, y1], [cx - 2, y1]] : [[cx, y1], [cx - 2, y0], [cx + 2, y0]];
+      return { pts, rad: [0.55, 0.3, 0.3], hex: hexes[k], tone: 0.95 + r() * 0.07 };
+    });
+    const paint = (g, bump) => {
+      g.scale(PX, PX);
+      g.fillStyle = bump ? "#404040" : "#d6d2c8"; g.fillRect(0, 0, W, H);
+      for (const t of tiles) for (const dx of [-W, 0, W]) {
+        const pts = t.pts.map(([x, y]) => [x + dx, y]);
+        if (Math.max(...pts.map((p) => p[0])) < 0 || Math.min(...pts.map((p) => p[0])) > W) continue;
+        roundPoly(g, pts, t.rad);
+        if (bump) { g.fillStyle = "#d0d0d0"; g.fill(); continue; }
+        g.fillStyle = shade(t.hex, t.tone); g.fill();
+        // a hand-dipped glaze pools thinner and darker at the edges
+        g.save(); g.clip(); g.strokeStyle = shade(t.hex, 0.82); g.globalAlpha = 0.45; g.lineWidth = 0.22; g.stroke(); g.restore();
+      }
+    };
+    const color = canvasTex(Math.round(W * PX), Math.round(H * PX), (g) => paint(g, false));
+    const bump = canvasTex(Math.round(W * PX / 2), Math.round(H * PX / 2), (g) => { g.scale(0.5, 0.5); paint(g, true); }, { srgb: false });
+    for (const t of [color, bump]) { t.repeat.set(1 / W, 1 / H); t.offset.set(0, -z0 / H); }
+    return { color, bump };
+  });
+  const mm = new THREE.MeshPhysicalMaterial({ map: m.color, bumpMap: m.bump, bumpScale: 0.6, roughness: 0.15, clearcoat: 0.7, clearcoatRoughness: 0.05 });
+  mm.userData.world = true; return mm;
+}
+// Modwalls' Vita glossy porcelain mosaic, 15/16 in tiles on a 1 in grid: a white field with the blend's
+// coloured tiles among it at random, `share` of them coloured, on the blend's own white (`field`) if it has one. The pattern repeats every 36 in.
+// The 4 in variant (Element 4 x 4) is the same blend on a 4 in grid in charcoal grout, with fewer coloured tiles
+// (the catalog's `density_drop`, never under half the blend's share, or the blend's own `share_4in`), spread
+// evenly along the wall as a setter lays them (spreadBand); it repeats every 16 ft.
+const blendShare = (o, b) => (o.density_drop ? b.share_4in ?? Math.max(b.share - o.density_drop, b.share / 2) : b.share);
+// The 4 in tiles are laid out by the setter, not mixed on a sheet: the coloured ones spread evenly over the wall
+// (each placed as far as it can be from those already placed, best of several tries, the pattern wrapping at its
+// edges as the texture does), the colours in equal numbers, each tile taking the colour whose nearest twin is
+// farthest away.
+function spreadCells(blend, n, seed) {
+  // a square that wraps both ways: for the blend pictures
+  const r = rng(seed), out = new Array(n * n).fill(null), count = Math.round(blend.share * n * n), placed = [];
+  const d2 = (a, b) => { let dx = Math.abs(a % n - b % n), dy = Math.abs(Math.floor(a / n) - Math.floor(b / n)); dx = Math.min(dx, n - dx); dy = Math.min(dy, n - dy); return dx * dx + dy * dy; };
+  for (let c = 0; c < count; c++) {
+    let best = -1, bestD = -1;
+    for (let t = 0; t < 24; t++) { const k = Math.floor(r() * n * n); if (placed.includes(k)) continue; const d = nearest(k, placed, d2); if (d > bestD) { bestD = d; best = k; } }
+    if (best >= 0) placed.push(best);
+  }
+  return colourise(blend, placed, d2, r, out);
+}
+// The wall itself: a band `rows` tiles high and `nc` long that wraps along its length, row 0 at the counter;
+// `usable(x, y)` says which cells are tiled and whole (higher rows only over the range). The coloured tiles are
+// laid as a setter walks the wall: the tiled cells, counted column by column, are cut into as many equal slots as
+// there are coloured tiles, and each goes in its own slot, in the cell farthest from those already laid. So no
+// stretch of wall has more colour than another, and none is bare.
+function spreadBand(blend, nc, rows, seed, usable = () => true) {
+  const r = rng(seed), out = new Array(nc * rows).fill(null), cum = [0];
+  const cells = []; for (let x = 0; x < nc; x++) { const col = []; for (let y = 0; y < rows; y++) if (usable(x, y)) col.push(y * nc + x); cells.push(col); cum.push(cum[x] + col.length); }
+  const total = cum[nc], count = Math.round(blend.share * total), step = total / count, placed = [];
+  const d2 = (a, b) => { let dx = Math.abs(a % nc - b % nc); dx = Math.min(dx, nc - dx); const dy = Math.floor(a / nc) - Math.floor(b / nc); return dx * dx + dy * dy * 1.2; };
+  const colAt = (pos) => { pos = ((pos % total) + total) % total; let x = 0; while (cum[x + 1] <= pos) x++; return x; };
+  const start = r() * step;
+  for (let c = 0; c < count; c++) {
+    const a = colAt(start + c * step), b = colAt(start + (c + 1) * step - 1e-6), cand = [];
+    for (let x = a; ; x = (x + 1) % nc) { cand.push(...cells[x]); if (x === b) break; }
+    let best = -1, bestD = -1;
+    for (const k of cand) { if (placed.includes(k)) continue; const d = nearest(k, placed, d2) + r() * 0.8; if (d > bestD) { bestD = d; best = k; } }
+    if (best >= 0) placed.push(best);
+  }
+  return colourise(blend, placed, d2, r, out);
+}
+const nearest = (k, list, d2) => list.reduce((m, q) => Math.min(m, d2(k, q)), Infinity);
+// the colours in equal numbers, each tile taking the colour whose nearest twin is farthest away
+function colourise(blend, placed, d2, r, out) {
+  const left = blend.mix.map(() => Math.ceil(placed.length / blend.mix.length)), byColour = blend.mix.map(() => []);
+  for (const k of placed) {
+    let pick = -1, pickD = -1;
+    blend.mix.forEach((_, i) => { if (!left[i]) return; const d = nearest(k, byColour[i], d2) + r() * 0.5; if (d > pickD) { pickD = d; pick = i; } });
+    left[pick]--; byColour[pick].push(k); out[k] = blend.mix[pick];
+  }
+  return out;
+}
+function vitaCells(blend, n, seed) {
+  const r = rng(seed), out = [];
+  for (let k = 0; k < n * n; k++) out.push(r() < blend.share ? blend.mix[Math.floor(r() * blend.mix.length)] : null);
+  return out;
+}
+function vitaMat(key, blend, o, grout, z0 = 36, over = null) {
+  const inches = o.inches || 1, share = blendShare(o, blend), big = inches > 1;
+  // the whole tile columns of the panel over the range, which is tiled up to the hood (rows 4 to 6)
+  const oc = big && over && over.length ? [Math.ceil(over[0] / inches), Math.floor(over[1] / inches) - 1, Math.floor((over[3] - z0) / inches)] : null;
+  const m = cached("vita:" + key + ":" + inches + ":" + grout + ":" + share + ":" + oc, () => {
+    // 1 in: 36 tiles a side, random as Modwalls mixes its sheets. 4 in: a band 48 tiles (16 ft) long and 8 high
+    // from the counter up, coloured only in the four full rows (the 2 in cut row under the uppers is white) and,
+    // over the range, in the whole rows up to the hood; laid out by spreadBand. The joint is 1/16 in at 1 in and 1/8 in at 4 in.
+    const NC = big ? 48 : 36, NR = big ? 8 : 36, PX = big ? 64 : 48, joint = (big ? 1 / 8 : 1 / 16) / inches * PX, round = PX * (big ? 0.04 : 0.08);
+    let cells;
+    if (big) {
+      const band = spreadBand({ ...blend, share }, NC, 7, 71, (x, y) => y < 4 || (oc && x >= oc[0] && x <= oc[1] && y < oc[2]));
+      cells = new Array(NC * NR).fill(null);
+      band.forEach((c, k) => { const row = Math.floor(k / NC); cells[(NR - 1 - row) * NC + (k % NC)] = c; });   // canvas rows run top down
+    } else cells = vitaCells({ ...blend, share }, NC, 71);
+    const r = rng(19);
+    const color = canvasTex(NC * PX, NR * PX, (g) => {
+      g.fillStyle = grout; g.fillRect(0, 0, NC * PX, NR * PX);
+      cells.forEach((c, k) => {
+        const x = (k % NC) * PX + joint / 2, y = Math.floor(k / NC) * PX + joint / 2, sz = PX - joint, hex = c || blend.field || o.white;
+        g.fillStyle = shade(hex, 0.97 + r() * 0.04); g.beginPath(); g.roundRect(x, y, sz, sz, round); g.fill();
+        // a glazed square is a touch darker at its rolled edge
+        if (big) { g.save(); g.clip(); g.strokeStyle = shade(hex, 0.86); g.globalAlpha = 0.35; g.lineWidth = PX * 0.05; g.stroke(); g.restore(); }
+      });
+    });
+    const B = PX / 2, bj = joint / 2;
+    const bump = canvasTex(NC * B, NR * B, (g) => { g.fillStyle = "#404040"; g.fillRect(0, 0, NC * B, NR * B); g.fillStyle = "#d0d0d0"; for (let k = 0; k < NC * NR; k++) { g.beginPath(); g.roundRect((k % NC) * B + bj / 2, Math.floor(k / NC) * B + bj / 2, B - bj, B - bj, round / 2); g.fill(); } }, { srgb: false });
+    for (const t of [color, bump]) { t.repeat.set(1 / (NC * inches), 1 / (NR * inches)); if (big) t.offset.set(0, -z0 / (NR * inches)); }
+    // the sink wall's tile starts halfway along the band, so the two walls do not mirror each other from the corner
+    const half = [color, bump].map((t) => { const c = t.clone(); c.offset.x += 0.5; c.needsUpdate = true; return c; });
+    return { color, bump, half };
+  });
+  const mat = (color, bump) => { const mm = new THREE.MeshPhysicalMaterial({ map: color, bumpMap: bump, bumpScale: 0.5, roughness: 0.12, clearcoat: 0.7, clearcoatRoughness: 0.05 }); mm.userData.world = true; return mm; };
+  const mm = mat(m.color, m.bump);
+  if (big) mm.userData.otherWall = () => mat(m.half[0], m.half[1]);
+  return mm;
+}
+// a small picture of a Vita blend for its button: 8 x 8 tiles
+const vitaThumbs = new Map();
+function vitaThumb(key, blend, o, grout) {
+  const big = (o.inches || 1) > 1, id = key + (big ? ":4" : "") + ":" + grout;
+  if (!vitaThumbs.has(id)) {
+    const c = document.createElement("canvas"), N = big ? 5 : 8, P = big ? 10 : 6, j = big ? 1.5 : 1; c.width = c.height = N * P; const g = c.getContext("2d");
+    g.fillStyle = grout; g.fillRect(0, 0, N * P, N * P);
+    // a blend with few coloured tiles still shows some in so small a sample
+    (big ? spreadCells : vitaCells)({ ...blend, share: Math.max(blendShare(o, blend), 0.12) }, N, 5).forEach((col, k) => { g.fillStyle = col || blend.field || o.white; g.fillRect((k % N) * P + j / 2, Math.floor(k / N) * P + j / 2, P - j, P - j); });
+    vitaThumbs.set(id, c.toDataURL());
+  }
+  return vitaThumbs.get(id);
 }
 function woodMat(hex) {
   const t = cached("wood:" + hex, () => {
@@ -1273,11 +1530,16 @@ function rebuild() {
   // backsplash and the light strips under the uppers
   const w1End = s.fridge_at === "hall" ? 153 : 189;
   if (splash.usd_sqft > 0) {
-    const sm = s.backsplash === "quartz_slab" ? mats.counter : splash.look === "talavera" ? talaveraMat(false) : splash.look === "talavera_half" ? talaveraMat("half") : splash.look === "talavera_sparse" ? talaveraMat(true) : tileMat(splash.hex);
+    const sm = s.backsplash === "quartz_slab" ? mats.counter : splash.look === "talavera" ? talaveraMat(false) : splash.look === "talavera_half" ? talaveraMat("half") : splash.look === "talavera_sparse" ? talaveraMat(true) : splash.look === "merrick" ? merrickMat(false) : splash.look === "merrick_half" ? merrickMat("half") : splash.look === "merrick_sparse" ? merrickMat(true) : splash.look === "merrick_sparse_solids" ? merrickMat(true, true) : splash.look === "merrick_stripe" ? merrickMat("stripe", false, splash.stripe_z0 || 41.5)
+      : splash.look === "kiln_wedge" ? kilnWedgeMat(kilnGlazes(s).map((g) => splash.glazes[g].hex))
+      : splash.look === "vita" ? vitaMat(s.splash_vita, splash.blends[s.splash_vita], splash, splash.grouts[splashGrout(s)].hex, 36, L.splash_hood) : tileMat(splash.hex);
     box(root, 0, 0, 36, 0.35, w1End, 18, sm, { cast: false });
+    // over the range the tile goes on up to the hood, between the wall cabinets either side (model: splash_over_range())
+    const sh = L.splash_hood; if (sh && sh.length) box(root, 0, sh[0], sh[2], 0.35, sh[1] - sh[0], sh[3] - sh[2], sm, { cast: false });
+    const sm2 = sm.userData.otherWall ? sm.userData.otherWall() : sm;      // a laid-out pattern starts elsewhere in its run on the sink wall
     const win = byId.window, sill = win ? Math.min(54, win.z - 2.5) : 54;      // on the sink wall the tile runs under the window and up each side of it, not across it
-    box(root, 0, 0, 36, 138, 0.35, sill - 36, sm, { cast: false });
-    if (win && sill < 54) { box(root, 0, 0, sill, win.x - 2.5, 0.35, 54 - sill, sm, { cast: false }); box(root, win.x + win.dx + 2.5, 0, sill, 138 - (win.x + win.dx + 2.5), 0.35, 54 - sill, sm, { cast: false }); }
+    box(root, 0, 0, 36, 138, 0.35, sill - 36, sm2, { cast: false });
+    if (win && sill < 54) { box(root, 0, 0, sill, win.x - 2.5, 0.35, 54 - sill, sm2, { cast: false }); box(root, win.x + win.dx + 2.5, 0, sill, 138 - (win.x + win.dx + 2.5), 0.35, 54 - sill, sm2, { cast: false }); }
   }
   const glow = new THREE.MeshBasicMaterial({ color: 0xfff0d8, toneMapped: false });
   { const isl = byId.isl_top; if (isl) for (const end of waterfallEnds(s)) box(root, isl.x, end === "north" ? isl.y : isl.y + isl.dy - isl.dz, 0, isl.dx, isl.dz, isl.z + 0.02, mats.counter, { r: 0.18 }); }
@@ -1336,8 +1598,52 @@ function rebuild() {
 }
 
 // ---------------------------------------------------------------- controls
+// Each group folds: the page opens with all of them closed, its heading showing what is chosen in it. Which are
+// open is kept while the controls are redrawn after a choice, not between visits.
+const openGroups = new Set();
+let groupNow = {};
 function group(title, hint, ...kids) {
-  return el("section", { class: "cfg-group" }, el("h3", { text: title }), hint ? el("p", { class: "cfg-hint", text: hint }) : null, ...kids);
+  const d = el("details", { class: "cfg-group", ontoggle: (e) => { if (e.target.open) openGroups.add(title); else openGroups.delete(title); } },
+    el("summary", {}, el("h3", { text: title }), groupNow[title] ? el("span", { class: "cfg-group-now", text: groupNow[title] }) : null),
+    el("div", { class: "cfg-group-body" }, hint ? el("p", { class: "cfg-hint", text: hint }) : null, ...kids));
+  d.open = openGroups.has(title);
+  return d;
+}
+function foldAll(open) {
+  for (const d of document.querySelectorAll("#cfg-controls details.cfg-group")) { d.open = open; const t = d.querySelector("h3").textContent; if (open) openGroups.add(t); else openGroups.delete(t); }
+}
+// The Kiln wedge's glazes: click to add one (up to the maker's four) or take it out; the number on a swatch is its order.
+function kilnPicker() {
+  const o = T.catalog.backsplash.kiln_wedge, chosen = kilnGlazes(S), full = chosen.length >= o.max_glazes;
+  const toggle = (g) => { const next = chosen.includes(g) ? chosen.filter((x) => x !== g) : full ? chosen : [...chosen, g]; if (next.length) set({ splash_kiln: next.join(",") }); };
+  return el("div", { class: "cfg-sub" },
+    el("h4", { text: "Glazes · " + chosen.length + " of " + o.max_glazes }),
+    el("p", { class: "cfg-hint", text: chosen.map((g) => o.glazes[g].name).join(" · ") + (chosen.length > 1 ? ", in equal parts at random. " : ". ") + (full ? "Take one out to add another." : "Click a swatch to add it; click a chosen one to take it out.") }),
+    el("div", { class: "cfg-swatches is-dense" }, Object.entries(o.glazes).map(([k, c]) => {
+      const n = chosen.indexOf(k) + 1;
+      return el("button", { class: "cfg-swatch" + (n ? " is-on" : ""), type: "button", title: c.name, "aria-label": c.name, "aria-pressed": String(!!n), "data-n": n ? String(n) : null,
+        disabled: full && !n, style: "--sw:" + c.hex, onclick: () => toggle(k) });
+    })),
+    el("p", { class: "cfg-note", text: "Made to order: " + o.lead + "; 20 sq ft is the least order and 5 sq ft the least of a colour. The colours here are read off photographs: order the $4 chips before choosing." }));
+}
+// The Vita blends, each with a small picture of a sheet; for the 4 in variant, of a few tiles in charcoal grout.
+function vitaPicker() {
+  const o = T.catalog.backsplash[S.backsplash], big = (o.inches || 1) > 1, gr = splashGrout(S), grHex = o.grouts[gr].hex;
+  return el("div", { class: "cfg-sub" }, el("h4", { text: "Blend" }),
+    el("div", { class: "cfg-choices cfg-blends", role: "radiogroup" }, Object.entries(o.blends).map(([k, b]) => {
+      const on = S.splash_vita === k;
+      return el("button", { class: "cfg-choice cfg-blend" + (on ? " is-on" : ""), type: "button", role: "radio", "aria-checked": String(on), onclick: () => set({ splash_vita: k }) },
+        el("img", { class: "cfg-blend-img", src: vitaThumb(k, b, o, grHex), alt: "" }),
+        el("span", { class: "cfg-choice-label", text: b.name }),
+        el("span", { class: "cfg-choice-sub", text: (big ? Math.round(blendShare(o, b) * 100) + "% coloured, from " + Math.round(b.share * 100) + "% in the 1 in blend" : b.recipe || "about " + Math.round(b.share * 100) + "% coloured, read off the photograph")
+          + (b.custom ? (big ? " · our own mix" : " · our own mix: a Vita custom mix, $" + o.custom_usd_sqft + "/sq ft installed") : "") }));
+    })),
+    el("h4", { text: "Grout · " + o.grouts[gr].name + (S.splash_grout ? "" : ", this tile's own") }),
+    el("div", { class: "cfg-swatches" }, Object.entries(o.grouts).map(([k, g]) => el("button", { class: "cfg-swatch cfg-grout" + (gr === k ? " is-on" : ""), type: "button", title: g.name + " grout", "aria-label": g.name + " grout",
+      "aria-pressed": String(gr === k), style: "--sw:" + g.hex, onclick: () => set({ splash_grout: k }) }))),
+    el("p", { class: "cfg-note", text: big
+      ? "4 in Element tiles in the blend's colours, laid out by the setter: there is no premixed 4 in sheet, and whether Element has every colour of every blend was not read. " + o.lead[0].toUpperCase() + o.lead.slice(1) + "."
+      : "In stock: " + o.lead + ". MCM is drawn to the maker's recipe; the other blends' recipes were not read, and are drawn from their sheet photographs." }));
 }
 function set(patch) { S = normalise({ ...S, ...patch }); save(); render(); }
 function save() { try { localStorage.setItem(STORE, JSON.stringify({ S, view })); } catch (e) { /* private window */ } }
@@ -1377,7 +1683,22 @@ function renderControls() {
   const cat = T.catalog, line = cat.cab_line[S.cab_line], host = $("#cfg-controls");
   const lc = T.colors[S.lower_color], uc = T.colors[S.upper_color];
   const noIsland = S.island_len === 0, alcove = S.fridge_at === "alcove";
+  const short = (t) => (t.length > 46 ? t.slice(0, 44).replace(/[\s,;:(]+\S*$/, "") + "…" : t);
+  groupNow = {
+    "Cabinets": short(line.label), "Lower colour": lc.name, "Upper colour": uc.name, "Handles": short(cat.handles[S.handles].label),
+    "Refrigerator": short(cat.fridge_at[S.fridge_at].label), "Island": S.island_len ? S.island_len + " x " + S.island_top_d + " in" + (S.prep_sink ? ", prep sink" : "") : "None",
+    "Old refrigerator alcove": short(cat.pantry[S.pantry].label), "Microwave": short(cat.microwave_at[S.microwave_at].label),
+    "Countertop": short(cat.counter[S.counter].label),
+    "Backsplash": S.backsplash === "kiln_wedge" ? "Kiln wedge: " + kilnGlazes(S).map((g) => cat.backsplash.kiln_wedge.glazes[g].name).join(", ")
+      : S.backsplash === "vita_mosaic" ? "Vita mosaic: " + cat.backsplash.vita_mosaic.blends[S.splash_vita].name
+      : S.backsplash === "element_4in" ? "4 in tile: " + cat.backsplash.element_4in.blends[S.splash_vita].name + ", " + cat.backsplash.element_4in.grouts[splashGrout(S)].name.toLowerCase() + " grout" : short(cat.backsplash[S.backsplash].label),
+    "Sink and faucet": short(cat.faucet[S.faucet].label), "Vent hood": short(cat.hood[S.hood].label), "Magnetic knife strip": short(cat.knife_strip[S.knife_strip].label),
+    "Upstairs floor": short(cat.floor[S.floor].label), "Who does the work": short(cat.managed_by[S.managed_by].label),
+  };
   host.replaceChildren(
+    el("div", { class: "cfg-foldbar" },
+      el("button", { class: "cfg-link", type: "button", text: "Open all", onclick: () => foldAll(true) }),
+      el("button", { class: "cfg-link", type: "button", text: "Close all", onclick: () => foldAll(false) })),
     group("Cabinets", "Each line offers its own colours. Prices are per linear foot of run, as IKEA quotes them.",
       choice("cab_line", catOpts("cab_line"), { sub: (k) => cat.cab_line[k].sheen + (cat.cab_line[k].integrated === true ? " · integrated handle" : cat.cab_line[k].integrated === "ask" ? " · integrated handle to confirm" : " · pulls") }),
       el("p", { class: "cfg-note", text: line.note })),
@@ -1398,7 +1719,8 @@ function renderControls() {
       choice("pantry", [["open", cat.pantry.open.label, alcove], ["door", cat.pantry.door.label, alcove], ["cabinets", cat.pantry.cabinets.label, alcove]])),
     group("Microwave", null, choice("microwave_at", [["pantry", cat.microwave_at.pantry.label, alcove], ["island", cat.microwave_at.island.label, noIsland], ["counter", cat.microwave_at.counter.label]])),
     group("Countertop", null, choice("counter", catOpts("counter"), { sub: (k) => "$" + cat.counter[k].usd_sqft + " / sq ft installed" })),
-    group("Backsplash", null, choice("backsplash", catOpts("backsplash"))),
+    group("Backsplash", null, choice("backsplash", catOpts("backsplash")),
+      S.backsplash === "kiln_wedge" ? kilnPicker() : cat.backsplash[S.backsplash].blends ? vitaPicker() : null),
     group("Sink and faucet", null, choice("sink", catOpts("sink"), { sub: (k) => usd(cat.sink[k].usd) }), choice("faucet", catOpts("faucet"), { sub: (k) => { const f = cat.faucet[k]; return usd(f.usd) + " · " + (f.style === "spring" ? "spring coil" : "gooseneck") + " · " + Math.round(f.h_in) + " in tall"; } }),
       el("p", { class: "cfg-note", text: cat.faucet[S.faucet].note || "" })),
     group("Vent hood", "A wall-mount chimney hood, its flue cover up to the ceiling, in place of the old hood and the short cabinet over it. Each is 30 in and ducted; the install is on the bill as a fixed line.",
@@ -1508,7 +1830,7 @@ function summaryText() {
     "Handles: " + cat.handles[S.handles].label + (S.handles === "begripa" ? " (" + (view.begripa === "mixed" ? "mixed colours" : view.begripa) + ")" : ""), "Refrigerator: " + cat.fridge_at[S.fridge_at].label,
     "Island: " + (S.island_len ? S.island_len + " x " + S.island_top_d + " in, " + S.island_aisle + " in aisle, prep sink " + (S.prep_sink ? "yes" : "no") + ", waterfall: " + cat.island_waterfall[S.island_waterfall].label.toLowerCase() : "none"),
     "Alcove: " + cat.pantry[S.pantry].label, "Microwave: " + cat.microwave_at[S.microwave_at].label,
-    "Counter: " + cat.counter[S.counter].label, "Backsplash: " + cat.backsplash[S.backsplash].label, "Sink: " + cat.sink[S.sink].label, "Faucet: " + cat.faucet[S.faucet].label, "Hood: " + cat.hood[S.hood].label, "Knife strip: " + cat.knife_strip[S.knife_strip].label,
+    "Counter: " + cat.counter[S.counter].label, "Backsplash: " + splashLabel(S), "Sink: " + cat.sink[S.sink].label, "Faucet: " + cat.faucet[S.faucet].label, "Hood: " + cat.hood[S.hood].label, "Knife strip: " + cat.knife_strip[S.knife_strip].label,
     "Floor: " + cat.floor[S.floor].label, "Cabinet assembly: " + cat.cab_install[S.cab_install].label, "Old floor: " + cat.floor_removal[S.floor_removal].label, "Managed by: " + cat.managed_by[S.managed_by].label,
     "Failing answers: " + (c.rows.filter((r) => !r.ok).map((r) => r.id).join(", ") || "none"), "", "model fields: " + JSON.stringify(S)].join("\n");
 }

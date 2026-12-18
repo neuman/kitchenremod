@@ -476,7 +476,7 @@
   "bom.availability": {
    "basis": "model-only",
    "claims": [],
-   "current": true,
+   "current": false,
    "outcome": "fail",
    "outcome_word": "fail",
    "pack": "sourcing",
@@ -488,7 +488,7 @@
    "claims": [
     "C2"
    ],
-   "current": true,
+   "current": false,
    "outcome": "pass",
    "outcome_word": "pass",
    "pack": "sourcing",
@@ -500,7 +500,7 @@
    "claims": [
     "C1"
    ],
-   "current": true,
+   "current": false,
    "outcome": "pass",
    "outcome_word": "pass",
    "pack": "sourcing",
@@ -510,7 +510,7 @@
   "bom.currency": {
    "basis": "model-only",
    "claims": [],
-   "current": true,
+   "current": false,
    "outcome": "pass",
    "outcome_word": "pass",
    "pack": "sourcing",
@@ -520,7 +520,7 @@
   "bom.moq": {
    "basis": "model-only",
    "claims": [],
-   "current": true,
+   "current": false,
    "outcome": "pass",
    "outcome_word": "pass",
    "pack": "sourcing",
@@ -540,7 +540,7 @@
   "bom.single_source": {
    "basis": "model-only",
    "claims": [],
-   "current": true,
+   "current": false,
    "outcome": "fail",
    "outcome_word": "fail",
    "pack": "sourcing",
@@ -720,9 +720,9 @@
    "claims": [
     "C21"
    ],
-   "current": true,
-   "outcome": "pass",
-   "outcome_word": "pass",
+   "current": false,
+   "outcome": "unqualified",
+   "outcome_word": "does not count",
    "pack": "",
    "registered": true,
    "tier": 0
@@ -927,15 +927,19 @@
    "token": "failing"
   },
   {
-   "n": 8,
+   "n": 9,
    "token": "gap"
+  },
+  {
+   "n": 2,
+   "token": "stale"
   },
   {
    "n": 5,
    "token": "pending_build"
   },
   {
-   "n": 17,
+   "n": 14,
    "token": "checked"
   }
  ],
@@ -968,7 +972,7 @@
     "claim:C1"
    ],
    "taps": [],
-   "token": "checked",
+   "token": "stale",
    "unseen": false,
    "values": [
     "bom",
@@ -1013,7 +1017,7 @@
     "claim:C2"
    ],
    "taps": [],
-   "token": "checked",
+   "token": "stale",
    "unseen": false,
    "values": [
     "bom",
@@ -2031,7 +2035,7 @@
      "zone": "zone:z_layout"
     }
    ],
-   "token": "checked",
+   "token": "gap",
    "unseen": false,
    "values": [
     "stow_far_ft",
@@ -2175,7 +2179,7 @@
  "meta": {
   "name": "Edmonds kitchen",
   "records_digest": "86bea7d537b360425c766637d14f7eb32b6e05ade8cde41544534c1c9d6ca681",
-  "resolution_digest": "de3c2c19da9da8c49224dfc1788853d63947787144f70b78171f007f53c67377"
+  "resolution_digest": "df2c6315f5d85bc4baffca39fee0cbb835324349813b6c130bb40f694bdf5f95"
  },
  "nodes": [
   {
@@ -2852,17 +2856,17 @@
    "tally": [
     {
      "errored": 0,
-     "key": "checked",
-     "label": "2 checked",
-     "n": 2,
-     "status": "pass"
-    },
-    {
-     "errored": 0,
      "key": "gap",
      "label": "1 gap",
      "n": 1,
      "status": "unclaimed"
+    },
+    {
+     "errored": 0,
+     "key": "stale",
+     "label": "2 stale",
+     "n": 2,
+     "status": "stale"
     }
    ],
    "title": "Fits $60k",
@@ -3144,15 +3148,15 @@
     {
      "errored": 0,
      "key": "checked",
-     "label": "6 checked",
-     "n": 6,
+     "label": "5 checked",
+     "n": 5,
      "status": "pass"
     },
     {
      "errored": 0,
      "key": "gap",
-     "label": "1 gap",
-     "n": 1,
+     "label": "2 gaps",
+     "n": 2,
      "status": "unclaimed"
     },
     {
@@ -3180,11 +3184,11 @@
    "marks": [],
    "order": 0,
    "row": 0,
-   "severity": 8,
+   "severity": 5,
    "title": "The whole job, kitchen and upstairs floors, costs no more than $60,000 with sales tax and contingency",
-   "token": "checked",
+   "token": "stale",
    "value_text": "58667 USD/run against a limit of 60000 USD/run, 2% inside the limit",
-   "word": "checked"
+   "word": "stale"
   },
   {
    "amber": null,
@@ -3199,11 +3203,11 @@
    "marks": [],
    "order": 1,
    "row": 1,
-   "severity": 8,
+   "severity": 5,
    "title": "Every line of the job has a supplier, a quantity and a price",
-   "token": "checked",
+   "token": "stale",
    "value_text": "0 lines against a limit of 0 lines",
-   "word": "checked"
+   "word": "stale"
   },
   {
    "amber": null,
@@ -3750,11 +3754,11 @@
    "marks": [],
    "order": 30,
    "row": 3,
-   "severity": 8,
+   "severity": 3,
    "title": "Things used every day are kept within 5 ft of where they are first used",
-   "token": "checked",
-   "value_text": "4.4 ft against a limit of 5 ft, 12% inside the limit",
-   "word": "checked"
+   "token": "gap",
+   "value_text": "",
+   "word": "gap"
   },
   {
    "amber": null,
@@ -3834,7 +3838,7 @@
   }
  ],
  "schema": 2,
- "self": "20d9b08395af476299ea2d468c5e2c35832103beedfe1d3ea1f7e0c1f3169a3b",
+ "self": "e09ab10c44ed335b797523abcd9822c0ae02c0d3c4be3fc5ac5cad668980291a",
  "trace": {
   "amber": "none",
   "key": null,
@@ -3884,6 +3888,9 @@
   "prep_sink",
   "sales_tax",
   "sink",
+  "splash_grout",
+  "splash_kiln",
+  "splash_vita",
   "stow_pins",
   "upper_color",
   "upper_d",
@@ -4070,7 +4077,7 @@
    "source": "unrecorded",
    "station": "station:s_total",
    "units": "",
-   "value_text": "5659",
+   "value_text": "5672",
    "zone": null
   },
   "counter": {
@@ -4660,7 +4667,7 @@
    "source": "unrecorded",
    "station": "station:s_total",
    "units": "",
-   "value_text": "47157",
+   "value_text": "47270",
    "zone": null
   },
   "tax_usd": {
@@ -4670,7 +4677,7 @@
    "source": "unrecorded",
    "station": "station:s_total",
    "units": "",
-   "value_text": "5651",
+   "value_text": "5665",
    "zone": null
   },
   "total_usd": {
@@ -4680,7 +4687,7 @@
    "source": "unrecorded",
    "station": "station:s_total",
    "units": "",
-   "value_text": "58667",
+   "value_text": "58807",
    "zone": null
   },
   "triangle_longest_ft": {
